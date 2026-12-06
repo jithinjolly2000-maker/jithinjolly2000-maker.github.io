@@ -57,6 +57,16 @@ button.g{background:none;border-color:var(--line);color:var(--muted)}
 .memo small{color:var(--dim)}
 footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:30px}
 [hidden]{display:none!important}
+.drop{display:block;border:1.5px dashed rgba(201,166,107,.5);border-radius:14px;padding:30px 20px;text-align:center;cursor:pointer;background:rgba(201,166,107,.04);font-size:15px;color:var(--ink);margin:0}
+.drop span{display:block;font-size:12.5px;color:var(--dim);margin-top:6px}.drop.over,.drop:hover{background:rgba(201,166,107,.1)}
+.pdhead{margin:22px 0 10px}.pdhead h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15}.pdhead p{color:var(--muted);font-size:13px;margin-top:6px}
+.stats2{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:12px 0}.stat2{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg2)}.stat2 .v{font-size:20px;font-weight:600}.stat2 .l{font-size:11.5px;color:var(--dim)}
+details.pdsec{margin-top:10px}details.pdsec>summary{padding:13px 16px}
+.pdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.pdbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.pdl{margin:4px 0 0 18px;font-size:13.5px}.pdl li{margin:4px 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:3px 4px 0 0;font-size:12.5px;background:rgba(244,241,234,.03)}.chip small{color:var(--dim)}
+.refbox{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px}.refi{display:grid;grid-template-columns:38px 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.rn{color:var(--dim)}.ra{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:12px;align-items:center}
+
 .kq{border-bottom:1px solid var(--line);padding:10px 0}.kopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px;margin-top:6px}.kopts label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px;margin:0}.kopts input{width:auto}
 details.guide{background:rgba(42,120,214,.07);border-color:rgba(42,120,214,.35);margin-bottom:14px}
 details.guide>summary{border-bottom:0;padding:10px 14px;font-size:13px;color:#9cc3f0}
@@ -78,21 +88,35 @@ details.guide[open]>summary{border-bottom:1px solid rgba(42,120,214,.25)}
 <header><div class="mw">
   <a class="back" href="index.html">← Back to Jithin's world</a>
   <h1>Research Toolkit</h1>
-  <p class="lede">Thirty-four small tools for the parts of research that eat time, each with a user guide: coding interviews, checking agreement, testing hypotheses, checking scale reliability, planning studies, ethics forms and references. Plus a directory of free and paid software for cybersecurity research and PhD work. I built them while thinking about the methods I used in my own survey research (SPSS, multiple regression, ANOVA) and the qualitative methods I want to use next.</p>
+  <p class="lede">A research paper decoder and thirty-four small tools for the parts of research that eat time, each with a user guide: coding interviews, checking agreement, testing hypotheses, checking scale reliability, planning studies, ethics forms and references. Plus a directory of free and paid software for cybersecurity research and PhD work. I built them while thinking about the methods I used in my own survey research (SPSS, multiple regression, ANOVA) and the qualitative methods I want to use next.</p>
   <div class="pills"><span class="pill">Runs entirely in your browser</span><span class="pill">Nothing is uploaded</span><span class="pill">No sign-up</span><span class="pill">Every tool has example data</span></div>
 </div></header>
 
 <main class="mw">
 <div class="tabs" role="tablist">
-  <button class="tab" role="tab" aria-selected="true" data-t="qual">Qualitative · 11</button>
+  <button class="tab" role="tab" aria-selected="true" data-t="paper">Paper decoder</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="qual">Qualitative · 11</button>
   <button class="tab" role="tab" aria-selected="false" data-t="quant">Quantitative · 15</button>
   <button class="tab" role="tab" aria-selected="false" data-t="design">Design &amp; writing · 8</button>
   <button class="tab" role="tab" aria-selected="false" data-t="kit">PhD starter kit</button>
   <button class="tab" role="tab" aria-selected="false" data-t="dir">Software directory</button>
 </div>
 
+<!-- ================= PAPER DECODER ================= -->
+<section id="paper">
+<h2>Research paper decoder</h2>
+<p class="sub">Upload a research paper and get a structured breakdown: summary, aim, method, findings, research gap, limitations, every reference (from the reference list and from the text), keywords, theories, methods, sample, hypotheses and a diagram of the variables. The paper is read inside your browser and never leaves your device. This is rule-based text analysis, not AI: use it to read faster, and always check against the paper.</p>
+<label class="drop" id="pdDrop"><input type="file" id="pdFile" accept=".pdf,.txt" hidden><b>Drop a PDF here</b> or click to choose a file<span>Text-based PDFs work best. Scanned PDFs (images of pages) contain no text to read.</span></label>
+<details style="margin-top:10px"><summary><span class="n">or</span><b>Paste the text instead</b><span class="d">Works for any paper, web article or preprint</span></summary><div class="body">
+<textarea id="pdText" style="min-height:160px" placeholder="Paste the full text of a paper here"></textarea>
+<div class="btns"><button class="b" id="pdTextGo">Decode text</button><button class="b g" id="pdEx">Load example paper</button></div>
+</div></details>
+<div id="pdStatus" class="sub" style="margin-top:10px"></div>
+<div id="pdOut"></div>
+</section>
+
 <!-- ================= QUALITATIVE ================= -->
-<section id="qual">
+<section id="qual" hidden>
 <h2>Qualitative analysis</h2>
 <p class="sub">For interviews, open-ended survey answers and field notes. Paste text, code it, check agreement, build your themes.</p>
 
@@ -496,7 +520,7 @@ function ols(y,X){ // X without intercept; returns object
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){
   document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected",x===t?"true":"false"); });
-  ["qual","quant","design","kit","dir"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
+  ["paper","qual","quant","design","kit","dir"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
 function hashGo(){ var h=document.querySelector('[data-t="'+location.hash.slice(1)+'"]'); if(h){ h.click(); window.scrollTo(0,0); } } hashGo(); window.addEventListener('hashchange',hashGo);
 
 /* ---------- 01 codebook ---------- */
@@ -1034,6 +1058,240 @@ document.querySelectorAll("details > summary .n").forEach(function(sp){ var g=GU
   var d=document.createElement("details"); d.className="guide";
   d.innerHTML="<summary>📘 User guide: what it is and how to use it</summary><div class='gbody'><p><b>What it is.</b> "+g[0]+"</p><p><b>How to use it.</b> "+g[1]+"</p><p><b>What you get.</b> "+g[2]+"</p><p><b>Tip.</b> "+g[3]+"</p></div>";
   body.insertBefore(d,body.firstChild); });
+
+/* ================= RESEARCH PAPER DECODER ================= */
+var PDJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+var pdLast=null;
+var PD_STOP={}; STOP.concat("however therefore thus also may might can could would should study studies paper research results result finding findings data analysis table figure fig et al use used using based within among across whether while first second third one two three per new different various including include includes specific particular high low higher lower significant significantly effect effects role level levels model models literature evidence approach article authors author find found show shows shown suggest suggests provide provides important often example e g i doi http https www org com journal vol pp".split(" ")).forEach(function(w){PD_STOP[w]=1;});
+var PD_SECTIONS=[["abstract",/^abstract\b/i],["introduction",/^introduction\b/i],["background",/^(background|literature review|review of (the )?literature|theoretical (background|framework|foundations?)|theory( and hypotheses)?|conceptual (background|framework|model)|related work)\b/i],["hypotheses",/^(hypothes[ie]s( development)?|research (model|hypotheses)|development of hypotheses)\b/i],["method",/^(methods?|methodology|research (design|methods?|methodology)|materials and methods|data( and methods?)?|sample( and procedure)?|measures?|empirical (setting|strategy))\b/i],["results",/^(results?( and discussion)?|findings|analysis( and results)?|empirical results)\b/i],["discussion",/^(discussion|general discussion|implications|theoretical implications|practical implications|managerial implications)\b/i],["conclusion",/^(conclusions?|concluding remarks)\b/i],["limitations",/^(limitations( and future research)?|future research)\b/i],["references",/^(references|bibliography|works cited|literature cited|reference list)\b/i],["appendix",/^(appendix|appendices|acknowledg(e)?ments?|funding|declaration|author contributions|conflict of interest)\b/i]];
+var PD_METHODS=[["Survey / questionnaire",/\b(survey|questionnaire)s?\b/i],["Interviews",/\b(interview(s|ees|ed)?|focus groups?)\b/i],["Case study",/\bcase stud(y|ies)\b/i],["Experiment",/\b(experiment(s|al)?|randomi[sz]ed|treatment group|control group|vignette)\b/i],["Systematic literature review",/\b(systematic (literature )?review|prisma)\b/i],["Meta-analysis",/\bmeta-analy(sis|tic)\b/i],["Regression",/\bregression\b/i],["Structural equation modelling",/\b(structural equation|SEM\b|PLS-SEM|partial least squares)\b/i],["Factor analysis",/\b(factor analysis|confirmatory factor|CFA\b|EFA\b)\b/i],["ANOVA / t-test",/\b(ANOVA|t-tests?|MANOVA)\b/i],["Mediation / moderation analysis",/\b(mediat(ion|ing|or)|moderat(ion|ing|or))\b/i],["Panel / longitudinal data",/\b(panel data|longitudinal|time[- ]series|fixed effects|random effects)\b/i],["Thematic analysis",/\bthematic analysis\b/i],["Grounded theory",/\bgrounded theory\b/i],["Gioia method",/\bgioia\b/i],["Content analysis",/\bcontent analysis\b/i],["Qualitative comparative analysis (QCA)",/\b(fsQCA|QCA|qualitative comparative analysis)\b/i],["Machine learning",/\b(machine learning|neural network|random forest|classifier|deep learning)\b/i],["Simulation / modelling",/\b(simulation|agent-based)\b/i],["Ethnography / observation",/\b(ethnograph(y|ic)|participant observation)\b/i]];
+var PD_SOFT=["SPSS","AMOS","SmartPLS","Stata","SAS","R","Mplus","NVivo","ATLAS.ti","MAXQDA","Python","MATLAB","EViews","JASP","jamovi","Qualtrics","PROCESS"];
+var PD_THEORIES=["technology acceptance model","unified theory of acceptance and use of technology","UTAUT","theory of planned behavior","theory of planned behaviour","theory of reasoned action","protection motivation theory","institutional theory","resource-based view","agency theory","stakeholder theory","social exchange theory","upper echelons theory","dynamic capabilities","self-determination theory","social cognitive theory","diffusion of innovations","sociotechnical","sensemaking","resilience engineering","Safety-II","transaction cost","signaling theory","signalling theory","legitimacy theory","contingency theory","structuration theory","actor-network theory","routine activity theory","deterrence theory","rational choice theory","social identity theory","expectancy theory","goal-setting theory","job demands-resources","conservation of resources","organizational learning","organisational learning","absorptive capacity","prospect theory","neo-institutional"];
+var PD_CHECK=[["Sample size reported",function(t,r){return r.samples.length>0;}],["Limitations discussed",function(t,r){return /\blimitation/i.test(t)||r.sectionsFound.indexOf("limitations")>-1;}],["Future research suggested",function(t){return /\b(future research|further research|future studies)\b/i.test(t);}],["Common method bias addressed (surveys)",function(t,r){return !r.methods.some(function(m){return m==="Survey / questionnaire";})||/common method/i.test(t);}],["Response rate reported (surveys)",function(t,r){return !r.methods.some(function(m){return m==="Survey / questionnaire";})||/response rate/i.test(t);}],["Reliability or validity reported",function(t){return /\b(cronbach|composite reliability|reliabilit(y|ies)|validity|inter-?rater|kappa|AVE\b)/i.test(t);}],["Effect sizes or explained variance reported",function(t){return /\b(R2|R²|R-squared|effect size|Cohen'?s d|η²|eta squared|odds ratio)\b/i.test(t);}],["Ethics approval or consent mentioned",function(t){return /\b(ethic(s|al) (approval|committee|review)|informed consent|IRB|institutional review board)\b/i.test(t);}],["Data or materials availability stated",function(t){return /\b(data availability|available (from|on request|upon request)|open data|OSF|osf\.io|replication (package|files))\b/i.test(t);}],["Causality caution (cross-sectional design?)",function(t,r){ var cross=r.methods.indexOf("Survey / questionnaire")>-1 && r.methods.indexOf("Panel / longitudinal data")<0 && r.methods.indexOf("Experiment")<0; return !cross || /\b(causal|causality|cross-sectional)\b/i.test(t);}]];
+
+function pdSentences(text){ var t=text.replace(/\s+/g," ").replace(/\b(et al|e\.g|i\.e|Fig|Figs|cf|vs|Vol|No|pp|Eq|approx|resp|Dr|Prof|Inc|Ltd|Co)\./g,function(m){return m.replace(/\./g,"§");});
+  return t.split(/(?<=[.!?])\s+(?=[A-Z(“"\[])/).map(function(s){return s.replace(/§/g,".").trim();}).filter(function(s){return s.length>25 && s.length<900;}); }
+var PD_HW={}; "abstract introduction background literature review of the theoretical theory framework frameworks foundations conceptual model models related work hypotheses hypothesis development research methods method methodology design materials and data sample procedure procedures measures measurement empirical strategy setting results result findings analysis analyses discussion general implications practical managerial conclusions conclusion concluding remarks limitations future references bibliography works cited reference list appendix appendices acknowledgements acknowledgments acknowledgement funding declaration declarations author contributions conflict conflicts interest a an for on study context case overview summary robustness checks further statement".split(" ").forEach(function(w){PD_HW[w]=1;});
+function pdHeading(line){ var l=line.trim().replace(/^((\d+(\.\d+)*|[IVX]+|[A-H])\.?\s+)/,"").replace(/[.:]$/,""); if(l.length>70||l.length<4) return null;
+  var w=l.toLowerCase().split(/[\s:&,\-–]+/).filter(Boolean); if(!w.length||w.length>8||!w.every(function(x){return PD_HW[x];})) return null;
+  for(var i=0;i<PD_SECTIONS.length;i++) if(PD_SECTIONS[i][1].test(l)) return PD_SECTIONS[i][0]; return null; }
+function pdClean(p){ return String(p||"").replace(/^[\s,;:.\-–—"“”']+|[\s,;:.\-–—"“”']+$/g,"").replace(/^(that|we (hypothesi[sz]e|propose|expect|predict|argue) that|it is (hypothesi[sz]ed|expected|proposed) that|the|a|an|employees'|individuals'|firms'|higher|greater|lower|stronger|weaker|increased|more|less)\s+/i,"").replace(/^(levels? of|degree of|extent of|the)\s+/i,"").replace(/\s+(will|would|is|are|has|have|can)$/i,"").trim().slice(0,70); }
+
+function pdAnalyse(doc){ // doc: {lines:[{t,size,page}], pages}
+  var lines=doc.lines, full=lines.map(function(l){return l.t;}).join("\n").replace(/(\w)-\n(\w)/g,"$1$2"), R={pages:doc.pages};
+  // sections
+  var sec={front:[]}, cur="front", order=["front"]; lines.forEach(function(l){ var h=pdHeading(l.t); if(h && !(h==="abstract"&&cur!=="front")){ cur=h; if(!sec[cur]){ sec[cur]=[]; order.push(cur);} return; }
+    var m=l.t.match(/^\s*abstract\s*[:.\-—–]?\s*(.{20,})$/i); if(m&&cur==="front"){ cur="abstract"; if(!sec.abstract){sec.abstract=[]; order.push("abstract");} sec.abstract.push(m[1]); return; } sec[cur].push(l.t); });
+  var S={}; Object.keys(sec).forEach(function(k){ S[k]=sec[k].join("\n").replace(/(\w)-\n(\w)/g,"$1$2"); });
+  R.sectionsFound=order.filter(function(k){return k!=="front";});
+  var refText=S.references||""; if(!refText){ var m=full.match(/\n\s*(references|bibliography)\s*\n([\s\S]+)$/i); if(m) refText=m[2]; }
+  var body=Object.keys(S).filter(function(k){return k!=="references"&&k!=="appendix";}).map(function(k){return S[k];}).join("\n"),
+    core=Object.keys(S).filter(function(k){return k!=="references"&&k!=="appendix"&&!(k==="front"&&order.length>2);}).map(function(k){return S[k];}).join("\n\n"),
+    methBody=["abstract","method","results"].filter(function(k){return S[k];}).map(function(k){return S[k];}).join("\n")||body;
+  R.words=(body.match(/\b\w+\b/g)||[]).length;
+  // metadata
+  var p1=lines.filter(function(l){return l.page===1 && l.t.trim().length>8 && !/^(abstract|keywords?|doi|https?:|received|accepted|available online|journal|volume|vol\.|issn|©|copyright)/i.test(l.t.trim());});
+  var maxS=Math.max.apply(null,p1.map(function(l){return l.size||0;}).concat([0]));
+  var tLines=maxS>0? p1.filter(function(l){return l.size>=maxS-0.5;}).slice(0,3) : p1.slice(0,1);
+  R.title=tLines.map(function(l){return l.t.trim();}).join(" ").slice(0,250);
+  var tIdx=tLines.length? p1.indexOf(tLines[tLines.length-1]) : -1, cand=p1.slice(tIdx+1,tIdx+4).map(function(l){return l.t.trim();}).filter(function(x){return x.length<200 && /(,|\band\b|&)/.test(x) && !/\b(university|department|school|institute|faculty|abstract)\b/i.test(x);});
+  R.authors=(cand[0]||"").replace(/[\d*†‡§¹²³⁴⁵]+/g,"").replace(/\s+,/g,",").trim();
+  var doi=full.match(/\b10\.\d{4,9}\/[^\s"<>]+/); R.doi=doi?doi[0].replace(/[.,;)\]]+$/,""):"";
+  var yrs=(lines.filter(function(l){return l.page<=1;}).map(function(l){return l.t;}).join(" ").match(/\b(19[5-9]\d|20[0-3]\d)\b/g)||[]); R.year=yrs.length?Math.max.apply(null,yrs.map(Number)):"";
+  // keywords
+  var kw=full.match(/key\s*words?\s*[:\-—–]\s*([^\n]{5,400})/i); R.authorKeywords=kw? kw[1].split(/[;,·•|]/).map(function(s){return s.trim().replace(/\.$/,"");}).filter(function(s){return s.length>1&&s.length<60;}).slice(0,15):[];
+  // sentences
+  var sents=[].concat.apply([],core.split(/\n\s*\n/).map(pdSentences)), abs=S.abstract?pdSentences(S.abstract):[];
+  R.abstract=S.abstract?S.abstract.replace(/\s+/g," ").trim().slice(0,3000):"";
+  function pick(re,n,pool){ return (pool||sents).filter(function(s){return re.test(s);}).slice(0,n||2); }
+  R.aim=pick(/\b(this (paper|study|article|research|work)|we|the (aim|purpose|objective|goal) of (this|the|our))\b.{0,80}\b(aims?|examines?|investigates?|explores?|studies|analy[sz]es?|proposes?|develops?|tests?|addresses|seeks?|asks?)\b/i,2,abs.length?abs.concat(sents):sents);
+  R.methodS=pick(/\b(survey|interview|case stud|experiment|sample of|respondents|participants|data (were|was) collected|we collected|questionnaire|dataset|panel|regression|structural equation|thematic analysis|systematic review)\b/i,3);
+  R.findings=pick(/\b(we find|we found|results (show|indicate|suggest|reveal|demonstrate|confirm)|findings (show|indicate|suggest|reveal|demonstrate)|we show|our (results|findings|analysis) (show|indicate|suggest|reveal)|was supported|were supported|significantly (related|associated|predicted|affected))\b/i,4,abs.concat((S.results?pdSentences(S.results):[]),(S.discussion?pdSentences(S.discussion):[]),(S.conclusion?pdSentences(S.conclusion):[]),sents));
+  R.contribution=pick(/\b(we contribute|contributes? to|our contribution|this (study|paper) (extends|advances|offers|provides)|theoretical implications?|practical implications?|managerial implications?)\b/i,3);
+  R.gap=pick(/\b(little is known|remains? (unclear|unexplored|limited|understudied)|research gap|few studies|scant|has (not|rarely|seldom) been|have (not|rarely|seldom) been|lack of (research|studies|empirical)|understudied|under-researched|limited (research|understanding|evidence)|less is known)\b/i,3);
+  R.limitations=pick(/\b(limitations?|future research|further research|future studies|should be interpreted with caution|generali[sz]ab)\b/i,4,(S.limitations?pdSentences(S.limitations):[]).concat(S.discussion?pdSentences(S.discussion):[],S.conclusion?pdSentences(S.conclusion):[],sents));
+  R.definitions=pick(/\b(is defined as|are defined as|refers to|we define|is understood as|can be defined as)\b/i,5);
+  R.questions=pick(/\b(research questions?|RQ\d|we ask|this raises the question)\b|\?$/i,4);
+  // key sentences (extractive summary)
+  var tf={}; sents.forEach(function(s){ (s.toLowerCase().match(/[a-z][a-z\-]{2,}/g)||[]).forEach(function(w){ if(!PD_STOP[w]) tf[w]=(tf[w]||0)+1; }); });
+  var scored=sents.map(function(s,i){ var ws=(s.toLowerCase().match(/[a-z][a-z\-]{2,}/g)||[]).filter(function(w){return !PD_STOP[w];}), sc=ws.reduce(function(a,w){return a+Math.log(1+tf[w]);},0)/Math.sqrt(ws.length+1);
+    if(/\b(we find|results|findings|this (paper|study)|contribut|implication|propose|show)\b/i.test(s)) sc*=1.5; if(i<sents.length*0.15||i>sents.length*0.85) sc*=1.2; if(/\(\s*[A-Z][a-z]+.*\d{4}/.test(s)) sc*=0.8; return {s:s,i:i,sc:sc}; });
+  R.keySentences=scored.slice().sort(function(a,b){return b.sc-a.sc;}).slice(0,6).sort(function(a,b){return a.i-b.i;}).map(function(x){return x.s;});
+  // keyphrases (RAKE-like)
+  var refSn={}; (refText.match(/\b[A-Z][a-z]{2,}(?=,\s[A-Z]\.)/g)||[]).forEach(function(w){refSn[w.toLowerCase()]=1;});
+  "supporting supported others four five six seven eight nine ten positively negatively related relationship relationships mediates moderates mediated moderated common show showing shows yet even well rather hence moreover furthermore although though because since prior previous recent many several".split(" ").forEach(function(w){ refSn[w]=1; });
+  var ph={}; sents.forEach(function(s){ var groups=[[]]; s.toLowerCase().replace(/[^a-z\- ]+/g," | ").split(/\s+/).forEach(function(w){ if(w==="|"||!w||PD_STOP[w]||refSn[w]||w.length<3||/^-|-$/.test(w)) groups.push([]); else groups[groups.length-1].push(w); });
+    groups.forEach(function(g){ for(var n=1;n<=3;n++) for(var i=0;i+n<=g.length;i++){ var k=g.slice(i,i+n).join(" "); ph[k]=(ph[k]||0)+1; } }); });
+  var phr=Object.keys(ph).filter(function(k){return ph[k]>=(k.indexOf(" ")>-1?2:3);}).map(function(k){ var n=k.split(" ").length; return [k,ph[k],ph[k]*(n===1?1:n===2?2.2:2.8)]; }).sort(function(a,b){return b[2]-a[2];}), keep=[];
+  phr.forEach(function(p){ if(keep.length>=20) return; if(keep.some(function(k){return k[0].indexOf(p[0])>-1||p[0].indexOf(k[0])>-1&&k[1]>=p[1];})) return; keep.push(p); }); R.keyphrases=keep;
+  // methods, sample, software, theories, stats
+  R.methods=PD_METHODS.filter(function(m){return m[1].test(methBody);}).map(function(m){return m[0];});
+  var samples=[], m2, re1=/\b[nN]\s*=\s*(\d{1,3}(?:,\d{3})+|\d{2,7})\b/g; while((m2=re1.exec(body))) samples.push("N = "+m2[1]);
+  var re2=/\b(\d{1,3}(?:,\d{3})+|\d{2,6})\s+(respondents|participants|firms|companies|employees|interviews|interviewees|observations|students|managers|organi[sz]ations|cases|articles|studies|papers|users|customers|hospitals|patients|countries)\b/gi; while((m2=re2.exec(body))) samples.push(m2[1]+" "+m2[2].toLowerCase());
+  R.samples=samples.filter(function(x,i){return samples.indexOf(x)===i;}).slice(0,8);
+  R.software=PD_SOFT.filter(function(s){ return s==="R"? /\b(R (software|version|package|Core)|in R\b|using R\b|R\s?\d\.\d)/.test(body) : new RegExp("\\b"+s.replace(/\./g,"\\.")+"\\b").test(body); });
+  var th=PD_THEORIES.filter(function(t){return new RegExp("\\b"+t.replace(/[-]/g,"[- ]")+"\\b","i").test(body);}), m3, re3=/\b((?:[A-Z][a-z]+[- ]){1,4})[Tt]heory\b/g; while((m3=re3.exec(body))){ var nm=(m3[1]+"theory").trim(); if(!/^(The|This|Our|A|In|Of|Grounded|Prior|Existing|Current|Management|Organization|Organisation|Previous|Further|Future)\b/.test(nm) && th.map(function(x){return x.toLowerCase();}).indexOf(nm.toLowerCase())<0) th.push(nm); }
+  R.theories=th.slice(0,12);
+  R.figures=(body.match(/\b(Figure|Fig\.)\s*\d+/gi)||[]).map(function(x){return x.replace(/\s+/g," ").replace(/^fig\./i,"Figure");}).filter(function(x,i,a){return a.indexOf(x)===i;}).length;
+  R.tables=(body.match(/\bTable\s*\d+/gi)||[]).filter(function(x,i,a){return a.indexOf(x)===i;}).length;
+  R.pvalues=(body.match(/\bp\s*[<=>≤]\s*0?\.\d+/gi)||[]).length;
+  // references
+  R.refs=pdRefs(refText);
+  R.cites=pdCites(body);
+  R.refs.forEach(function(r){ r.count=0; R.cites.list.forEach(function(c){ if(c.num!=null){ if(r.num===c.num) r.count+=c.n; } else if(r.surname && c.surname.toLowerCase()===r.surname.toLowerCase() && (!r.year||!c.year||String(r.year).slice(0,4)===String(c.year).slice(0,4))) { r.count+=c.n; c.matched=true; } }); });
+  R.cites.list.forEach(function(c){ if(c.num!=null) c.matched=R.refs.some(function(r){return r.num===c.num;}); });
+  // hypotheses & variables
+  pdVars(R,sents,body);
+  R.check=PD_CHECK.map(function(c){return [c[0],c[1](body,R)];});
+  R.type=R.methods.indexOf("Systematic literature review")>-1||R.methods.indexOf("Meta-analysis")>-1?"Literature review / meta-analysis":
+    (R.methods.some(function(m){return /Interviews|Case study|Thematic|Grounded|Gioia|Ethnography|Content analysis/.test(m);}) && R.methods.some(function(m){return /Survey|Regression|Structural|Experiment|ANOVA|Factor|Panel/.test(m);}))?"Empirical: mixed methods":
+    R.methods.some(function(m){return /Survey|Regression|Structural|Experiment|ANOVA|Factor|Panel|Machine/.test(m);})?"Empirical: quantitative":
+    R.methods.some(function(m){return /Interviews|Case study|Thematic|Grounded|Gioia|Ethnography|Content/.test(m);})?"Empirical: qualitative":"Conceptual or theoretical (no empirical method detected)";
+  return R; }
+
+function pdRefs(t){ if(!t) return []; var L=t.split(/\n/).map(function(x){return x.trim();}).filter(Boolean), out=[], numbered=L.filter(function(l){return /^(\[\d+\]|\d{1,3}\.\s)/.test(l);}).length>L.length*0.2, curr="";
+  var startAY=/^[A-Z][A-Za-z'’\-]+(?:\s[A-Z][A-Za-z'’\-]+)?,\s*(?:[A-Z]\.|[A-Z][a-z]+)|^[A-Z][A-Za-z'’\-]+\s[A-Z]{1,3}[,.]\s|^[A-Z][A-Za-z'’\-]+,\s[A-Z]\.\s?[A-Z]?\.?/;
+  L.forEach(function(l){ var isStart=numbered? /^(\[\d+\]|\d{1,3}\.\s)/.test(l) : (startAY.test(l) && (curr.length>40 && /[.\d)]$|\b10\.\d{4,}/.test(curr)));
+    if(isStart && curr){ out.push(curr); curr=l; } else curr=curr? (/-$/.test(curr)? curr.slice(0,-1)+l : curr+" "+l) : l; });
+  if(curr) out.push(curr);
+  return out.filter(function(r){return r.length>25 && /\b(19|20)\d{2}|n\.d\./.test(r);}).slice(0,400).map(function(r,i){ var num=null, m=r.match(/^\[(\d+)\]|^(\d{1,3})\.\s/); if(m){ num=+(m[1]||m[2]); r=r.replace(/^(\[\d+\]|\d{1,3}\.)\s*/,""); }
+    var y=(r.match(/\((\d{4}[a-z]?|n\.d\.)\)/)||r.match(/\b((?:19|20)\d{2}[a-z]?)\b/)||[])[1]||"", sn=(r.match(/^([A-Z][A-Za-z'’\-]+(?:\s(?:van|de|der|von|da|di|del|le|la)\s[A-Z][A-Za-z'’\-]+)?)/)||[])[1]||"", d=r.match(/\b10\.\d{4,9}\/[^\s"<>]+/);
+    var title=""; var tm=r.match(/\(\d{4}[a-z]?\)\.?\s*(.+?[.?!])\s/); if(tm) title=tm[1]; else { var parts=r.split(/\.\s+/); title=parts.length>2?parts[1]:""; }
+    return {i:i+1,num:num,text:r,year:y,surname:sn,title:title.slice(0,250),doi:d?d[0].replace(/[.,;)\]]+$/,""):""}; }); }
+
+function pdCites(body){ var map={}, total=0, m, b=body.replace(/\s+/g," ");
+  function add(sn,y,num){ var k=num!=null?"#"+num:sn+"|"+y; if(!map[k]) map[k]={surname:sn||"",year:y||"",num:num,n:0}; map[k].n++; total++; }
+  var reP=/\(([^()]{0,400}?\b(?:19|20)\d{2}[a-z]?[^()]{0,200}?)\)/g; while((m=reP.exec(b))){ m[1].split(/;/).forEach(function(part){ var mm=part.match(/([A-Z][A-Za-z'’\-]+(?:\s(?:van|de|der|von)\s[A-Z][A-Za-z'’\-]+)?)(?:\s+et\s+al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’\-]+)?,?\s+((?:19|20)\d{2}[a-z]?)/); if(mm && !/^(Table|Figure|Fig|Appendix|Study|Wave|Phase|Hypothesis|Section|Model)$/.test(mm[1])) add(mm[1],mm[2]); }); }
+  var reN=/\b([A-Z][A-Za-z'’\-]+)(?:\s+et\s+al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’\-]+)?\s+\(((?:19|20)\d{2}[a-z]?)\)/g; while((m=reN.exec(b))){ if(!/^(Table|Figure|Fig|In|See|The|Study)$/.test(m[1])) add(m[1],m[2]); }
+  var reB=/\[(\d{1,3}(?:\s*[-–,]\s*\d{1,3})*)\]/g; while((m=reB.exec(b))){ m[1].split(",").forEach(function(p){ var r=p.split(/[-–]/).map(function(x){return +x.trim();}); if(r.length===2&&r[1]>=r[0]&&r[1]-r[0]<50){ for(var k=r[0];k<=r[1];k++) add("","",k); } else if(isFinite(r[0])) add("","",r[0]); }); }
+  var list=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return b.n-a.n;}); return {list:list,total:total}; }
+
+function pdVars(R,sents,body){ var hyp=[], seen={};
+  sents.forEach(function(s){ var m=s.match(/^[^.]{0,40}?\b(H\d+[a-z]?|Hypothesis\s+\d+[a-z]?|Proposition\s+\d+[a-z]?|P\d+[a-z]?)\s*[:.)]\s*(.{15,})/); if(m){ var k=m[1].replace(/Hypothesis\s+/i,"H").replace(/Proposition\s+/i,"P"); if(!seen[k]){ seen[k]=1; hyp.push({id:k,text:m[2]}); } }
+    else if(/\bwe (hypothesi[sz]e|propose|predict|expect) that\b/i.test(s) && hyp.length<20) hyp.push({id:"H?",text:s.replace(/^.*?\bwe (hypothesi[sz]e|propose|predict|expect) that\s*/i,"")}); });
+  R.hypotheses=hyp.slice(0,25);
+  var rel=[];
+  function dir(t){ return /\b(positive|positively|increase|increases|enhance|enhances|improve|improves|strengthen|strengthens|higher)\b/i.test(t)?"+":/\b(negative|negatively|decrease|decreases|reduce|reduces|weaken|weakens|lower|undermine|undermines)\b/i.test(t)?"−":""; }
+  (hyp.length?hyp:R.findings.concat(R.aim).map(function(t){return {id:"",text:t};})).forEach(function(h){ var t=h.text.replace(/\s+/g," "), m;
+    if((m=t.match(/^(.+?)\s+(?:partially |fully |positively |negatively )?mediates?\s+the\s+(?:positive |negative )?(?:relationship|association|effect|link|impact)s?\s+(?:between\s+(.+?)\s+and\s+(.+?)|of\s+(.+?)\s+on\s+(.+?))(?:[.,;]|$)/i))) rel.push({type:"med",m:pdClean(m[1]),x:pdClean(m[2]||m[4]),y:pdClean(m[3]||m[5]),id:h.id,sign:""});
+    else if((m=t.match(/^(.+?)\s+(?:positively |negatively |significantly )?moderates?\s+the\s+(?:positive |negative )?(?:relationship|association|effect|link|impact)s?\s+(?:between\s+(.+?)\s+and\s+(.+?)|of\s+(.+?)\s+on\s+(.+?))(?:[.,;]|$)/i))) rel.push({type:"mod",w:pdClean(m[1]),x:pdClean(m[2]||m[4]),y:pdClean(m[3]||m[5]),id:h.id,sign:dir(m[0])});
+    else if((m=t.match(/^(.+?)\s+(?:is|are|will be|would be)\s+(?:(positively|negatively|significantly|strongly|directly)\s+)?(?:related|associated|linked|correlated)\s+(?:to|with)\s+(.+?)(?:[.,;]|$)/i))) rel.push({type:"dir",x:pdClean(m[1]),y:pdClean(m[3]),id:h.id,sign:dir(m[0])});
+    else if((m=t.match(/^(.+?)\s+(?:will\s+|would\s+|does\s+|do\s+)?(?:(positively|negatively|significantly|strongly|directly)\s+)?(affects?|influences?|predicts?|impacts?|increases?|decreases?|reduces?|enhances?|improves?|leads? to|drives?|determines?|shapes?|strengthens?|weakens?|promotes?|hinders?|undermines?|contributes? to|has an? (?:positive|negative|significant)? ?(?:effect|impact|influence) on)\s+(.+?)(?:[.,;]|$)/i))) rel.push({type:"dir",x:pdClean(m[1]),y:pdClean(m[4]),id:h.id,sign:dir(m[0])}); });
+  R.relations=rel.filter(function(r){return (r.x&&r.y)&&r.x.length>2&&r.y.length>2;});
+  function grab(re){ var m=body.match(re); return m? pdClean(m[1]) : ""; }
+  R.dv=grab(/\b(?:the |our |main )?dependent variables? (?:is|are|was|were|in this study is)\s+(.+?)(?:[.;(]|$)/im)||grab(/([^.;]{3,60}?)\s+(?:is|was|serves as|served as)\s+(?:the|our)\s+dependent variable/im);
+  R.iv=grab(/\b(?:the |our |main )?independent variables? (?:is|are|was|were|include|includes)\s+(.+?)(?:[.;(]|$)/im)||grab(/([^.;]{3,60}?)\s+(?:is|was|serves as|served as)\s+(?:the|our)\s+independent variable/im);
+  R.dv=R.dv.replace(/,\s*(measured|operationali[sz]ed|which|captured|assessed|using|as)\b.*$/i,"");
+  var src={},tgt={}; R.relations.forEach(function(r){ src[r.x]=1; tgt[r.y]=1; });
+  var lc=function(o){ var seen={}; return Object.keys(o).filter(function(k){ var l=k.toLowerCase(); if(seen[l]) return false; seen[l]=1; return true; }); };
+  var inSet=function(o,k){ return Object.keys(o).some(function(t){return t.toLowerCase()===k.toLowerCase();}); };
+  if(!R.iv) R.iv=lc(src).filter(function(k){return !inSet(tgt,k);}).join("; ");
+  if(!R.dv) R.dv=lc(tgt).filter(function(k){return !inSet(src,k);}).join("; ");
+  R.mediators=lc(R.relations.filter(function(r){return r.type==="med";}).reduce(function(o,r){o[r.m]=1;return o;},{})).join("; ");
+  R.moderators=lc(R.relations.filter(function(r){return r.type==="mod";}).reduce(function(o,r){o[r.w]=1;return o;},{})).join("; ");
+  R.controls=grab(/\b(?:we control(?:led)? for|control variables (?:include|included|are|were))\s+(.+?)(?:[.;]|$)/im); }
+
+function pdModelText(R){ return R.relations.map(function(r){ var lab=(r.id?r.id:"")+(r.sign?" "+r.sign:"");
+  if(r.type==="med") return r.x+" => "+r.m+" => "+r.y+(lab?" ; "+lab:""); if(r.type==="mod") return r.w+" ~> "+r.x+" => "+r.y+(lab?" ; "+lab:""); return r.x+" => "+r.y+(lab?" ; "+lab:""); }).join("\n"); }
+function pdParseModel(txt){ var rel=[]; txt.split(/\n/).forEach(function(l){ l=l.trim(); if(!l) return; var parts=l.split(";"), lab=(parts[1]||"").trim(), body=parts[0];
+  var sign=/[+]/.test(lab)?"+":/[−-]$|−|\s-\s?$/.test(lab)?"−":"", id=lab.replace(/[+−-]/g,"").trim();
+  if(body.indexOf("~>")>-1){ var a=body.split("~>"), b=a[1].split("=>"); if(b.length===2) rel.push({type:"mod",w:a[0].trim(),x:b[0].trim(),y:b[1].trim(),id:id,sign:sign}); return; }
+  var n=body.split("=>").map(function(x){return x.trim();}).filter(Boolean); if(n.length===3) rel.push({type:"med",x:n[0],m:n[1],y:n[2],id:id,sign:sign}); else if(n.length===2) rel.push({type:"dir",x:n[0],y:n[1],id:id,sign:sign}); }); return rel; }
+
+function pdDiagram(rel,controls){ if(!rel.length) return "";
+  var norm=function(s){return s.toLowerCase();}, nodes={}, edges=[], mods=[];
+  function node(n){ var k=norm(n); if(!nodes[k]) nodes[k]={label:n,src:0,tgt:0,med:false}; return k; }
+  rel.forEach(function(r){ if(r.type==="med"){ var x=node(r.x),m=node(r.m),y=node(r.y); nodes[m].med=true; edges.push([x,m,r.id?r.id+" (a)":"a",""]); edges.push([m,y,r.id?r.id+" (b)":"b",""]); edges.push([x,y,"direct","",true]); }
+    else { var x2=node(r.x),y2=node(r.y); edges.push([x2,y2,(r.id||"")+(r.sign?" ("+r.sign+")":""),r.sign]); if(r.type==="mod") mods.push([node(r.w),x2,y2,r.id]); } });
+  mods.forEach(function(m){ nodes[m[0]].modr=true; });
+  edges.forEach(function(e){ nodes[e[0]].src++; nodes[e[1]].tgt++; });
+  var cols={0:[],1:[],2:[]}; Object.keys(nodes).forEach(function(k){ var n=nodes[k]; if(n.modr&&!n.src&&!n.tgt) return; var c=n.med||(n.src&&n.tgt)?1:(n.tgt?2:0); n.col=c; cols[c].push(k); });
+  var hasMid=cols[1].length>0, X={0:20,1:hasMid?355:0,2:hasMid?690:600}, bw=200, bh=48, gap=26, arcs=hasMid&&edges.some(function(e){return !e[4]&&nodes[e[0]].col===0&&nodes[e[1]].col===2;}), top=(mods.length?110:30)+(arcs?60:0), rows=Math.max(cols[0].length,cols[1].length,cols[2].length,1), H=top+rows*(bh+gap)+(controls?70:20), W=hasMid?910:820;
+  Object.keys(cols).forEach(function(c){ var list=cols[c], off=(rows-list.length)*(bh+gap)/2; list.forEach(function(k,i){ nodes[k].x=X[c]; nodes[k].y=top+off+i*(bh+gap); }); });
+  function wrap(t){ var w=t.split(" "), lines=[""]; w.forEach(function(x){ if((lines[lines.length-1]+" "+x).trim().length>28 && lines.length<2) lines.push(x); else lines[lines.length-1]=(lines[lines.length-1]+" "+x).trim(); }); if(lines[1]&&lines[1].length>30) lines[1]=lines[1].slice(0,28)+"…"; return lines; }
+  function box(n,col){ var L=wrap(n.label), fill=col===0?"rgba(42,120,214,.16)":col===1?"rgba(201,166,107,.16)":"rgba(196,85,0,.18)", st=col===0?"#2a78d6":col===1?"#c9a66b":"#c45500";
+    return "<rect x='"+n.x+"' y='"+n.y+"' width='"+bw+"' height='"+bh+"' rx='8' fill='"+fill+"' stroke='"+st+"'/>"+L.map(function(t,i){ return "<text x='"+(n.x+bw/2)+"' y='"+(n.y+bh/2+(L.length===1?4:(i===0?-4:12)))+"' fill='#f4f1ea' font-size='12' text-anchor='middle' font-family='Inter,Arial'>"+esc(t)+"</text>"; }).join(""); }
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 "+W+" "+H+"' width='100%' style='max-width:"+W+"px;background:#0b0c0e;border-radius:10px'><defs><marker id='pa' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0,0 L9,4.5 L0,9 z' fill='#cfcabd'/></marker></defs>";
+  svg+="<text x='"+(X[0]+bw/2)+"' y='"+(top-10)+"' fill='#2a78d6' font-size='11' text-anchor='middle' font-family='Inter,Arial'>INDEPENDENT</text>"+(hasMid?"<text x='"+(X[1]+bw/2)+"' y='"+(top-10)+"' fill='#c9a66b' font-size='11' text-anchor='middle' font-family='Inter,Arial'>MEDIATOR</text>":"")+"<text x='"+(X[2]+bw/2)+"' y='"+(top-10)+"' fill='#c45500' font-size='11' text-anchor='middle' font-family='Inter,Arial'>DEPENDENT</text>";
+  var mids={};
+  edges.forEach(function(e){ var a=nodes[e[0]], b=nodes[e[1]]; if(a.col==null||b.col==null) return; var x1=a.x+bw, y1=a.y+bh/2, x2=b.x-2, y2=b.y+bh/2;
+    if(e[4] && hasMid && a.col===0 && b.col===2){ var cy=Math.max(a.y,b.y)+bh+gap*0.6+10; svg+="<path d='M"+(a.x+bw/2)+","+(a.y+bh)+" C"+(a.x+bw/2)+","+cy+" "+(b.x+bw/2)+","+cy+" "+(b.x+bw/2)+","+(b.y+bh+2)+"' fill='none' stroke='#6b6a63' stroke-dasharray='4 4' marker-end='url(#pa)'/><text x='"+((a.x+b.x+bw)/2)+"' y='"+(cy-4)+"' fill='#a8a79f' font-size='10.5' text-anchor='middle' font-family='Inter,Arial'>direct effect (c′)</text>"; return; }
+    var mx, my; if(hasMid && a.col===0 && b.col===2){ var sx=a.x+bw/2, sy=a.y, ex=b.x+bw/2, ey=b.y-2, cy2=Math.min(a.y,b.y)-55; svg+="<path d='M"+sx+","+sy+" C"+sx+","+cy2+" "+ex+","+cy2+" "+ex+","+ey+"' fill='none' stroke='#cfcabd' stroke-width='1.4' marker-end='url(#pa)'/>"; mx=(sx+3*sx+3*ex+ex)/8; my=(sy+6*cy2+ey)/8; }
+    else { svg+="<line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"' stroke='#cfcabd' stroke-width='1.4' marker-end='url(#pa)'/>"; mx=(x1+x2)/2; my=(y1+y2)/2; } mids[e[0]+">"+e[1]]=[mx,my];
+    if(e[2]) svg+="<text x='"+mx+"' y='"+(my-6)+"' fill='#f4f1ea' font-size='11' text-anchor='middle' font-family='Inter,Arial' paint-order='stroke' stroke='#0b0c0e' stroke-width='4'>"+esc(e[2])+"</text>"; });
+  mods.forEach(function(m,i){ var w=nodes[m[0]], p=mids[m[1]+">"+m[2]]; if(!p) return; var wx=Math.min(W-bw-10,Math.max(10,p[0]-bw/2+i*30)), wy=12; w.x=wx; w.y=wy;
+    svg+=box(w,3).replace(/rgba\(196,85,0,\.18\)/,"rgba(120,120,120,.18)").replace(/stroke='#c45500'/,"stroke='#8d8678' stroke-dasharray='5 3'")+"<line x1='"+(wx+bw/2)+"' y1='"+(wy+bh)+"' x2='"+p[0]+"' y2='"+(p[1]-3)+"' stroke='#8d8678' stroke-dasharray='5 4' marker-end='url(#pa)'/><text x='"+(wx+bw+6)+"' y='"+(wy+14)+"' fill='#a8a79f' font-size='10.5' font-family='Inter,Arial'>moderator"+(m[3]?" ("+esc(m[3])+")":"")+"</text>"; });
+  Object.keys(nodes).forEach(function(k){ var n=nodes[k]; if(n.col!=null) svg+=box(n,n.col); });
+  if(controls) svg+="<rect x='20' y='"+(H-56)+"' width='"+(W-40)+"' height='40' rx='8' fill='none' stroke='#6b6a63' stroke-dasharray='3 3'/><text x='34' y='"+(H-31)+"' fill='#a8a79f' font-size='12' font-family='Inter,Arial'>Controls: "+esc(controls.slice(0,110))+"</text>";
+  return svg+"</svg>"; }
+
+function pdRender(R){ pdLast=R; var o=[];
+  var card=function(v,l){return "<div class='stat2'><div class='v'>"+v+"</div><div class='l'>"+l+"</div></div>";};
+  o.push("<div class='pdhead'><h3>"+esc(R.title||"Untitled paper")+"</h3><p>"+(R.authors?esc(R.authors)+" · ":"")+(R.year?esc(String(R.year))+" · ":"")+(R.doi?"<a href='https://doi.org/"+esc(R.doi)+"' target='_blank' rel='noopener'>doi.org/"+esc(R.doi)+"</a> · ":"")+"<span class='pill'>"+esc(R.type)+"</span></p></div>");
+  o.push("<div class='stats2'>"+card(R.pages||"—","pages")+card(R.words.toLocaleString(),"words")+card(Math.max(1,Math.round(R.words/230))+" min","reading time")+card(R.refs.length,"references")+card(R.cites.total,"in-text citations")+card(R.hypotheses.length,"hypotheses")+card(R.figures,"figures")+card(R.tables,"tables")+"</div>");
+  o.push("<div class='btns'><button class='b' id='pdMd'>Download full report</button><button class='b g' id='pdRefCsv'>Download references (CSV)</button><button class='b g' id='pdLit'>Add to literature matrix (tool 28)</button></div>");
+  var sec=function(id,title,inner,open){ return "<details class='pdsec'"+(open?" open":"")+"><summary><b>"+title+"</b></summary><div class='body'>"+inner+"</div></details>"; };
+  var list=function(a,empty){ return a&&a.length? "<ul class='pdl'>"+a.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul>" : "<p style='color:var(--dim)'>"+(empty||"Nothing detected.")+"</p>"; };
+  o.push(sec("sum","1. Summary",(R.abstract?"<p><span class='dl'>Abstract</span>"+esc(R.abstract)+"</p>":"<p style='color:var(--dim)'>No abstract section detected.</p>")+"<p style='margin-top:10px'><span class='dl'>Key sentences (automatic extractive summary)</span></p>"+list(R.keySentences),true));
+  o.push(sec("struct","2. Structured breakdown","<div class='pdgrid'>"+[["Aim / research question",R.aim.concat(R.questions.slice(0,1))],["Research gap",R.gap],["Method",R.methodS],["Main findings",R.findings],["Contribution and implications",R.contribution],["Limitations and future research",R.limitations]].map(function(x){return "<div class='pdbox'><span class='dl'>"+x[0]+"</span>"+list(x[1])+"</div>";}).join("")+"</div>",true));
+  var kwHtml=(R.authorKeywords.length?"<p><span class='dl'>Author keywords</span>"+R.authorKeywords.map(function(k){return "<span class='chip'>"+esc(k)+"</span>";}).join("")+"</p>":"")+"<p style='margin-top:8px'><span class='dl'>Most important phrases in the text</span>"+R.keyphrases.map(function(k){return "<span class='chip' title='"+k[1]+" mentions'>"+esc(k[0])+" <small>"+k[1]+"</small></span>";}).join("")+"</p>";
+  o.push(sec("kw","3. Keywords and key phrases",kwHtml,true));
+  var mt=R.relations.length?pdModelText(R):"";
+  o.push(sec("var","4. Variables, hypotheses and model diagram",
+    "<div class='pdgrid'><div class='pdbox'><span class='dl'>Independent variable(s)</span>"+esc(R.iv||"none detected")+"</div><div class='pdbox'><span class='dl'>Dependent variable(s)</span>"+esc(R.dv||"none detected")+"</div><div class='pdbox'><span class='dl'>Mediator(s)</span>"+esc(R.mediators||"none detected")+"</div><div class='pdbox'><span class='dl'>Moderator(s)</span>"+esc(R.moderators||"none detected")+"</div><div class='pdbox'><span class='dl'>Control variables</span>"+esc(R.controls||"none detected")+"</div></div>"+
+    "<p style='margin-top:10px'><span class='dl'>Hypotheses found ("+R.hypotheses.length+")</span></p>"+(R.hypotheses.length?"<ul class='pdl'>"+R.hypotheses.map(function(h){return "<li><b>"+esc(h.id)+"</b> "+esc(h.text)+"</li>";}).join("")+"</ul>":"<p style='color:var(--dim)'>No hypotheses detected. Common in qualitative, review and conceptual papers.</p>")+
+    "<p style='margin-top:10px'><span class='dl'>Model diagram</span>Detected automatically; edit the relationships below and click Redraw to fix anything. Format: <code>X =&gt; Y ; H1 +</code> · mediation <code>X =&gt; M =&gt; Y ; H2</code> · moderation <code>W ~&gt; X =&gt; Y ; H3</code></p><textarea id='pdModel' style='min-height:90px' placeholder='Training => Reporting ; H1 +'>"+esc(mt)+"</textarea><div class='btns'><button class='b' id='pdRedraw'>Redraw diagram</button><button class='b g' id='pdSvg'>Download diagram (SVG)</button></div><div id='pdDiag' style='margin-top:10px'>"+(mt?pdDiagram(R.relations,R.controls):"<p style='color:var(--dim)'>No relationships detected. Type them in the box above to draw your own model.</p>")+"</div>",true));
+  var cnt=R.refs.filter(function(r){return r.count;}).length, notIn=R.cites.list.filter(function(c){return !c.matched;});
+  o.push(sec("refs","5. References ("+R.refs.length+" in the list, "+R.cites.list.length+" distinct works cited in the text)",
+    "<input id='pdRefQ' placeholder='Search references (author, year, word)' style='margin-bottom:8px'><div class='refbox' id='pdRefList'></div>"+
+    "<p style='margin-top:12px'><span class='dl'>Most cited inside the text</span></p>"+(R.cites.list.length?"<table><tr><th>Work</th><th>Times cited</th><th>In reference list?</th></tr>"+R.cites.list.slice(0,15).map(function(c){return "<tr><td>"+(c.num!=null?"["+c.num+"]":esc(c.surname)+" ("+esc(c.year)+")")+"</td><td class='num'>"+c.n+"</td><td>"+(c.matched?"✓":"<span class='warn'>not found</span>")+"</td></tr>";}).join("")+"</table>":"<p style='color:var(--dim)'>No in-text citations detected.</p>")+
+    (notIn.length?"<p class='warn' style='margin-top:6px'>"+notIn.length+" work(s) cited in the text could not be matched to the reference list (parsing limits or a real omission).</p>":"")+"<p style='color:var(--muted)'>"+cnt+" of "+R.refs.length+" listed references were matched to citations in the text.</p>",false));
+  o.push(sec("meth","6. Methods, sample, theories and software","<div class='pdgrid'>"+[["Paper type",[R.type]],["Methods detected",R.methods],["Sample size mentions",R.samples],["Theories and frameworks",R.theories],["Software",R.software],["Statistics",[R.pvalues+" p-values reported"]]].map(function(x){return "<div class='pdbox'><span class='dl'>"+x[0]+"</span>"+(x[1].length?x[1].map(function(v){return "<span class='chip'>"+esc(v)+"</span>";}).join(""):"<p style='color:var(--dim)'>none detected</p>")+"</div>";}).join("")+"</div>",false));
+  o.push(sec("def","7. Definitions of key concepts",list(R.definitions,"No explicit definitions detected."),false));
+  o.push(sec("crit","8. Critical reading checklist","<p style='color:var(--muted)'>Automatic checks of what the paper reports. A missing item is a question to ask, not proof of a flaw.</p><table>"+R.check.map(function(c){return "<tr><td>"+(c[1]?"✓":"<span class='warn'>?</span>")+"</td><td>"+esc(c[0])+"</td></tr>";}).join("")+"</table>",false));
+  o.push(sec("struct2","9. Paper structure","<p>Sections detected: "+(R.sectionsFound.length?R.sectionsFound.map(function(s){return "<span class='chip'>"+esc(s)+"</span>";}).join(""):"none")+"</p>",false));
+  $("pdOut").innerHTML=o.join("");
+  function drawRefs(){ var q=$("pdRefQ").value.trim().toLowerCase(), list=R.refs.filter(function(r){return !q||r.text.toLowerCase().indexOf(q)>-1;});
+    $("pdRefList").innerHTML=list.length? list.map(function(r){ return "<div class='refi'><span class='rn'>"+(r.num!=null?"["+r.num+"]":r.i)+"</span><div>"+esc(r.text)+"<div class='ra'>"+(r.count?"<span class='chip'>cited "+r.count+"× in text</span>":"")+(r.doi?"<a href='https://doi.org/"+esc(r.doi)+"' target='_blank' rel='noopener'>DOI ↗</a>":"")+"<a href='https://scholar.google.com/scholar?q="+encodeURIComponent((r.title||r.text).slice(0,200))+"' target='_blank' rel='noopener'>Google Scholar ↗</a></div></div></div>"; }).join("") : "<p style='color:var(--dim)'>"+(R.refs.length?"No match.":"No reference list detected. If the paper has one, check that its heading says References or Bibliography.")+"</p>"; }
+  drawRefs(); $("pdRefQ").addEventListener("input",drawRefs);
+  on("pdRedraw",function(){ var rel=pdParseModel($("pdModel").value); $("pdDiag").innerHTML=rel.length?pdDiagram(rel,R.controls):"<p class='warn'>Use lines like: X =&gt; Y ; H1 +</p>"; });
+  on("pdSvg",function(){ var s=$("pdDiag").querySelector("svg"); if(s) download("model_diagram.svg",s.outerHTML); });
+  on("pdRefCsv",function(){ download("references.csv",toCsv([["No","Reference","First author","Year","Title (guess)","DOI","Times cited in text"]].concat(R.refs.map(function(r){return [r.num!=null?r.num:r.i,r.text,r.surname,r.year,r.title,r.doi,r.count];})))); });
+  on("pdMd",function(){ download("paper_decoded.md",pdReport(R)); });
+  on("pdLit",function(){ var d=ltRead(); d.push([R.authors,String(R.year||""),R.title,R.methods.join(", ")||R.type,R.samples.join(", "),(R.findings[0]||R.keySentences[0]||""),(R.gap[0]||R.limitations[0]||"")]); ltDraw(d); $("pdLit").textContent="Added ✓ (see the Design & writing tab)"; }); }
+
+function pdReport(R){ var L=function(t,a){ return "## "+t+"\n"+(a&&a.length?a.map(function(x){return "- "+x;}).join("\n"):"- (none detected)")+"\n"; };
+  return ["# "+(R.title||"Untitled paper"),"",(R.authors?R.authors+" · ":"")+(R.year||"")+(R.doi?" · https://doi.org/"+R.doi:""),"Type: "+R.type,"",
+    "## Abstract",R.abstract||"(not detected)","",L("Key sentences",R.keySentences),L("Aim / research question",R.aim),L("Research gap",R.gap),L("Method",R.methodS),L("Findings",R.findings),L("Contribution",R.contribution),L("Limitations and future research",R.limitations),
+    L("Author keywords",R.authorKeywords),L("Key phrases",R.keyphrases.map(function(k){return k[0]+" ("+k[1]+")";})),L("Hypotheses",R.hypotheses.map(function(h){return h.id+" "+h.text;})),"## Model (edit format)","```",pdModelText(R)||"(none)","```","",
+    "Independent: "+(R.iv||"see model")+"  \nDependent: "+(R.dv||"see model")+"  \nControls: "+(R.controls||"none detected"),"",L("Methods",R.methods),L("Sample",R.samples),L("Theories",R.theories),L("Software",R.software),L("Definitions",R.definitions),
+    L("Critical reading checklist",R.check.map(function(c){return (c[1]?"[x] ":"[ ] ")+c[0];})),L("References ("+R.refs.length+")",R.refs.map(function(r){return r.text+(r.count?" — cited "+r.count+"× in text":"");})),"","_Generated by the Research Paper Decoder (rule-based; verify against the paper)._"].join("\n"); }
+
+function pdFromText(text){ var lines=text.split(/\r?\n/).map(function(t,i){return {t:t,size:0,page:1};}); var R=pdAnalyse({lines:lines,pages:"—"}); pdRender(R); return R; }
+async function pdFromPdf(buf){ var lib=await import(PDJS+"pdf.min.mjs"); lib.GlobalWorkerOptions.workerSrc=PDJS+"pdf.worker.min.mjs";
+  var pdf=await lib.getDocument({data:buf,isEvalSupported:false}).promise, lines=[];
+  for(var p=1;p<=pdf.numPages;p++){ $("pdStatus").textContent="Reading page "+p+" of "+pdf.numPages+"…"; var page=await pdf.getPage(p), tc=await page.getTextContent(), cur="", size=0, lastY=null;
+    tc.items.forEach(function(it){ if(!("str" in it)) return; var y=it.transform[5], s=Math.abs(it.transform[3])||it.height||0;
+      if(lastY!==null && Math.abs(y-lastY)>Math.max(2,s*0.5) && cur){ lines.push({t:cur,size:size,page:p}); cur=""; size=0; }
+      cur+=(cur&&!/\s$/.test(cur)&&it.str&&!/^\s/.test(it.str)?" ":"")+it.str; size=Math.max(size,s); lastY=y;
+      if(it.hasEOL && cur){ lines.push({t:cur,size:size,page:p}); cur=""; size=0; lastY=null; } });
+    if(cur) lines.push({t:cur,size:size,page:p}); }
+  lines=lines.map(function(l){ l.t=l.t.replace(/\s+/g," ").trim(); return l; }).filter(function(l){ return l.t && !/^\d{1,4}$/.test(l.t); });
+  if(lines.reduce(function(a,l){return a+l.t.length;},0)<500) throw new Error("scanned");
+  var R=pdAnalyse({lines:lines,pages:pdf.numPages}); pdRender(R); return R; }
+function pdHandle(file){ if(!file) return; $("pdOut").innerHTML=""; $("pdStatus").textContent="Reading "+file.name+"…";
+  var rd=new FileReader();
+  if(/\.txt$/i.test(file.name)){ rd.onload=function(){ pdFromText(rd.result); $("pdStatus").textContent="Decoded "+file.name+"."; }; rd.readAsText(file); return; }
+  rd.onload=function(){ pdFromPdf(new Uint8Array(rd.result)).then(function(){ $("pdStatus").textContent="Decoded "+file.name+". Everything was processed on your device."; }).catch(function(e){ $("pdStatus").innerHTML="<span class='warn'>"+(e&&e.message==="scanned"?"This PDF has almost no text layer (probably a scan). Try a text-based PDF, or paste the text instead.":"Could not read this PDF. Check your internet connection (the PDF reader library loads from jsDelivr) or paste the text instead.")+"</span>"; }); };
+  rd.readAsArrayBuffer(file); }
+$("pdFile").addEventListener("change",function(){ pdHandle(this.files[0]); this.value=""; });
+var drop=$("pdDrop"); ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+drop.addEventListener("drop",function(e){ var f=e.dataTransfer.files[0]; if(f) pdHandle(f); });
+on("pdTextGo",function(){ var t=$("pdText").value; if(t.trim().length<300){ $("pdStatus").textContent="Paste the full text of a paper (at least a few paragraphs)."; return; } pdFromText(t); $("pdStatus").textContent="Decoded the pasted text."; });
+on("pdEx",function(){ $("pdText").value=PD_EXAMPLE; $("pdTextGo").click(); });
+window.__pdFromText=pdFromText; window.__pdFromPdf=pdFromPdf;
+var PD_EXAMPLE=["Why Employees Report Phishing: Training, Trust and Manager Support","A. Researcher, B. Scholar and C. Example","Synthetic example paper written for this demo, 2026","","Abstract","Phishing remains one of the most common entry points for cyberattacks, yet little is known about why some employees report suspicious emails while others ignore them. This study examines how security awareness training influences phishing reporting, whether trust in the security team mediates this relationship, and whether manager support moderates it. Using a survey of 312 employees in four European firms, we find that training is positively related to reporting, that trust partially mediates the effect, and that the effect is stronger when manager support is high. We contribute to behavioural cybersecurity research by showing that reporting depends on relationships, not only on knowledge.","Keywords: phishing; security behaviour; training; trust; manager support","","1. Introduction","Organisations invest heavily in security awareness training (Bulgurcu et al., 2010). However, few studies have examined reporting as an outcome, even though reports give security teams early warning (Parsons et al., 2017). Drawing on protection motivation theory (Rogers, 1975) and the Safety-II perspective (Hollnagel, 2014), we ask why reporting succeeds in some teams and not in others.","","2. Theory and hypotheses","Training builds the knowledge employees need to recognise attacks (Bulgurcu et al., 2010; Parsons et al., 2017). Trust in the security team is defined as the willingness to rely on the security team's competence and intentions.","H1: Security awareness training is positively related to phishing reporting.","H2: Trust in the security team mediates the relationship between security awareness training and phishing reporting.","H3: Manager support moderates the relationship between security awareness training and phishing reporting.","","3. Method","We collected data through an online questionnaire from 312 employees (N = 312) in four firms, with a response rate of 41%. Measures were adapted from validated scales (Parsons et al., 2017; Venkatesh et al., 2003). The dependent variable is phishing reporting, measured with four items. We control for age, tenure and department. Cronbach's alpha exceeded .80 for all scales. We tested common method bias with Harman's single-factor test (Podsakoff et al., 2003). Hypotheses were tested with regression and the PROCESS macro in SPSS (Hayes, 2018). The study received ethics approval and all participants gave informed consent.","","4. Results","Results show that training was significantly related to reporting (β = .31, p < .001), supporting H1. The indirect effect through trust was significant (95% CI [.05, .14]), supporting H2. The interaction was significant (p = .012), supporting H3. The model explained 28% of the variance (R2 = .28). See Table 1 and Figure 1.","","5. Discussion","Our findings show that training works best where employees trust the security team and feel supported by their managers (Smith, 2021). Theoretical implications: reporting is a social behaviour, not only an individual decision.","","6. Limitations and future research","The cross-sectional design limits causal claims, and data are self-reported. Future research should use longitudinal or field data such as actual reporting logs.","","References","Bulgurcu, B., Cavusoglu, H., & Benbasat, I. (2010). Information security policy compliance: An empirical study of rationality-based beliefs and information security awareness. MIS Quarterly, 34(3), 523–548.","Hayes, A. F. (2018). Introduction to mediation, moderation, and conditional process analysis (2nd ed.). Guilford Press.","Hollnagel, E. (2014). Safety-I and Safety-II: The past and future of safety management. Ashgate.","Parsons, K., Calic, D., Pattinson, M., Butavicius, M., McCormac, A., & Zwaans, T. (2017). The Human Aspects of Information Security Questionnaire (HAIS-Q): Two further validation studies. Computers & Security, 66, 40–51.","Podsakoff, P. M., MacKenzie, S. B., Lee, J.-Y., & Podsakoff, N. P. (2003). Common method biases in behavioral research: A critical review of the literature and recommended remedies. Journal of Applied Psychology, 88(5), 879–903.","Rogers, R. W. (1975). A protection motivation theory of fear appeals and attitude change. The Journal of Psychology, 91(1), 93–114.","Venkatesh, V., Morris, M. G., Davis, G. B., & Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. MIS Quarterly, 27(3), 425–478."].join("\n");
 
 /* ================= PHD STARTER KIT (questionnaire) ================= */
 var KQ=[
