@@ -86,6 +86,7 @@ details.guide[open]>summary{border-bottom:1px solid rgba(42,120,214,.25)}
   <button class="tab" role="tab" aria-selected="true" data-t="qual">Qualitative · 11</button>
   <button class="tab" role="tab" aria-selected="false" data-t="quant">Quantitative · 15</button>
   <button class="tab" role="tab" aria-selected="false" data-t="design">Design &amp; writing · 8</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="kit">PhD starter kit</button>
   <button class="tab" role="tab" aria-selected="false" data-t="dir">Software directory</button>
 </div>
 
@@ -410,6 +411,15 @@ Bossuyt, Patrick M.</textarea>
 </div></details>
 </section>
 
+
+<!-- ================= PHD STARTER KIT ================= -->
+<section id="kit" hidden>
+<h2>PhD starter kit</h2>
+<p class="sub">Not everything: only the tools a new PhD candidate in social science or organisational research actually needs, in the order you will need them. Most are free; the paid ones are usually provided by the university.</p>
+<div class="verdict" id="kitDay1"></div>
+<div id="kitOut"></div>
+</section>
+
 <!-- ================= SOFTWARE DIRECTORY ================= -->
 <section id="dir" hidden>
 <h2>Software directory</h2>
@@ -484,7 +494,7 @@ function ols(y,X){ // X without intercept; returns object
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){
   document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected",x===t?"true":"false"); });
-  ["qual","quant","design","dir"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
+  ["qual","quant","design","kit","dir"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
 var hashTab=document.querySelector('[data-t="'+location.hash.slice(1)+'"]'); if(hashTab) hashTab.click();
 
 /* ---------- 01 codebook ---------- */
@@ -1022,6 +1032,33 @@ document.querySelectorAll("details > summary .n").forEach(function(sp){ var g=GU
   var d=document.createElement("details"); d.className="guide";
   d.innerHTML="<summary>📘 User guide: what it is and how to use it</summary><div class='gbody'><p><b>What it is.</b> "+g[0]+"</p><p><b>How to use it.</b> "+g[1]+"</p><p><b>What you get.</b> "+g[2]+"</p><p><b>Tip.</b> "+g[3]+"</p></div>";
   body.insertBefore(d,body.firstChild); });
+
+/* ================= PHD STARTER KIT ================= */
+var KIT=[
+["1. First week: set up","Zotero + Word plug-in","Free","Your reference library for the whole PhD. Save any paper with one click and insert citations in Word; the reference list builds itself in APA or any journal style.",["Install Zotero and the Zotero Connector for your browser.","Install the Word plug-in (comes with Zotero).","Save 5 papers you already know and cite one in a test document."],"1 hour","https://www.zotero.org"],
+["1. First week: set up","ORCID iD","Free","Your permanent researcher ID. Journals, funders and universities ask for it, and it keeps your publications linked to you even if your name is written differently on different papers.",["Register at orcid.org with your university email.","Add your education and employment.","Add publications as they appear."],"15 minutes","https://orcid.org"],
+["1. First week: set up","University storage (OneDrive / Teams / research drive)","University","The only place participant data should live. Ethics committees and GDPR require secure, university-managed storage.",["Ask IT which drive is approved for research data.","Create folders: literature, ethics, data-raw, data-anonymised, analysis, writing.","Never keep interview recordings on a personal phone or laptop."],"30 minutes","https://www.microsoft.com/microsoft-365/onedrive"],
+["1. First week: set up","Bitwarden (password manager)","Free + paid","Unique strong passwords for university, journal and survey accounts. Expected of anyone researching cybersecurity.",["Install the app and browser extension.","Turn on two-factor authentication.","Move your university and email passwords in first."],"30 minutes","https://bitwarden.com"],
+["2. Reading and planning","Google Scholar profile + alerts","Free","Follow your field automatically: alerts email you when key authors publish or when new papers cite a classic.",["Set alerts for your supervisor and 3–5 key authors.","Set a keyword alert for your topic.","Create a profile once you have a publication."],"20 minutes","https://scholar.google.com"],
+["2. Reading and planning","ResearchRabbit","Free","Drop in a few papers you like and it maps related papers and authors visually. The fastest way into a new literature.",["Create a collection with 3–5 core papers.","Explore similar and earlier work.","Send good finds to Zotero."],"30 minutes","https://www.researchrabbit.ai"],
+["2. Reading and planning","Obsidian or OneNote (notes)","Free","One place for reading notes, supervisor meeting notes and ideas. Obsidian links notes together; OneNote comes with Microsoft 365.",["Make one note per paper (or use the literature matrix, tool 28).","Keep a running supervisor-meetings note with dates and actions.","Review notes weekly."],"1 hour","https://obsidian.md"],
+["3. Ethics and data planning","DMPonline (data management plan)","Free","Many European funders and universities require a data management plan: what data you collect, where you store it, how long you keep it. DMPonline provides the templates.",["Ask your faculty which DMP template they use.","Fill it in alongside your ethics application.","Ask the faculty data steward to review it."],"2–3 hours","https://dmponline.dcc.ac.uk"],
+["3. Ethics and data planning","OSF (Open Science Framework)","Free","Pre-register your hypotheses and share materials. Pre-registration makes quantitative studies more credible to reviewers.",["Create a project for each study.","Upload your survey and analysis plan before collecting data.","Make it public when the paper is published."],"1 hour","https://osf.io"],
+["4. Collecting data","Qualtrics or LimeSurvey","University / free","Online surveys with skip logic, randomisation and exports to SPSS. Qualtrics is usually a university licence; LimeSurvey is a free, GDPR-friendly alternative.",["Get access through the university.","Build the survey from validated scales (tool 27).","Pilot it with 5 people before launch."],"2–3 hours","https://www.qualtrics.com"],
+["4. Collecting data","Microsoft Teams (interviews)","University","University-approved video calls and recordings for remote interviews, keeping recordings inside approved storage.",["Check your ethics approval allows recording.","Ask for consent again at the start of the recording.","Move the file to the research drive and delete other copies."],"30 minutes","https://www.microsoft.com/microsoft-teams"],
+["4. Collecting data","Whisper (local transcription)","Free","Transcribes interviews on your own computer, so recordings are never uploaded to an outside service.",["First ask IT if a university-approved transcription tool exists.","Otherwise install Whisper (or a desktop app built on it).","Anonymise transcripts (tool 08) before analysis."],"1–2 hours","https://github.com/openai/whisper"],
+["5. Analysing data","SPSS or JASP","University / free","Quantitative analysis: descriptives, regression, ANOVA, factor analysis. JASP is free and works like SPSS, with APA-style tables.",["Install JASP (free) or SPSS through the university.","Re-run one analysis from an earlier project as practice.","Save the analysis file next to the data for reproducibility."],"2 hours if you know SPSS","https://jasp-stats.org"],
+["5. Analysing data","ATLAS.ti, NVivo or QualCoder","University / free","Qualitative coding of interviews and documents: codes, memos, queries and network views for themes.",["Use the same one as your supervisor or group.","Import one transcript and code it with your codebook.","Export the code list and quotations."],"3–4 hours","https://atlasti.com"],
+["6. Writing and publishing","Microsoft Word with styles, or Overleaf","University / free","Word styles give an automatic table of contents and numbered tables and figures. Overleaf (LaTeX) is used when a journal or group prefers it.",["Use the built-in Heading 1/2 and Caption styles from day one.","Download the journal's template before writing a paper.","Use the university thesis template for the final thesis."],"1–2 hours","https://www.overleaf.com"],
+["6. Writing and publishing","LanguageTool","Free + paid","Grammar and style checking for academic English.",["Install the Word or browser add-in.","Set British or American English to match the journal.","Do not paste confidential data into online checkers."],"15 minutes","https://languagetool.org"],
+["6. Writing and publishing","diagrams.net (draw.io)","Free","Research model figures (X → M → Y with hypotheses), process diagrams and Gioia structures for papers and slides.",["Open it in the browser; no account needed.","Draw your research model.","Export as PNG or SVG at high resolution."],"30 minutes","https://www.drawio.com"],
+["6. Writing and publishing","PowerPoint (talks and posters)","University","Conference presentations, posters and supervisor updates.",["Make one master slide with university branding.","One message per slide; charts over tables.","For posters, use the university's A0 template."],"Already known","https://www.microsoft.com/microsoft-365/powerpoint"]
+];
+(function(){ var stages=[]; KIT.forEach(function(k){ if(stages.indexOf(k[0])<0) stages.push(k[0]); });
+  $("kitDay1").innerHTML="<b>Day-1 checklist:</b> install Zotero · create an ORCID iD · set up university storage folders · install a password manager. Add everything else when you reach that stage.";
+  $("kitOut").innerHTML=stages.map(function(st){ return "<h3 style='font-family:var(--serif);font-weight:500;font-size:22px;margin:20px 0 8px'>"+esc(st)+"</h3><div class='dgrid'>"+KIT.filter(function(k){return k[0]===st;}).map(function(k){ var free=/^free$/i.test(k[2]);
+    return "<div class='dcard'><div class='dtop'><b>"+esc(k[1])+"</b><span class='price "+(free?"pf":/free/i.test(k[2])?"pm":"pp")+"'>"+esc(k[2])+"</span></div><p>"+esc(k[3])+"</p><span class='dl'>First steps</span><ol style='margin:4px 0 6px 18px;color:var(--muted)'>"+k[4].map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol><p><span class='dl'>Time to learn</span> "+esc(k[5])+"</p><a href='"+k[6]+"' target='_blank' rel='noopener'>Official site ↗</a></div>"; }).join("")+"</div>"; }).join("")+
+   "<p style='color:var(--muted);margin-top:18px'>Left out on purpose: security testing tools (scanners, honeypots, exploit frameworks). An organisational cybersecurity PhD studies people and organisations; those tools are in the Software directory for reference only.</p>"; })();
 
 /* ================= SOFTWARE DIRECTORY ================= */
 var DIR=[
