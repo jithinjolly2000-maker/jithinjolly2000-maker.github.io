@@ -57,6 +57,18 @@ button.g{background:none;border-color:var(--line);color:var(--muted)}
 .memo small{color:var(--dim)}
 footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:30px}
 [hidden]{display:none!important}
+details.guide{background:rgba(42,120,214,.07);border-color:rgba(42,120,214,.35);margin-bottom:14px}
+details.guide>summary{border-bottom:0;padding:10px 14px;font-size:13px;color:#9cc3f0}
+details.guide[open]>summary{border-bottom:1px solid rgba(42,120,214,.25)}
+.gbody{padding:10px 14px 12px;font-size:13.5px}.gbody p{margin:4px 0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.dcard{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px 16px;font-size:13.5px}
+.dcard p{margin:6px 0;color:var(--muted)}.dcard p:first-of-type{color:var(--ink)}
+.dtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.price{font-size:11px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pf{background:rgba(80,170,110,.15);color:#8fd3a5}.pm{background:rgba(201,166,107,.15);color:#e4c88f}.pp{background:rgba(196,85,0,.18);color:#f0a46b}
+
 .lit{border-collapse:collapse;margin-top:8px}.lit th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:4px}.lit td{padding:3px;vertical-align:top}.lit textarea{min-height:60px;font-family:var(--sans)}
 @media(max-width:640px){.seg{grid-template-columns:1fr}.gioia{grid-template-columns:1fr}}
 </style>
@@ -65,7 +77,7 @@ footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid 
 <header><div class="mw">
   <a class="back" href="index.html">← Back to Jithin's world</a>
   <h1>Research Toolkit</h1>
-  <p class="lede">Thirty-four small tools for the parts of research that eat time: coding interviews, checking agreement, testing hypotheses, checking scale reliability, planning studies, ethics forms and references. I built them while thinking about the methods I used in my own survey research (SPSS, multiple regression, ANOVA) and the qualitative methods I want to use next.</p>
+  <p class="lede">Thirty-four small tools for the parts of research that eat time, each with a user guide: coding interviews, checking agreement, testing hypotheses, checking scale reliability, planning studies, ethics forms and references. Plus a directory of free and paid software for cybersecurity research and PhD work. I built them while thinking about the methods I used in my own survey research (SPSS, multiple regression, ANOVA) and the qualitative methods I want to use next.</p>
   <div class="pills"><span class="pill">Runs entirely in your browser</span><span class="pill">Nothing is uploaded</span><span class="pill">No sign-up</span><span class="pill">Every tool has example data</span></div>
 </div></header>
 
@@ -74,6 +86,7 @@ footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid 
   <button class="tab" role="tab" aria-selected="true" data-t="qual">Qualitative · 11</button>
   <button class="tab" role="tab" aria-selected="false" data-t="quant">Quantitative · 15</button>
   <button class="tab" role="tab" aria-selected="false" data-t="design">Design &amp; writing · 8</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="dir">Software directory</button>
 </div>
 
 <!-- ================= QUALITATIVE ================= -->
@@ -169,55 +182,55 @@ footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid 
 <h2>Quantitative analysis</h2>
 <p class="sub">For survey and numeric data. Paste numbers or a small table (comma, tab or semicolon separated; copying from Excel works). Results are for learning and checking; report final results from SPSS, R or similar.</p>
 
-<details><summary><span class="n">11</span><b>Descriptive statistics</b><span class="d">Mean, median, spread, 95% CI</span></summary><div class="body">
+<details><summary><span class="n">12</span><b>Descriptive statistics</b><span class="d">Mean, median, spread, 95% CI</span></summary><div class="body">
 <textarea id="dsText"></textarea>
 <div class="btns"><button class="b" id="dsGo">Describe</button><button class="b g" id="dsEx">Load example</button></div>
 <div class="out" id="dsOut"></div>
 </div></details>
 
-<details><summary><span class="n">12</span><b>Independent t-test</b><span class="d">Do two groups differ on average? (Welch)</span></summary><div class="body">
+<details><summary><span class="n">13</span><b>Independent t-test</b><span class="d">Do two groups differ on average? (Welch)</span></summary><div class="body">
 <p class="why">Welch's t-test does not assume equal variances, so it is the safer default.</p>
 <div class="row"><div><label>Group 1</label><textarea id="ttA"></textarea></div><div><label>Group 2</label><textarea id="ttB"></textarea></div></div>
 <div class="btns"><button class="b" id="ttGo">Test</button><button class="b g" id="ttEx">Load example</button></div>
 <div class="out" id="ttOut"></div>
 </div></details>
 
-<details><summary><span class="n">13</span><b>Chi-square test of independence</b><span class="d">Are two categories related?</span></summary><div class="body">
+<details><summary><span class="n">14</span><b>Chi-square test of independence</b><span class="d">Are two categories related?</span></summary><div class="body">
 <p class="why">Paste a table of counts. Optional first row and first column can hold labels.</p>
 <textarea id="chText"></textarea>
 <div class="btns"><button class="b" id="chGo">Test</button><button class="b g" id="chEx">Load example</button></div>
 <div class="out" id="chOut"></div>
 </div></details>
 
-<details><summary><span class="n">14</span><b>Correlation</b><span class="d">Pearson and Spearman for two variables</span></summary><div class="body">
+<details><summary><span class="n">15</span><b>Correlation</b><span class="d">Pearson and Spearman for two variables</span></summary><div class="body">
 <p class="why">Two columns: X and Y. A header row is fine.</p>
 <textarea id="coText"></textarea>
 <div class="btns"><button class="b" id="coGo">Correlate</button><button class="b g" id="coEx">Load example</button></div>
 <div class="out" id="coOut"></div>
 </div></details>
 
-<details><summary><span class="n">15</span><b>Multiple regression (OLS)</b><span class="d">Coefficients, p-values, R², VIF</span></summary><div class="body">
+<details><summary><span class="n">16</span><b>Multiple regression (OLS)</b><span class="d">Coefficients, p-values, R², VIF</span></summary><div class="body">
 <p class="why">First column is the outcome (Y), the rest are predictors. Includes VIF to check multicollinearity (above 5 is a warning, above 10 is a problem).</p>
 <textarea id="rgText" style="min-height:150px"></textarea>
 <div class="btns"><button class="b" id="rgGo">Run regression</button><button class="b g" id="rgEx">Load example</button></div>
 <div class="out" id="rgOut"></div>
 </div></details>
 
-<details><summary><span class="n">16</span><b>One-way ANOVA</b><span class="d">Do three or more groups differ?</span></summary><div class="body">
+<details><summary><span class="n">17</span><b>One-way ANOVA</b><span class="d">Do three or more groups differ?</span></summary><div class="body">
 <p class="why">One group per line. Optional label before a colon, e.g. <code>Group A: 4, 5, 3</code></p>
 <textarea id="anvText"></textarea>
 <div class="btns"><button class="b" id="anvGo">Run ANOVA</button><button class="b g" id="anvEx">Load example</button></div>
 <div class="out" id="anvOut"></div>
 </div></details>
 
-<details><summary><span class="n">17</span><b>Cronbach's alpha</b><span class="d">Do your scale items hang together?</span></summary><div class="body">
+<details><summary><span class="n">18</span><b>Cronbach's alpha</b><span class="d">Do your scale items hang together?</span></summary><div class="body">
 <p class="why">One row per respondent, one column per item of the same scale. Shows alpha, and alpha if each item were dropped.</p>
 <textarea id="crText" style="min-height:150px"></textarea>
 <div class="btns"><button class="b" id="crGo">Calculate</button><button class="b g" id="crEx">Load example</button></div>
 <div class="out" id="crOut"></div>
 </div></details>
 
-<details><summary><span class="n">18</span><b>Sample size calculator</b><span class="d">How many respondents do you need?</span></summary><div class="body">
+<details><summary><span class="n">19</span><b>Sample size calculator</b><span class="d">How many respondents do you need?</span></summary><div class="body">
 <p class="why">For estimating a proportion (Cochran's formula), with a correction for small populations.</p>
 <div class="row">
 <div><label>Confidence level</label><select id="ssZ"><option value="1.645">90%</option><option value="1.96" selected>95%</option><option value="2.576">99%</option></select></div>
@@ -230,14 +243,14 @@ footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid 
 <div class="out" id="ssOut"></div>
 </div></details>
 
-<details><summary><span class="n">19</span><b>Likert summary</b><span class="d">Distribution, mean and % agree per item</span></summary><div class="body">
+<details><summary><span class="n">20</span><b>Likert summary</b><span class="d">Distribution, mean and % agree per item</span></summary><div class="body">
 <p class="why">One row per respondent, one column per item, answers 1 to 5 (1 = strongly disagree). A header row with item names is fine.</p>
 <textarea id="lkText" style="min-height:150px"></textarea>
 <div class="btns"><button class="b" id="lkGo">Summarise</button><button class="b g" id="lkEx">Load example</button></div>
 <div class="out" id="lkOut"></div>
 </div></details>
 
-<details><summary><span class="n">20</span><b>Histogram and normality check</b><span class="d">Shape, skewness, kurtosis, Jarque–Bera</span></summary><div class="body">
+<details><summary><span class="n">21</span><b>Histogram and normality check</b><span class="d">Shape, skewness, kurtosis, Jarque–Bera</span></summary><div class="body">
 <p class="why">Many tests assume roughly normal data. This shows the shape and a simple normality test.</p>
 <textarea id="hiText"></textarea>
 <div class="btns"><button class="b" id="hiGo">Check</button><button class="b g" id="hiEx">Load example</button></div>
@@ -396,6 +409,17 @@ Bossuyt, Patrick M.</textarea>
 <div class="out" id="gnOut"></div>
 </div></details>
 </section>
+
+<!-- ================= SOFTWARE DIRECTORY ================= -->
+<section id="dir" hidden>
+<h2>Software directory</h2>
+<p class="sub">Free and paid software for cybersecurity research and for doing a PhD: what each tool is, its main features and how researchers use it. Prices change, so check the official site; many paid tools are free through a university licence.</p>
+<div class="row"><div><label>Search</label><input id="drQ" placeholder="e.g. honeypot, phishing, regression, NVivo"></div>
+<div><label>Category</label><select id="drCat"></select></div>
+<div><label>Price</label><select id="drPrice"><option value="">Free and paid</option><option value="free">Free (or free tier)</option><option value="paid">Paid (or paid tier)</option></select></div></div>
+<p class="warn" style="font-size:13px;margin-top:10px">Security testing tools (scanners, exploit frameworks, phishing simulators) may only be used on systems you own or have written permission to test, and research with them needs ethics approval. Never run them on an employer's network or devices without authorisation.</p>
+<div class="out" id="drOut"></div>
+</section>
 </main>
 
 <footer><div class="mw">All example data is synthetic. Statistical results use standard formulas and are meant for learning and quick checks. Built by Jithin J · <a href="index.html">Home</a></div></footer>
@@ -460,7 +484,7 @@ function ols(y,X){ // X without intercept; returns object
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){
   document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected",x===t?"true":"false"); });
-  ["qual","quant","design"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
+  ["qual","quant","design","dir"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
 var hashTab=document.querySelector('[data-t="'+location.hash.slice(1)+'"]'); if(hashTab) hashTab.click();
 
 /* ---------- 01 codebook ---------- */
@@ -875,7 +899,7 @@ on("dhGo",function(){ var a={}; DQ.forEach(function(q){ var c=document.querySele
   if(a.output==="story")s.qual+=2; if(a.output==="numbers")s.quant+=2; if(a.output==="map")s.review+=2;
   var best=Object.keys(s).sort(function(x,y){return s[y]-s[x];})[0];
   var R={qual:["Qualitative: case study or interviews","Suits 'how' and 'why' questions where theory is thin. Use semi-structured interviews (tools 08–09), code them (01–02, 05), build themes with the Gioia method (06) and stop at saturation (07). Classic references: Yin (case study design), Gioia, Corley &amp; Hamilton (2013)."],
-         quant:["Quantitative: survey (or experiment)","Suits testing relationships with established theory. Build a questionnaire from validated scales (27), plan the sample with power analysis (26), check reliability and structure (17, 22, 23), then test hypotheses with regression, mediation/moderation or logistic regression (15, 24, 25)."],
+         quant:["Quantitative: survey (or experiment)","Suits testing relationships with established theory. Build a questionnaire from validated scales (27), plan the sample with power analysis (26), check reliability and structure (18, 22, 23), then test hypotheses with regression, mediation/moderation or logistic regression (16, 24, 25)."],
          mixed:["Mixed methods: exploratory sequential","Interviews first to discover what matters, then a survey to test it at scale. A strong design for a PhD of three papers: paper 1 qualitative, paper 2 scale or survey, paper 3 a test of the model. Reference: Creswell &amp; Plano Clark."],
          review:["Systematic literature review","Suits mapping a field before choosing a study. Search databases with a protocol, screen with clear criteria, report with PRISMA (31), and extract into a literature matrix (28). Often becomes the first paper of a PhD."]};
   $("dhOut").innerHTML=verdict("<b>Suggested design: "+R[best][0]+"</b>")+"<p>"+R[best][1]+"</p><p style='color:var(--muted)'>Scores: qualitative "+s.qual+", quantitative "+s.quant+", mixed "+s.mixed+", review "+s.review+". A design is a choice to argue for with your supervisor, not a formula.</p>"; });
@@ -956,6 +980,135 @@ on("gnGo",function(){ var d=gnRead().filter(function(r){return r[0]&&r[2]>=r[1]&
   $("gnOut").innerHTML=svg+"</svg><p style='color:var(--muted)'>Blue = work packages, orange = milestones. Months counted from the start date.</p>"; });
 on("gnCsv",function(){ download("phd_timeline.csv",toCsv([["Task","Start month","End month"]].concat(gnRead()))); });
 gnTypical();
+
+/* ================= USER GUIDES ================= */
+var GUIDE={
+"01":["A codebook is the rulebook for qualitative coding: a list of codes (labels for ideas in your data), each with a clear definition and rules for when to use it.","Click <b>+ Add code</b>. Fill in the code name, a one-line definition, when to use it, when not to, and a short example quote. Click <b>Load example</b> to see three finished codes.","A clean codebook you can download as CSV and attach to your methods chapter or ethics application. Click <b>Send codes to the coder</b> to use them in tool 02.","Write the codebook before coding, then revise it after the first two or three interviews."],
+"02":["Coding means tagging pieces of an interview with codes so you can later see patterns across many interviews.","1. Put your codes in the top box (one per line, or send them from tool 01). 2. Paste a transcript with a blank line between paragraphs. 3. Click <b>Split into segments</b>. 4. Choose a code for each segment from its dropdown.","A count of how often each code appears, with bars, and a CSV of every segment with its code for your records or for tool 05 (kappa).","One code per segment keeps it simple; if a segment needs two codes, use tool 11."],
+"03":["Counts which words appear most often in a text, ignoring filler words like \"the\" and \"and\".","Paste any text (an interview, open survey answers, a report). Add extra words to ignore if needed, then click <b>Count words</b>.","A ranked list of the most frequent meaningful words with bars. It gives a quick first impression of what people talk about before you code properly.","Frequency is not importance: a word mentioned once can be the key insight. Use this as a starting point only."],
+"04":["Keyword in context (KWIC) shows every place a word appears with the words around it, so you can see how it is used.","Paste the text, type a keyword (the start of a word works: \"trust\" also finds \"trusted\"), choose how many words to show on each side, click <b>Find</b>.","A list of every occurrence, lined up around the keyword. Useful to check whether \"trust\" is used positively or negatively, for example.","Use it after tool 03: find a frequent word, then check its context here."],
+"05":["Cohen's kappa measures how much two coders agree, after removing the agreement you would expect by pure chance. Supervisors and reviewers often ask for it.","Two people code the same segments independently. Paste coder A's codes in the left box and coder B's in the right box, one per line, in the same order. Click <b>Calculate</b>.","Kappa (κ) with a label (e.g. .61–.80 = substantial), raw agreement %, and a table showing exactly where the coders disagree.","Aim for κ ≥ .60. If lower, discuss the disagreements and sharpen the codebook (tool 01)."],
+"06":["The Gioia method (Gioia, Corley &amp; Hamilton, 2013) is a popular way in management research to show how you got from raw quotes to theory: 1st-order concepts (participants' words) → 2nd-order themes (your interpretation) → aggregate dimensions (theory-level ideas).","Write one line per concept: <code>Dimension &gt; Theme &gt; Concept</code>. Click <b>Load example</b> to see the format, then <b>Draw structure</b>.","A three-column data structure, like the figure in most Gioia-method papers. Copy it into your paper or presentation.","Keep concepts close to participants' own words; themes are where your interpretation goes."],
+"07":["Saturation is the point where new interviews stop giving you new codes. It tells you when you have done enough interviews.","After each interview, add one line listing the codes you found in it. Set the stopping rule (3 = stop after three interviews in a row with nothing new) and click <b>Check saturation</b>.","A chart of new codes per interview, the interview where saturation was reached, and a table of which codes appeared first where. Good evidence for your methods section.","The rule of thumb follows Francis et al. (2010): an initial sample, then stop after a run of interviews with no new ideas."],
+"08":["Removes personal details from interview transcripts before you analyse or share them, which GDPR and ethics committees require.","Paste the transcript, list the names and places to hide (comma separated), click <b>Anonymise</b>. Emails and phone numbers are removed automatically.","The cleaned transcript with names replaced by P1, P2… (the same person always gets the same label) and a key table. Store the key separately and securely.","Always read the result: job titles and unique events can still identify people."],
+"09":["Builds a semi-structured interview guide: sections, main questions and follow-up probes, with an estimated interview length.","Type lines: <code># Section</code> for headings, <code>- probe</code> for follow-ups, anything else is a main question. Click <b>Build guide</b>. <b>Add standard probes</b> adds common follow-up questions.","A clean, numbered guide with the estimated duration, downloadable as text for your ethics application or to print for interviews.","8–12 main questions fit in about 45–60 minutes. Start broad, go specific, end with \"anything I should have asked?\""],
+"10":["A research diary for analytic memos: short notes about ideas, patterns and questions while you analyse.","Add a tag (e.g. \"theme: trust\"), write the memo, click <b>Save memo</b>. Download all as CSV whenever you like.","A dated list of your thinking that you can cite when writing up (\"memos showed that…\"). Saved only in this browser on this device.","Write a memo after every interview, even two lines. It becomes your audit trail."],
+"11":["Shows which codes appear together in the same segment, a common way to spot themes and relationships in qualitative data.","One line per segment, listing all codes applied to it, separated by commas. Click <b>Build matrix</b>.","A matrix (darker = more often together), the strongest pairs, and the Jaccard score (1 = always together).","Strong pairs are candidate themes. Write a memo (tool 10) about why they go together."],
+"12":["Descriptive statistics summarise a set of numbers: average, middle value, spread and range.","Paste numbers separated by spaces, commas or new lines (copying a column from Excel works). Click <b>Describe</b>.","N, mean, median, standard deviation, standard error, 95% confidence interval, minimum/maximum, quartiles, skewness and kurtosis: the first table of most results chapters.","Always report descriptives before any test."],
+"13":["An independent t-test checks whether two separate groups have different averages, e.g. trained vs untrained employees.","Paste group 1's numbers on the left and group 2's on the right. Click <b>Test</b>.","Whether the difference is significant (p &lt; .05), the t value, Cohen's d (how big the difference is: small, medium, large) and a 95% CI of the difference.","Uses Welch's version, which does not assume equal variances: the safer default."],
+"14":["A chi-square test checks whether two categories are related, e.g. age group and whether someone uses an AI tool.","Paste a table of counts (rows = one category, columns = the other). Labels in the first row and column are fine. Click <b>Test</b>.","Whether the relationship is significant, the χ² value, and Cramér's V (strength from 0 to 1). A warning appears if counts are too small.","Use counts, not percentages."],
+"15":["Correlation measures how strongly two numeric variables move together, from −1 to +1.","Paste two columns (X and Y), one row per person. A header row is fine. Click <b>Correlate</b>.","Pearson r (for normal numeric data) and Spearman ρ (for ranks, Likert items or outliers), each with a p-value and a plain label (weak, moderate, strong).","Correlation is not causation: use regression (tool 16) to control for other factors."],
+"16":["Multiple regression tests how several factors together predict an outcome, e.g. what drives remittances: years abroad, income, age.","Paste a table: first column = outcome (Y), other columns = predictors. Header row recommended. Click <b>Run regression</b>.","Model significance (F test), R² (how much of the outcome is explained), and for each predictor: coefficient B, p-value and VIF. VIF above 5 warns that predictors overlap (multicollinearity).","This is the same analysis as SPSS Analyze → Regression → Linear."],
+"17":["One-way ANOVA tests whether three or more groups have different averages.","One group per line, e.g. <code>Team A: 4, 5, 3</code>. Click <b>Run ANOVA</b>.","F test with p-value, η² (effect size), and each group's mean and SD.","A significant result says some group differs, not which one; follow up with a post-hoc test in SPSS, R or JASP."],
+"18":["Cronbach's alpha checks whether survey items meant to measure the same thing (a scale) give consistent answers.","Paste one row per respondent, one column per item of the same scale. Click <b>Calculate</b>.","Alpha (≥ .70 acceptable, ≥ .80 good), each item's correlation with the rest of the scale, and alpha if that item were removed.","Reverse negatively worded items first (tool 22)."],
+"19":["Calculates how many survey responses you need to estimate a percentage with a chosen accuracy.","Choose confidence (95% is standard), margin of error (e.g. 5%), expected proportion (50% if unsure), population size if small, and expected response rate. Click <b>Calculate</b>.","The number of completed responses needed and how many people to invite.","For testing hypotheses rather than estimating percentages, use the power calculator (tool 26)."],
+"20":["Summarises Likert-scale answers (1 = strongly disagree … 5 = strongly agree) item by item.","Paste one row per respondent, one column per item. Header row with item names recommended. Click <b>Summarise</b>.","A coloured bar per item showing the spread of answers, plus mean, SD and % who agree (4–5).","A clear first results table for any attitude survey."],
+"21":["Checks the shape of your data. Many tests (t-test, ANOVA, regression) assume data are roughly normal (bell-shaped).","Paste numbers and click <b>Check</b>.","A histogram, skewness and kurtosis, and the Jarque–Bera normality test (p &lt; .05 = probably not normal).","With small samples (under 30), use Shapiro–Wilk in SPSS or JASP instead."],
+"22":["Some survey items are worded negatively on purpose. They must be flipped (reverse-coded) before you add up a scale, or the score is wrong.","Paste the data, set the lowest and highest answer, list the items to reverse (names or column numbers), and define scales like <code>Trust: 1, 2, 3</code>. Click <b>Score</b>.","Each scale's mean, SD and Cronbach's alpha, and a downloadable CSV with reversed answers and a score per respondent for further analysis.","Check the original paper of each scale for which items are reversed."],
+"23":["Exploratory factor analysis (EFA) checks whether your survey items group into the underlying factors you expect, e.g. that \"trust\" items and \"ease of use\" items form two separate groups.","Paste one row per respondent, one column per item (100+ respondents is best). Leave the number of factors blank to let the data decide, then click <b>Run EFA</b>.","KMO and Bartlett's test (are the data suitable?), the number of factors, how much variance they explain, and a loadings table: items loading ≥ .40 on a factor belong to it.","Items that load on two factors or on none are candidates to drop."],
+"24":["<b>Mediation</b> tests whether X affects Y <i>through</i> M (training → trust → reporting). <b>Moderation</b> tests whether the effect of X on Y <i>depends on</i> W (training works better with manager support).","Choose the analysis. Paste three columns: X, M (or W), Y, with a header row. Click <b>Run</b>.","Mediation: paths a, b, c, c′, the indirect effect with a bootstrap 95% CI, and whether mediation is full or partial. Moderation: the interaction effect, ΔR², and the effect of X at low, average and high W.","These are the most common analyses in management PhDs after regression (Hayes PROCESS models 4 and 1)."],
+"25":["Logistic regression predicts a yes/no outcome, e.g. whether an employee reported a phishing email, from several factors.","Paste a table: first column = outcome coded 0/1, other columns = predictors. Click <b>Run</b>.","Model significance, McFadden R², % classified correctly, and for each predictor: coefficient, p-value and odds ratio with 95% CI (odds ratio 1.3 = 30% higher odds per unit).","Very common in security-behaviour research, where outcomes are often clicked / did not click."],
+"26":["Power analysis tells you how many participants you need to reliably detect the effect you expect. Ethics committees and supervisors often ask for it.","Choose the test, the expected effect size (hints appear under the inputs; \"medium\" is a common default), the number of predictors or groups, alpha (.05) and power (.80). Click <b>Calculate</b>.","The minimum sample size, e.g. \"about 64 per group\". Add extra for drop-outs.","The same calculation G*Power does; report it in your methods chapter."],
+"27":["Builds a questionnaire from established, published scales so you do not have to invent questions (invented questions are hard to defend).","Name the system you study (e.g. \"the AI review tool\"), choose 5- or 7-point answers, tick the scales, click <b>Build questionnaire</b>.","A numbered questionnaire with the system name filled in, reverse-coded items marked, and the references to cite. Download as CSV to paste into Google Forms or Qualtrics.","Check each item's wording against the original paper before running a real study."],
+"28":["A literature matrix is a table of the papers you read: who, when, method, sample, findings and the gap. It is the backbone of a literature review.","Click <b>+ Add paper</b> and fill the columns as you read. Everything saves automatically in this browser. Download as CSV any time.","An organised overview and a summary of which methods dominate the field. A gap often hides where one method is overused.","Keep the \"gap / relevance to me\" column honest: it becomes your research motivation."],
+"29":["Turns a topic into a clear research question and testable hypotheses.","Fill in who you study, the cause (X), the outcome (Y), the direction, and optionally a mediator and moderator. Click <b>Build</b>.","A quantitative and a qualitative version of the research question, numbered hypotheses (H1, H2, H3, H0), and a FINER checklist (feasible, interesting, novel, ethical, relevant).","Refine the wording with your supervisor; this gives a strong first draft."],
+"30":["Suggests a research design based on your aim, the existing theory, your access and the answer you want.","Answer the four questions and click <b>Suggest a design</b>.","A recommended design (qualitative, quantitative, mixed methods or systematic review), which tools on this page to use, and key method references.","Use the output to argue your choice in a proposal, not as a final rule."],
+"31":["PRISMA 2020 (Page et al., 2021) is the standard for reporting systematic literature reviews. Its flow diagram shows how many papers you found, screened, excluded and included.","Enter your counts and the exclusion reasons as <code>Reason: n</code>. Click <b>Draw</b>.","A complete PRISMA flow diagram with all numbers calculated and checked, downloadable as SVG for your paper.","Record counts as you screen, so the diagram is easy to produce."],
+"32":["Every study with human participants needs an information sheet (what the study is about) and a consent form (what they agree to). Ethics committees review both.","Fill in the project details, interview length, recording choice and data retention, then click <b>Generate</b>.","A complete first draft with GDPR sections (anonymisation, storage, rights, withdrawal) and a consent checklist. Download as text.","Move the text into your university's official template before submitting."],
+"33":["APA 7 is the most common reference style in management and social science.","Choose the type, enter the year, authors as <code>Last, First Middle</code> (one per line), title, journal or publisher, volume, issue, pages and DOI. Click <b>Format</b>.","A correctly formatted reference list entry (with italics, initials and DOI link) and the in-text citation, e.g. (Page et al., 2021).","For a full thesis use Zotero (see the Software directory tab) to manage hundreds of references."],
+"34":["A PhD timeline (Gantt chart) shows when each part of the PhD happens. Proposals and interview panels often ask for one.","Choose the start month and length, click <b>Load typical plan</b>, edit tasks and months in the table, then click <b>Draw timeline</b>.","A timeline chart with years marked and milestones in orange, plus a CSV of the plan.","Plan the first paper early: many European PhDs are judged on papers, not only the final thesis."]
+};
+document.querySelectorAll("details > summary .n").forEach(function(sp){ var g=GUIDE[sp.textContent.trim()]; if(!g) return; var body=sp.closest("details").querySelector(".body"); if(!body) return;
+  var d=document.createElement("details"); d.className="guide";
+  d.innerHTML="<summary>📘 User guide: what it is and how to use it</summary><div class='gbody'><p><b>What it is.</b> "+g[0]+"</p><p><b>How to use it.</b> "+g[1]+"</p><p><b>What you get.</b> "+g[2]+"</p><p><b>Tip.</b> "+g[3]+"</p></div>";
+  body.insertBefore(d,body.firstChild); });
+
+/* ================= SOFTWARE DIRECTORY ================= */
+var DIR=[
+["Honeypots and deception","Cowrie","Free","Medium/high-interaction SSH and Telnet honeypot (Python).","Fake login shell and file system; logs passwords tried, commands, downloaded malware; JSON logs for analysis.","Studying automated attacks and attacker behaviour; collecting real attack data for research.","https://github.com/cowrie/cowrie"],
+["Honeypots and deception","T-Pot","Free","An all-in-one platform that runs 20+ honeypots together with dashboards (by Deutsche Telekom Security).","Includes Cowrie, Dionaea and others; Elastic dashboards; attack maps.","Large-scale attack data collection; comparing attacks across services.","https://github.com/telekom-security/tpotce"],
+["Honeypots and deception","Dionaea","Free","Low-interaction honeypot that emulates vulnerable network services to capture malware.","Emulates SMB, HTTP, FTP and others; saves malware samples.","Malware collection and analysis research.","https://github.com/DinoTools/dionaea"],
+["Honeypots and deception","OpenCanary","Free","Lightweight honeypot that alerts when someone touches it inside a network (by Thinkst).","Fake services (SSH, SMB, HTTP…); alerts by email or log.","Detecting intruders inside an organisation (internal early warning).","https://github.com/thinkst/opencanary"],
+["Honeypots and deception","Canarytokens","Free","Tripwires: fake files, links, API keys or documents that alert you when opened.","Many token types (Word document, URL, AWS key, QR code…); instant alerts.","Detecting data theft; research on insider behaviour and breach detection.","https://canarytokens.org"],
+["Honeypots and deception","Thinkst Canary","Paid","Commercial hardware/virtual honeypots for companies, managed from a console.","Deploys in minutes; very few false alarms; integrates with security tools.","Enterprise intrusion detection; case studies on deception in organisations.","https://canary.tools"],
+["Network monitoring and analysis","Wireshark","Free","The standard tool for capturing and inspecting network traffic packet by packet.","Live capture, filters, protocol decoding for 3,000+ protocols, statistics.","Learning how networks and attacks work; analysing traffic captures.","https://www.wireshark.org"],
+["Network monitoring and analysis","Zeek","Free","Network security monitor that turns traffic into readable logs (connections, DNS, HTTP, files).","Scripting language for custom detection; rich structured logs.","Research on network behaviour; building detection datasets.","https://zeek.org"],
+["Network monitoring and analysis","Suricata","Free","Intrusion detection and prevention system (IDS/IPS).","Signature-based detection, protocol analysis, file extraction, JSON output.","Detecting known attacks; testing detection rules.","https://suricata.io"],
+["Network monitoring and analysis","Snort","Free + paid","One of the oldest intrusion detection systems (now by Cisco).","Rule-based detection; free community rules, paid subscriber rules.","Teaching and research on signature-based detection.","https://www.snort.org"],
+["Network monitoring and analysis","Nmap","Free","Network scanner that finds devices, open ports and services.","Host discovery, port scanning, service and OS detection, scripting engine.","Measuring exposed services; mapping networks you are authorised to scan.","https://nmap.org"],
+["Threat intelligence","VirusTotal","Free + paid","Scans files, links and IP addresses with 70+ antivirus engines (by Google).","File/URL reputation, relationships between malware and domains; paid API for research.","Checking malware samples; threat-intelligence research.","https://www.virustotal.com"],
+["Threat intelligence","MISP","Free","Open-source platform for sharing threat intelligence between organisations.","Stores indicators of compromise; sharing communities; integrations.","Research on information sharing between organisations.","https://www.misp-project.org"],
+["Threat intelligence","Shodan","Free + paid","Search engine for internet-connected devices (servers, webcams, industrial systems).","Search by product, port, country; history; API.","Measuring how many vulnerable systems are exposed online (internet measurement research).","https://www.shodan.io"],
+["Threat intelligence","Censys","Free + paid","Internet-wide scanning data on hosts and certificates; has research access options.","Search, data downloads, certificate data.","Internet measurement and exposure studies.","https://censys.com"],
+["Threat intelligence","GreyNoise","Free + paid","Tells you which IP addresses are mass-scanning the internet (background noise vs targeted attacks).","IP lookup, tags for known scanners and bots; community API.","Separating noise from real threats in honeypot or log data.","https://www.greynoise.io"],
+["Threat intelligence","AbuseIPDB","Free + paid","Community database of IP addresses reported for abuse.","IP reputation lookup, reporting, API.","Enriching attack logs with reputation data.","https://www.abuseipdb.com"],
+["Frameworks and knowledge bases","MITRE ATT&CK","Free","Global knowledge base of attacker tactics and techniques.","Matrices for enterprise, cloud, mobile; mapped real-world groups and software.","Classifying observed attacks in a common language; research and training.","https://attack.mitre.org"],
+["Frameworks and knowledge bases","MITRE ATLAS","Free","ATT&CK-style knowledge base of attacks on AI and machine learning systems.","Tactics, techniques and case studies of real AI attacks.","AI security and AI governance research.","https://atlas.mitre.org"],
+["Frameworks and knowledge bases","OWASP Top 10 for LLM Applications","Free","The top security risks for apps built on large language models (prompt injection, data leakage…).","Risk descriptions, examples and mitigations.","Securing chatbots and AI assistants; AI governance research.","https://genai.owasp.org"],
+["Frameworks and knowledge bases","NVD (National Vulnerability Database)","Free","US government database of known vulnerabilities (CVEs) with severity scores.","Search, CVSS scores, data feeds and API.","Vulnerability research; patching-behaviour studies.","https://nvd.nist.gov"],
+["Frameworks and knowledge bases","NIST Cybersecurity Framework 2.0","Free","Widely used framework for managing cybersecurity risk in organisations.","Functions (Govern, Identify, Protect, Detect, Respond, Recover) and outcomes.","Studying how organisations govern security; benchmarking maturity.","https://www.nist.gov/cyberframework"],
+["Logs, SIEM and detection","Elastic Stack (ELK)","Free + paid","Collects, searches and visualises large volumes of logs (Elasticsearch, Logstash, Kibana).","Fast search, dashboards, security app (SIEM) features.","Analysing honeypot and security logs at scale.","https://www.elastic.co"],
+["Logs, SIEM and detection","Wazuh","Free","Open-source security platform: endpoint monitoring, log analysis, compliance checks.","File-integrity monitoring, vulnerability detection, dashboards.","Building a home security lab; research on detection.","https://wazuh.com"],
+["Logs, SIEM and detection","Security Onion","Free","Ready-made Linux distribution for threat hunting and network monitoring.","Bundles Zeek, Suricata, Elastic and case management.","A complete security-monitoring lab in one install.","https://securityonionsolutions.com"],
+["Logs, SIEM and detection","Splunk","Free trial + paid","Commercial platform for searching and analysing machine data, widely used in security operations centres.","Search language (SPL), dashboards, SIEM (Enterprise Security).","Industry-standard skill; research with organisational log data.","https://www.splunk.com"],
+["Security labs and training","TryHackMe","Free + paid","Browser-based cybersecurity learning paths with hands-on labs.","Guided rooms from beginner to advanced; no setup needed.","Learning security basics safely and legally.","https://tryhackme.com"],
+["Security labs and training","Hack The Box","Free + paid","Hands-on hacking labs and challenges.","Vulnerable machines, academy courses, team labs.","Practical skills in a legal environment.","https://www.hackthebox.com"],
+["Security labs and training","OWASP Juice Shop","Free","A deliberately insecure web shop for practising web security.","100+ challenges covering the OWASP Top 10.","Learning web vulnerabilities; teaching.","https://owasp.org/www-project-juice-shop/"],
+["Security labs and training","Kali Linux","Free","Linux distribution packed with security testing tools.","600+ pre-installed tools; runs in a virtual machine.","Authorised penetration testing and lab work.","https://www.kali.org"],
+["Security labs and training","Burp Suite","Free + paid","Toolkit for testing web application security (by PortSwigger).","Proxy, scanner (paid), repeater, intruder; free Web Security Academy.","Web security testing on systems you are authorised to test.","https://portswigger.net/burp"],
+["Security labs and training","Metasploit","Free + paid","Framework for developing and running exploits in authorised penetration tests.","Large exploit library, payloads, post-exploitation modules.","Understanding how attacks work; authorised testing only.","https://www.metasploit.com"],
+["Human factors and phishing research","GoPhish","Free","Open-source phishing simulation platform for authorised awareness training.","Email templates, landing pages, campaign tracking (opens, clicks, reports).","Field experiments on phishing behaviour, with organisational and ethics approval.","https://getgophish.com"],
+["Human factors and phishing research","KnowBe4","Paid","Commercial security awareness training and phishing simulation.","Training library, simulated phishing, risk scores per user.","Studying training effectiveness inside organisations.","https://www.knowbe4.com"],
+["Human factors and phishing research","HAIS-Q questionnaire","Free","Human Aspects of Information Security Questionnaire: measures employees' security knowledge, attitude and behaviour (Parsons et al., 2014/2017).","Focus areas such as passwords, email, internet use, social media, mobile devices, incident reporting.","Measuring security behaviour in surveys; very relevant to organisational cybersecurity PhDs.","https://scholar.google.com/scholar?q=Human+Aspects+of+Information+Security+Questionnaire+HAIS-Q"],
+["Human factors and phishing research","SeBIS scale","Free","Security Behavior Intentions Scale: 16 items on device securement, password generation, proactive awareness and updating (Egelman &amp; Peer, 2015).","Short validated scale; widely cited.","Measuring individual security intentions in surveys.","https://scholar.google.com/scholar?q=Scaling+the+security+wall+SeBIS+Egelman+Peer"],
+["Security datasets","CIC datasets (e.g. CIC-IDS2017)","Free","Labelled network-traffic datasets with normal and attack traffic (Canadian Institute for Cybersecurity, UNB).","Packet captures and flow features; many attack types.","Training and testing intrusion detection models.","https://www.unb.ca/cic/datasets/"],
+["Security datasets","UNSW-NB15","Free","Network intrusion dataset from UNSW Canberra.","Modern attack categories; ready-made features.","Benchmarking detection methods.","https://research.unsw.edu.au/projects/unsw-nb15-dataset"],
+["Security datasets","CAIDA data","Free (on request)","Internet measurement datasets (traffic, topology, darknet telescope data) for researchers.","Large-scale data; academic access via request.","Internet-scale measurement and attack research.","https://www.caida.org/catalog/datasets/"],
+["AI security and chatbots","Oracle Digital Assistant","Paid","Enterprise chatbot platform; bots called \"skills\" combined into one assistant (formerly Oracle Intelligent Bots).","Language understanding, voice, connections to Oracle HR/ERP/CX apps.","Case material for AI governance: controls when AI can act inside business systems.","https://www.oracle.com/chatbots/"],
+["AI security and chatbots","Rasa","Free + paid","Open-source framework for building your own chatbots and assistants.","Intent recognition, dialogue management, self-hosting (data stays with you).","Building research chatbots; experiments on human–AI interaction.","https://rasa.com"],
+["AI security and chatbots","Google Dialogflow","Free tier + paid","Google Cloud chatbot builder.","Intents, entities, integrations with web, phone and messaging.","Prototyping conversational agents for studies.","https://cloud.google.com/dialogflow"],
+["AI security and chatbots","Microsoft Copilot Studio","Paid","Microsoft's low-code tool for building AI agents and chatbots.","Connects to Microsoft 365 and business data; generative answers.","Studying AI agents inside organisations.","https://www.microsoft.com/microsoft-copilot/microsoft-copilot-studio"],
+["AI security and chatbots","garak","Free","LLM vulnerability scanner (NVIDIA): probes models for prompt injection, data leakage, jailbreaks and more.","Many probe types; reports per weakness.","Testing the safety of AI chatbots in research.","https://github.com/NVIDIA/garak"],
+["AI security and chatbots","PyRIT","Free","Microsoft's Python Risk Identification Toolkit for red-teaming generative AI.","Automated attack prompts, scoring, multi-turn attacks.","AI red-teaming research.","https://github.com/Azure/PyRIT"],
+["Qualitative analysis software","NVivo","Paid (often university licence)","The most widely used qualitative analysis software.","Coding, queries, matrices, memos, transcription add-on, team projects.","Coding interviews and documents for a PhD.","https://lumivero.com/products/nvivo/"],
+["Qualitative analysis software","ATLAS.ti","Paid","Qualitative analysis software with strong visual network views.","Coding, networks, AI-assisted coding, web and desktop versions.","Grounded theory and Gioia-style analysis.","https://atlasti.com"],
+["Qualitative analysis software","MAXQDA","Paid","Qualitative and mixed-methods analysis software.","Coding, visual tools, mixed-methods features, transcription.","Mixed-methods PhDs.","https://www.maxqda.com"],
+["Qualitative analysis software","Taguette","Free","Simple open-source tool for tagging (coding) documents.","Highlight and tag text, export codebook and highlights; runs locally.","Free alternative to NVivo for smaller projects.","https://www.taguette.org"],
+["Qualitative analysis software","QualCoder","Free","Open-source qualitative coding tool for text, images, audio and video.","Coding, case attributes, reports, inter-coder comparison.","Free full-featured coding for a PhD.","https://github.com/ccbogel/QualCoder"],
+["Statistics software","IBM SPSS Statistics","Paid (often university licence)","Point-and-click statistics software, standard in business and social science.","Descriptives, regression, ANOVA, factor analysis, PROCESS add-on for mediation.","Survey analysis (you already know it).","https://www.ibm.com/products/spss-statistics"],
+["Statistics software","JASP","Free","Free point-and-click statistics with an SPSS-like feel (University of Amsterdam).","Classical and Bayesian tests, factor analysis, SEM, APA-style tables.","Free SPSS alternative for a PhD.","https://jasp-stats.org"],
+["Statistics software","jamovi","Free","Free spreadsheet-style statistics software built on R.","Regression, ANOVA, factor analysis, add-on modules incl. mediation.","Free SPSS alternative.","https://www.jamovi.org"],
+["Statistics software","R and RStudio","Free","Programming language and editor for statistics and data science.","Every statistical method; lavaan (SEM), ggplot2 (charts), reproducible scripts.","Advanced and reproducible analysis.","https://posit.co/download/rstudio-desktop/"],
+["Statistics software","SmartPLS","Paid (free student trial)","Software for partial least squares structural equation modelling (PLS-SEM), very popular in information systems research.","Measurement and structural models, bootstrapping, mediation and moderation.","Testing technology-adoption models (TAM, UTAUT).","https://www.smartpls.com"],
+["Statistics software","Stata","Paid","Statistics software popular in economics and panel data analysis.","Regression, panel data, survey weights, scripting.","Econometric analysis.","https://www.stata.com"],
+["Statistics software","G*Power","Free","Standard tool for power analysis and sample size calculation (Heinrich Heine University Düsseldorf).","t-tests, F-tests, χ², regression, correlations.","Planning sample sizes for ethics and proposals.","https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower"],
+["Surveys and participants","Qualtrics","Paid (often university licence)","Professional survey platform used by most universities.","Logic, randomisation, embedded data, panels, exports to SPSS.","Running PhD surveys and experiments.","https://www.qualtrics.com"],
+["Surveys and participants","LimeSurvey","Free + paid","Open-source survey tool; can be self-hosted (good for GDPR).","Many question types, logic, multilingual surveys.","GDPR-friendly surveys.","https://www.limesurvey.org"],
+["Surveys and participants","Prolific","Paid (per participant)","Platform for recruiting paid research participants.","Pre-screening by demographics, fair-pay rules, good data quality.","Recruiting survey or experiment participants quickly.","https://www.prolific.com"],
+["Literature and reading","Zotero","Free","Free reference manager.","Save papers from the browser, notes, Word plug-in, APA and other styles.","Managing every reference in a thesis.","https://www.zotero.org"],
+["Literature and reading","Google Scholar","Free","Search engine for academic papers.","Citations, alerts, \"cited by\" tracking, author profiles.","Finding papers and following a field.","https://scholar.google.com"],
+["Literature and reading","Scopus / Web of Science","Paid (university access)","The two main curated databases of academic literature.","Advanced search, citation analysis, export for systematic reviews.","Systematic literature reviews.","https://www.scopus.com"],
+["Literature and reading","Semantic Scholar","Free","AI-powered academic search engine (Allen Institute for AI).","Paper summaries (TLDR), citation graphs, API.","Fast discovery of relevant papers.","https://www.semanticscholar.org"],
+["Literature and reading","OpenAlex","Free","Open database of 250M+ scholarly works, authors and institutions.","Free API; data on papers, citations, co-authors.","Researching professors and fields (bibliometrics).","https://openalex.org"],
+["Literature and reading","ResearchRabbit","Free","Maps papers connected to the ones you already like.","Visual citation networks, author tracking, collections.","Finding related work and key authors.","https://www.researchrabbit.ai"],
+["Literature and reading","Connected Papers","Free + paid","Visual graph of papers similar to a seed paper.","Prior and derivative works, similarity graph.","Quickly understanding a new field.","https://www.connectedpapers.com"],
+["Literature and reading","Elicit","Free + paid","AI research assistant that finds papers and extracts key information into tables.","Semantic search, data extraction, summaries.","Speeding up literature reviews (always verify).","https://elicit.com"],
+["Literature and reading","Rayyan","Free + paid","Tool for screening papers in systematic reviews.","Include/exclude decisions, blind team screening, conflict resolution.","PRISMA-style systematic reviews.","https://www.rayyan.ai"],
+["Literature and reading","Covidence","Paid (often institutional)","Systematic review management platform.","Screening, full-text review, data extraction, PRISMA diagram.","Large systematic reviews.","https://www.covidence.org"],
+["Writing and transcription","Overleaf","Free + paid","Online LaTeX editor for academic writing.","Templates for theses and journals, collaboration, version history.","Writing papers and the thesis.","https://www.overleaf.com"],
+["Writing and transcription","Whisper (OpenAI, open-source)","Free","Speech-to-text model you can run on your own computer.","Accurate transcription in many languages; runs offline.","Transcribing interviews without uploading them (good for GDPR).","https://github.com/openai/whisper"],
+["Writing and transcription","Otter.ai","Free + paid","Online meeting transcription service.","Live transcription, speaker labels, summaries.","Quick transcripts (check ethics rules: data goes to the cloud).","https://otter.ai"]
+];
+(function(){ var cats=[], fp=$("drPrice"), fc=$("drCat"), q=$("drQ");
+  DIR.forEach(function(d){ if(cats.indexOf(d[0])<0) cats.push(d[0]); });
+  fc.innerHTML="<option value=''>All categories ("+DIR.length+")</option>"+cats.map(function(c){ return "<option>"+esc(c)+"</option>"; }).join("");
+  function draw(){ var s=q.value.trim().toLowerCase(), pc=fp.value, cc=fc.value, html="", shown=0;
+    cats.forEach(function(c){ if(cc&&c!==cc) return; var items=DIR.filter(function(d){ if(d[0]!==c) return false; if(pc==="free"&&!/^free/i.test(d[2])) return false; if(pc==="paid"&&!/paid/i.test(d[2])) return false; return !s||d.join(" ").toLowerCase().indexOf(s)>-1; });
+      if(!items.length) return; shown+=items.length;
+      html+="<h3 style='font-family:var(--serif);font-weight:500;font-size:22px;margin:18px 0 8px'>"+esc(c)+"</h3><div class='dgrid'>"+items.map(function(d){ var free=/^free/i.test(d[2])&&!/paid/i.test(d[2]);
+        return "<div class='dcard'><div class='dtop'><b>"+esc(d[1])+"</b><span class='price "+(free?"pf":/^free/i.test(d[2])?"pm":"pp")+"'>"+esc(d[2])+"</span></div><p>"+d[3]+"</p><p><span class='dl'>Features</span> "+d[4]+"</p><p><span class='dl'>Use in research</span> "+d[5]+"</p><a href='"+d[6]+"' target='_blank' rel='noopener'>Official site ↗</a></div>"; }).join("")+"</div>"; });
+    $("drOut").innerHTML=(shown?"<p style='color:var(--dim);font-size:13px'>"+shown+" tools shown.</p>":"<p>No tools match.</p>")+html; }
+  [fp,fc].forEach(function(e){ e.addEventListener("change",draw); }); q.addEventListener("input",draw); draw(); })();
 })();
 </script>
 </body>
