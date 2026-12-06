@@ -391,7 +391,7 @@
       <h1><span>Welcome to</span><span class="gold">the world of awesome.</span></h1>
       <p class="sub">I find where processes break, and build what fixes them. This is a small gallery of those tools: real, working and free to use.</p>
       <p class="greet" id="greet"></p>
-      <div class="hcta"><a class="hbtn" href="case/appeals-risk-model.html">Read my case studies</a><a class="hghost" href="resume/Jithin_J_Resume.pdf" download>Download résumé</a></div>
+      <div class="hcta"><a class="hbtn" href="case/appeals-risk-model.html">Read my case studies</a><a class="hghost" href="toolkit.html">Research Toolkit</a></div>
     </div>
     <div class="cue">scroll</div>
   </section>
@@ -411,8 +411,7 @@
       <div class="stats rv d2" id="stats"></div>
       <div class="live rv d3">
         <span><i class="dotlive"></i>Public repositories: <b id="ghRepos">—</b></span>
-        <span>Last shipped: <b id="ghLast">checking…</b></span>
-        <span id="clock">Bangalore time: —</span>
+                <span id="clock">Bangalore time: —</span>
       </div>
     </div>
   </section>
@@ -471,7 +470,7 @@
         <h2 class="t rv d1">Hi, I'm <span class="gold">Jithin.</span></h2>
         <p class="lede rv d2">I use AI to create, turning messy, manual work into tools that quietly run themselves. I work across data quality, risk and controls, business intelligence and process automation, and I care about building things that are actually reliable.</p>
         <p class="lede rv d2" style="color:var(--dim);font-size:16px">Off the clock, I stack rocks, chase mountains, and have travelled a good bit of Europe. (The puppy did not consent to being my mascot, but here we are.)</p>
-        <div class="honours rv d3"><div class="award"><i></i>Invent &amp; Simplify Award — Amazon (Director/L8), 2026</div><div class="award"><i></i>Erasmus+ KA107 scholar: fully funded semester at the University of Padova, Italy, 2023</div></div>
+        <div class="honours rv d3"><div class="award"><i></i>Invent &amp; Simplify Award — Amazon (Director/L8), 2026</div><div class="award"><i></i>Innovative Ops Award — Amazon (Director/L8), 2026</div><div class="award"><i></i>Erasmus+ KA107 scholar: fully funded semester at the University of Padova, Italy, 2023</div></div>
       </div>
       <div class="prints rv d2">
         <figure class="print p1"><div class="tip">Reviewed every tool on this site. Approved all of them, in exchange for treats.</div><img src="puppy.jpg" alt="The puppy, Chief Morale Officer" loading="lazy"><figcaption>Chief Morale Officer</figcaption></figure>
@@ -504,16 +503,14 @@
         <a class="btn primary" href="mailto:jithinjolly2000@gmail.com">jithinjolly2000@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/jithin2k" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/jithinjolly2000-maker" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="resume/Jithin_J_Resume.pdf" download>Download résumé</a>
       </div>
-      <p class="fine" style="margin-top:22px">The downloadable résumé is a public version. For a detailed résumé, email jithinjolly2000@gmail.com.</p>
       <div class="fine">Built by Jithin J, with AI · all photos my own · demos use synthetic data · © 2026</div>
     </div>
   </section>
 </main>
 
 <div id="dock" role="navigation" aria-label="Quick navigation">
-  <a href="#gallery">Gallery</a><a href="case/appeals-risk-model.html">Case studies</a><a href="#archive">Archive</a><a href="#portrait">About</a><a href="resume/Jithin_J_Resume.pdf" download>Résumé</a><a href="#guestbook">Contact</a><button class="kk" type="button" id="kdock">⌘K</button>
+  <a href="#gallery">Gallery</a><a href="case/appeals-risk-model.html">Case studies</a><a href="#archive">Archive</a><a href="toolkit.html">Research Toolkit</a><a href="#portrait">About</a><a href="#guestbook">Contact</a><button class="kk" type="button" id="kdock">⌘K</button>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -690,7 +687,7 @@
   featured.forEach(function(x){entries.push({t:x.n,g:"Gallery",go:function(){openDemo(x.s,x.n,x.k);}});});
   colls.forEach(function(c){c.t.forEach(function(t){entries.push({t:t[0]+" — "+t[1],g:c.h,go:function(){openDemo(t[2],t[0],c.h,!!t[3]);}});});});
   [["Appeals Risk & Exposure Model","appeals-risk-model"],["Ops Control Center","ops-control-center"],["Reconcile","reconcile"]].forEach(function(c){ entries.push({t:c[0]+" (case study)",g:"Case study",go:function(){location.href="case/"+c[1]+".html";}}); });
-  entries.push({t:"Download résumé (public version)",g:"Contact",go:function(){location.href="resume/Jithin_J_Resume.pdf";}});
+  entries.push({t:"Research Toolkit: 34 free research tools",g:"Explore",go:function(){location.href="toolkit.html";}});
   entries.push({t:"Email Jithin",g:"Contact",go:function(){location.href="mailto:jithinjolly2000@gmail.com";}});
   entries.push({t:"LinkedIn",g:"Contact",go:function(){window.open("https://www.linkedin.com/in/jithin2k","_blank","noopener");}});
   function draw(){
@@ -737,9 +734,6 @@
 
   /* ---------- live GitHub + Bangalore clock ---------- */
   fetch("https://api.github.com/users/jithinjolly2000-maker").then(function(r){return r.ok?r.json():null;}).then(function(u){ if(u&&u.public_repos!=null) $("ghRepos").textContent=u.public_repos; }).catch(function(){});
-  fetch("https://api.github.com/users/jithinjolly2000-maker/repos?sort=pushed&per_page=1").then(function(r){return r.ok?r.json():null;}).then(function(a){
-    if(!a||!a[0])throw 0; var days=Math.floor((Date.now()-Date.parse(a[0].pushed_at))/864e5);
-    $("ghLast").textContent=days<=0?"today":days===1?"yesterday":days+" days ago"; }).catch(function(){ $("ghLast").textContent="recently"; });
   (function clock(){ try{ var t=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date()).toLowerCase();
     var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"numeric",hour12:false}).format(new Date());
     var what=(h>=1&&h<6)?"probably asleep. Even builders rest.":"probably building something.";
@@ -823,22 +817,23 @@
   (function(){
     var btn=$("cleoBtn"), box=$("cleo"), msgs=$("cleoMsgs"), q=$("cleoQ"), chips=$("cleoChips"), started=false;
     var CS=function(n,t){return {label:t||"Read the case study",href:"case/"+n+".html"};};
-    var RES={label:"Download résumé",href:"resume/Jithin_J_Resume.pdf",download:true}, MAIL={label:"Email Jithin",href:"mailto:jithinjolly2000@gmail.com"}, LI={label:"LinkedIn",href:"https://www.linkedin.com/in/jithin2k",ext:true};
+    MAIL={label:"Email Jithin",href:"mailto:jithinjolly2000@gmail.com"}, LI={label:"LinkedIn",href:"https://www.linkedin.com/in/jithin2k",ext:true};
     var KB=[
       {k:["hi","hello","hey","hiya","namaste","yo"],a:"Woof! I'm Cleo, Jithin's Chief Morale Officer. Ask me about his work, what he builds, or how to reach him."},
-      {k:["who","what","do","does","about","jithin","job","role","work","background","himself"],a:"Jithin is a data and risk analyst in Amazon's EU Compliance Operations, in Bangalore. He finds where processes break and builds what fixes them: validation and automation tools, risk models and control dashboards, built with AI.",x:[RES,CS("appeals-risk-model","See a case study")]},
-      {k:["skill","skills","tool","tools","stack","sql","python","sas","excel","vba","tableau","power","bi","quicksight","tech","language"],a:"SQL, PostgreSQL, SAS, Python (AI-assisted), Advanced Excel and VBA, Tableau, Power BI and QuickSight, plus LLM and agentic AI tools for building."},
+      {k:["who","what","do","does","about","jithin","job","role","work","background","himself"],a:"Jithin is a data and risk analyst in Amazon's EU Compliance Operations, in Bangalore. He finds where processes break and builds what fixes them: validation and automation tools, risk models and control dashboards, built with AI.",x:[CS("appeals-risk-model","See a case study")]},
+      {k:["skill","skills","tool","tools","stack","sql","python","spss","excel","vba","tableau","power","bi","quicksight","tech","language"],a:"SQL, PostgreSQL, SPSS (regression, ANOVA, hypothesis testing), Python (AI-assisted), Advanced Excel and VBA, Tableau, Power BI and QuickSight, plus LLM and agentic AI tools for building."},
       {k:["ai","agent","agents","agentic","llm","gpt","claude","automation","automate"],a:"He builds with AI every day: 19 tools and builds in about a year, most of them his own idea. He led a 2-member team in an Agentic AI cohort and finished the project first."},
       {k:["case","study","studies","project","projects","portfolio","demo","demos","built","build"],a:"Three good places to start. Each case study explains the problem, the thinking and the result.",x:[CS("appeals-risk-model","Appeals Risk Model"),CS("ops-control-center","Ops Control Center"),CS("reconcile","Reconcile")]},
-      {k:["resume","résumé","cv","download","pdf"],a:"Here's his public résumé. For a detailed version, just email him.",x:[RES,MAIL]},
+      {k:["resume","résumé","cv","download","pdf"],a:"He shares his résumé on request. Just email him and he'll send it.",x:[MAIL,LI]},
       {k:["contact","email","mail","reach","hire","talk","connect","linkedin","message","call"],a:"The quickest way is email: <a href='mailto:jithinjolly2000@gmail.com'>jithinjolly2000@gmail.com</a>. He's also on LinkedIn.",x:[MAIL,LI]},
-      {k:["award","awards","recognition","recognised","recognized","achievement","achievements","invent","simplify","best","proud","highlights"],a:"Some highlights:<br>🏆 Invent &amp; Simplify Award — Amazon (Director/L8), 2026<br>⭐ Best Performer of the Month (May 2026)<br>🎓 Fully funded Erasmus+ KA107 scholarship, University of Padova, Italy (2023)<br>🇰🇷 Selected to represent his business school at an international programme at Kangwon National University, South Korea (2023)<br>📄 Research paper presented at two conferences (2024)<br>🤖 First in his Agentic AI cohort to finish, as team lead<br>🎪 Event Head for the Marketing Game at Infloré '23, and led his business school's social media team",x:[{label:"Research &amp; talks",href:"#",ask:"research and presentations"},{label:"Certificates",href:"#",ask:"certifications"},{label:"What he pioneered",href:"#",ask:"what did he pioneer"}]},
-      {k:["certification","certifications","certificate","certificates","certified","course","courses","mos","microsoft","spss","ibm","stanford","michigan","google","arcade"],a:"His current certificates:<br>• Microsoft Office Specialist: Excel Associate (Office 2019), Microsoft, 2023<br>• IBM SPSS Statistics, IBM with Rajagiri Business School, 2023<br>• Google Arcade, Google, 2024<br>• Introduction to Mathematical Thinking, Stanford University, 2025<br>• The Future of Payment Technologies, University of Michigan, 2025"},
-      {k:["research","paper","papers","thesis","dissertation","conference","conferences","presentation","presentations","present","presented","talk","talks","migration","remittance","remittances","kerala","sdg","sdgs"],a:"His research paper, <i>The Impact of Youth Migration on Kerala's Remittances</i>, was presented at the International Conference on Multidisciplinary Approaches to SDGs and the Rajagiri Conference on Economics and Finance (both 2024). He did the full analysis in SAS: data preparation, hypothesis testing and regression.<br><br>He also studied investor behaviour in cryptocurrency and corporate ratio analysis, and at Amazon he presents weekly performance and risk readouts and live demos of his tools to managers and senior leaders across India, Spain and Luxembourg."},
+      {k:["award","awards","recognition","recognised","recognized","achievement","achievements","invent","simplify","best","proud","highlights"],a:"Some highlights:<br>🏆 Invent &amp; Simplify Award — Amazon (Director/L8), 2026<br>🏆 Innovative Ops Award — Amazon (Director/L8), 2026<br>⭐ Best Performer of the Month (May 2026)<br>🎓 Fully funded Erasmus+ KA107 scholarship, University of Padova, Italy (2023)<br>🎓 Master's dissertation graded A+, and bachelor's research project graded O (the top grade)<br>📄 Research paper presented at an international SDG conference (2024)<br>🇰🇷 Finalist in his school's selection round for an SDG conference at Kangwon National University, South Korea (2023)<br>🤖 First in his Agentic AI cohort to finish, as team lead<br>🎪 Event Head for the Marketing Game at Infloré '23, and team lead of student interns on his business school's social media team",x:[{label:"Research &amp; talks",href:"#",ask:"research and presentations"},{label:"Certificates",href:"#",ask:"certifications"},{label:"What he pioneered",href:"#",ask:"what did he pioneer"}]},
+      {k:["toolkit","kit","prisma","mediation","factor","literature","consent","apa","citation","gantt","survey","qualitative","quantitative","coding","codebook","thematic","kappa","regression","anova","cronbach","alpha","chi","sample","likert","phd","methods"],a:"He built a free Research Toolkit with 34 tools. Qualitative: codebook, transcript coder, word frequency, keyword in context, Cohen's kappa, Gioia data structure, saturation tracker, anonymiser, interview guide, memo journal, code co-occurrence. Quantitative: descriptives, t-test, chi-square, correlation, multiple regression with VIF, ANOVA, Cronbach's alpha, sample size, Likert summary, normality, reverse coding, factor analysis, mediation and moderation, logistic regression, power analysis. Design and writing: survey scale builder (TAM, UTAUT, trust in automation), literature matrix, hypothesis builder, design helper, PRISMA diagram, consent form, APA 7 references, PhD timeline. Everything runs in your browser; nothing is uploaded.",x:[{label:"Open the Research Toolkit",href:"toolkit.html"}]},
+      {k:["certification","certifications","certificate","certificates","certified","course","courses","mos","microsoft","spss","ibm","stanford","michigan","google","arcade"],a:"His current certificates:<br>• Microsoft Office Specialist: Excel Associate (Office 2019), Microsoft, 2023<br>• SPSS certification course, Rajagiri Business School (graded Excellent), 2023<br>• Google Arcade, Google, 2024<br>• Introduction to Mathematical Thinking, Stanford University, 2025<br>• The Future of Payment Technologies, University of Michigan, 2025"},
+      {k:["research","paper","papers","thesis","dissertation","conference","conferences","presentation","presentations","present","presented","talk","talks","migration","remittance","remittances","kerala","sdg","sdgs"],a:"His research paper, <i>The Impact of Youth Migration on Kerala's Remittances</i>, was his master's dissertation (graded A+). He surveyed 200 young Kerala migrants working abroad and tested three hypotheses with multiple regression and ANOVA in SPSS and Excel: how long someone had been abroad turned out to be the main driver of what they send home. He presented it at the International Conference on Multidisciplinary Approaches to the SDGs (2024).<br><br>For his bachelor's he surveyed 100 young investors on why they hesitate to invest in cryptocurrency (graded O, the top grade). See the <a href='toolkit.html'>Research Toolkit</a> for free browser tools he put together for this kind of work.<br><br>He also studied investor behaviour in cryptocurrency and corporate ratio analysis, and at Amazon he presents weekly performance and risk readouts and live demos of his tools to managers and senior leaders across India, Spain and Luxembourg."},
       {k:["pioneer","pioneered","first","firsts","innovation","innovative","lead","led","leader","leadership","sop","initiative","initiatives"],a:"A few things he was the first to do:<br>• First in his team to build and ship agentic AI automation for compliance checks, replacing manual case-by-case reviews, then scaling it to rule engines for six EU countries<br>• First in his Agentic AI cohort to finish, leading a 2-member team<br>• Wrote his team's first standard operating procedure for its compliance workflow<br>• Built a recovery process during a major operations transition, restoring continuity within two weeks<br>• Built the team's first operational risk model, and designed the machine learning forecasting layer for a control dashboard (in pilot)<br>• Built a training and automated assessment platform for new hires",x:[CS("appeals-risk-model","See the risk model case study")]},
-      {k:["college","campus","student","event","events","festival","inflore","infloré","sponsor","sponsors","sponsorship","social","media","marketing","club","extracurricular"],a:"At Rajagiri Business School he led the team that designed and published the school's social media content, growing viewership by about 80%. He was also Event Head for the Marketing Game at Infloré '23, the school's international management festival, where he led the student coordinators and secured sponsorships from local businesses."},
-      {k:["korea","kangwon","international","abroad","exchange","travel","travelled","europe"],a:"He has studied abroad twice: a fully funded Erasmus+ KA107 semester at the University of Padova in Italy, and an international programme at Kangwon National University in South Korea, where he represented his business school (both 2023)."},
-      {k:["education","study","studied","college","university","degree","mba","pgdm","erasmus","padova","italy","bcom","b.com","rajagiri"],a:"A PGDM in Marketing &amp; Finance from Rajagiri Business School, a fully funded Erasmus+ KA107 semester at the University of Padova in Italy, and a B.Com from the University of Calicut."},
+      {k:["college","campus","student","event","events","festival","inflore","infloré","sponsor","sponsors","sponsorship","social","media","marketing","club","extracurricular"],a:"At Rajagiri Business School he was team lead of the student interns on the school's social media team for two years, coordinating the content and working with faculty. He was also Event Head for the Marketing Game at Infloré '23, the school's international management festival, where he led the student coordinators and secured sponsorships from local businesses."},
+      {k:["korea","kangwon","international","abroad","exchange","travel","travelled","europe"],a:"He studied abroad on a fully funded Erasmus+ KA107 semester at the University of Padova in Italy (2023), and was a finalist in his school's selection round for an SDG conference at Kangwon National University in South Korea."},
+      {k:["education","study","studied","college","university","degree","mba","pgdm","erasmus","padova","italy","bcom","b.com","rajagiri"],a:"A PGDM (MBA equivalent) in Finance &amp; Marketing from Rajagiri Business School, First Class, dissertation graded A+; a fully funded Erasmus+ KA107 semester at the University of Padova in Italy; and a B.Com in Finance from the University of Calicut, First Class with Distinction."},
       {k:["fraud","risk","compliance","kyb","kyc","audit","controls","seller","sellers","registry"],a:"He investigates seller accounts for fraud and compliance risk, built registry and KYB checks for six EU countries, and designed an operational risk model for a high-volume appeals process. The Appeals Risk Model case study shows the thinking.",x:[CS("appeals-risk-model")]},
       {k:["privacy","private","upload","uploaded","data","safe","secure","synthetic"],a:"Every demo here runs in your browser on synthetic data. Nothing you load is uploaded, and this chat doesn't send your messages anywhere either."},
       {k:["cleo","puppy","dog","pup","treat","treats","you","cute","good"],a:"That's me! Official title: Chief Morale Officer. I review every tool before it goes live. Payment is strictly in treats. 🐾"},
@@ -847,7 +842,7 @@
       {k:["available","open","looking","opportunity","opportunities","jobs","vacancy","freelance","salary"],a:"Best to ask Jithin directly. Email <a href='mailto:jithinjolly2000@gmail.com'>jithinjolly2000@gmail.com</a> and he'll get back to you.",x:[MAIL]},
       {k:["thanks","thank","thx","bye","goodbye","cool","nice","great","awesome"],a:"Anytime! Woof. 🐾"}
     ];
-    var CHIPS=["What does Jithin do?","His achievements","What did he pioneer?","Research & presentations","Certifications","Show me a case study","What has he built with AI?","Download résumé","How do I contact him?","Who are you, Cleo?"];
+    var CHIPS=["What does Jithin do?","His achievements","What did he pioneer?","Research & presentations","Certifications","Show me a case study","What has he built with AI?","Research Toolkit","How do I contact him?","Who are you, Cleo?"];
     function words(t){ return (t.toLowerCase().match(/[a-zé.]+/g)||[]).map(function(w){return w.replace(/\.$/,"");}); }
     function answer(t){
       var w=words(t), best=null, bestS=0;

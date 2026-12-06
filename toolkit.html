@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Toolkit — Jithin J</title>
+<meta name="description" content="Thirty-four free, private, in-browser tools for qualitative and quantitative research: coding, kappa, Gioia structures, regression, ANOVA, Cronbach's alpha, sample size and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0e;--bg2:#121317;--ink:#f4f1ea;--muted:#a8a79f;--dim:#6b6a63;--line:rgba(244,241,234,.1);--acc:#c9a66b;--blue:#2a78d6;--orange:#c45500;
+--sans:Inter,system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.mw{max-width:1040px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 26px;border-bottom:1px solid var(--line)}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,60px);line-height:1.05;margin:18px 0 12px}
+.lede{color:var(--muted);max-width:720px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:14px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--bg);background:var(--acc);border-color:var(--acc)}
+h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:8px 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:16px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:12px}
+summary{cursor:pointer;padding:16px 18px;list-style:none;display:flex;gap:14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .n{font-size:12px;color:var(--acc);min-width:22px}
+summary b{font-weight:600}
+summary span.d{color:var(--muted);font-size:13px}
+details[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:16px 18px 20px}
+.why{font-size:13px;color:var(--muted);margin-bottom:12px}
+textarea,input,select{font:inherit;font-size:13px;color:var(--ink);background:#0e0f12;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;resize:vertical}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.b{font:inherit;font-size:13px;color:var(--ink);background:rgba(201,166,107,.14);border:1px solid rgba(201,166,107,.4);border-radius:8px;padding:7px 14px;cursor:pointer}
+button.g{background:none;border-color:var(--line);color:var(--muted)}
+.out{margin-top:14px;font-size:13.5px;overflow-x:auto}
+.out table{border-collapse:collapse;width:100%;margin:6px 0}
+.out th,.out td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.out th{color:var(--muted);font-weight:500}
+.out td.num{font-variant-numeric:tabular-nums;text-align:right}
+.verdict{border-left:3px solid var(--acc);padding:8px 12px;background:rgba(201,166,107,.06);margin:8px 0;border-radius:0 8px 8px 0}
+.warn{color:#e0a36b}
+.bar{height:10px;background:var(--blue);border-radius:2px}
+.kw{color:var(--acc);font-weight:600}
+.seg{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;display:grid;grid-template-columns:1fr 200px;gap:10px;align-items:start}
+.gioia{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.gioia h4{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.gbox{border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:13px}
+.memo{border-bottom:1px solid var(--line);padding:8px 0}
+.memo small{color:var(--dim)}
+footer{color:var(--dim);font-size:12px;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:30px}
+[hidden]{display:none!important}
+.lit{border-collapse:collapse;margin-top:8px}.lit th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:4px}.lit td{padding:3px;vertical-align:top}.lit textarea{min-height:60px;font-family:var(--sans)}
+@media(max-width:640px){.seg{grid-template-columns:1fr}.gioia{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="mw">
+  <a class="back" href="index.html">← Back to Jithin's world</a>
+  <h1>Research Toolkit</h1>
+  <p class="lede">Thirty-four small tools for the parts of research that eat time: coding interviews, checking agreement, testing hypotheses, checking scale reliability, planning studies, ethics forms and references. I built them while thinking about the methods I used in my own survey research (SPSS, multiple regression, ANOVA) and the qualitative methods I want to use next.</p>
+  <div class="pills"><span class="pill">Runs entirely in your browser</span><span class="pill">Nothing is uploaded</span><span class="pill">No sign-up</span><span class="pill">Every tool has example data</span></div>
+</div></header>
+
+<main class="mw">
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-t="qual">Qualitative · 11</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="quant">Quantitative · 15</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="design">Design &amp; writing · 8</button>
+</div>
+
+<!-- ================= QUALITATIVE ================= -->
+<section id="qual">
+<h2>Qualitative analysis</h2>
+<p class="sub">For interviews, open-ended survey answers and field notes. Paste text, code it, check agreement, build your themes.</p>
+
+<details><summary><span class="n">01</span><b>Codebook builder</b><span class="d">Define each code once, clearly</span></summary><div class="body">
+<p class="why">A good codebook says what a code means, when to use it and when not to. Two coders with the same codebook should code the same way.</p>
+<div id="cbRows"></div>
+<div class="btns"><button class="b" id="cbAdd">+ Add code</button><button class="b g" id="cbEx">Load example</button><button class="b g" id="cbCsv">Download CSV</button><button class="b g" id="cbSend">Send codes to the coder (02)</button></div>
+</div></details>
+
+<details><summary><span class="n">02</span><b>Transcript coder</b><span class="d">Split a transcript and tag each segment</span></summary><div class="body">
+<p class="why">Paste a transcript. Each paragraph (blank line) becomes a segment. Pick a code for each, then see how often each code appears.</p>
+<label>Codes, one per line</label><textarea id="tcCodes" style="min-height:70px"></textarea>
+<label>Transcript</label><textarea id="tcText"></textarea>
+<div class="btns"><button class="b" id="tcGo">Split into segments</button><button class="b g" id="tcEx">Load example</button><button class="b g" id="tcCsv">Download coded CSV</button></div>
+<div class="out" id="tcOut"></div><div class="out" id="tcTally"></div>
+</div></details>
+
+<details><summary><span class="n">03</span><b>Word frequency</b><span class="d">Most used words, without the filler</span></summary><div class="body">
+<p class="why">A quick first look at a text before coding. Common English filler words are removed.</p>
+<textarea id="wfText"></textarea>
+<div class="row"><div><label>Extra words to ignore (comma separated)</label><input id="wfStop"></div><div><label>Show top</label><input id="wfN" type="number" value="25" min="5" max="100"></div></div>
+<div class="btns"><button class="b" id="wfGo">Count words</button><button class="b g" id="wfEx">Load example</button></div>
+<div class="out" id="wfOut"></div>
+</div></details>
+
+<details><summary><span class="n">04</span><b>Keyword in context (KWIC)</b><span class="d">See every use of a word with its surroundings</span></summary><div class="body">
+<p class="why">Shows each place a word appears, with the words around it, so you can see how people use it.</p>
+<textarea id="kwText"></textarea>
+<div class="row"><div><label>Keyword (word start works: "trust" finds "trusted")</label><input id="kwWord" value="trust"></div><div><label>Words either side</label><input id="kwWin" type="number" value="6" min="2" max="20"></div></div>
+<div class="btns"><button class="b" id="kwGo">Find</button><button class="b g" id="kwEx">Load example</button></div>
+<div class="out" id="kwOut"></div>
+</div></details>
+
+<details><summary><span class="n">05</span><b>Cohen's kappa</b><span class="d">How much two coders agree, beyond chance</span></summary><div class="body">
+<p class="why">Paste the code each coder gave to the same segments, one per line, in the same order.</p>
+<div class="row"><div><label>Coder A</label><textarea id="kaA"></textarea></div><div><label>Coder B</label><textarea id="kaB"></textarea></div></div>
+<div class="btns"><button class="b" id="kaGo">Calculate</button><button class="b g" id="kaEx">Load example</button></div>
+<div class="out" id="kaOut"></div>
+</div></details>
+
+<details><summary><span class="n">06</span><b>Gioia data structure</b><span class="d">Concepts → themes → aggregate dimensions</span></summary><div class="body">
+<p class="why">The Gioia method moves from informants' own words (1st-order concepts) to researcher themes (2nd-order) to aggregate dimensions. One line each: <code>Dimension &gt; Theme &gt; Concept</code></p>
+<textarea id="giText"></textarea>
+<div class="btns"><button class="b" id="giGo">Draw structure</button><button class="b g" id="giEx">Load example</button></div>
+<div class="out" id="giOut"></div>
+</div></details>
+
+<details><summary><span class="n">07</span><b>Saturation tracker</b><span class="d">Are new interviews still adding new codes?</span></summary><div class="body">
+<p class="why">One line per interview, in order, listing the codes found. The tool counts how many codes are new each time. A common stopping rule (Francis et al., 2010): stop when a run of 3 interviews adds nothing new.</p>
+<textarea id="saText"></textarea>
+<div class="row"><div><label>Stopping run (interviews with no new codes)</label><input id="saRun" type="number" value="3" min="1" max="10"></div></div>
+<div class="btns"><button class="b" id="saGo">Check saturation</button><button class="b g" id="saEx">Load example</button></div>
+<div class="out" id="saOut"></div>
+</div></details>
+
+<details><summary><span class="n">08</span><b>Transcript anonymiser</b><span class="d">Replace names, emails and phone numbers</span></summary><div class="body">
+<p class="why">Removes emails and phone numbers, and swaps the names you list for P1, P2… The same name always gets the same label. Keep the key separately and securely.</p>
+<textarea id="anText"></textarea>
+<label>Names or places to hide (comma separated)</label><input id="anNames">
+<div class="btns"><button class="b" id="anGo">Anonymise</button><button class="b g" id="anEx">Load example</button></div>
+<div class="out" id="anOut"></div>
+</div></details>
+
+<details><summary><span class="n">09</span><b>Interview guide builder</b><span class="d">Structure questions, probes and timing</span></summary><div class="body">
+<p class="why">Lines starting with <code>#</code> are sections, <code>-</code> are probes, everything else is a main question. Estimates about 4 minutes per main question.</p>
+<textarea id="igText" style="min-height:160px"></textarea>
+<div class="btns"><button class="b" id="igGo">Build guide</button><button class="b g" id="igEx">Load example</button><button class="b g" id="igProbe">Add standard probes</button><button class="b g" id="igTxt">Download as text</button></div>
+<div class="out" id="igOut"></div>
+</div></details>
+
+<details><summary><span class="n">10</span><b>Memo journal</b><span class="d">Analytic memos, saved on this device only</span></summary><div class="body">
+<p class="why">Write down ideas as they come: why a code matters, a pattern you noticed, a question for the next interview. Saved in this browser's local storage; nothing leaves your device.</p>
+<div class="row"><div><label>Tag</label><input id="meTag" placeholder="e.g. theme: trust"></div></div>
+<label>Memo</label><textarea id="meText" style="min-height:80px"></textarea>
+<div class="btns"><button class="b" id="meAdd">Save memo</button><button class="b g" id="meCsv">Download all</button><button class="b g" id="meClr">Delete all</button></div>
+<div class="out" id="meOut"></div>
+</div></details>
+
+<details><summary><span class="n">11</span><b>Code co-occurrence matrix</b><span class="d">Which codes show up together?</span></summary><div class="body">
+<p class="why">One line per segment, listing every code applied to it. The matrix shows how often each pair appears in the same segment; the diagonal is how often each code appears at all.</p>
+<textarea id="ccText"></textarea>
+<div class="btns"><button class="b" id="ccGo">Build matrix</button><button class="b g" id="ccEx">Load example</button></div>
+<div class="out" id="ccOut"></div>
+</div></details>
+</section>
+
+<!-- ================= QUANTITATIVE ================= -->
+<section id="quant" hidden>
+<h2>Quantitative analysis</h2>
+<p class="sub">For survey and numeric data. Paste numbers or a small table (comma, tab or semicolon separated; copying from Excel works). Results are for learning and checking; report final results from SPSS, R or similar.</p>
+
+<details><summary><span class="n">11</span><b>Descriptive statistics</b><span class="d">Mean, median, spread, 95% CI</span></summary><div class="body">
+<textarea id="dsText"></textarea>
+<div class="btns"><button class="b" id="dsGo">Describe</button><button class="b g" id="dsEx">Load example</button></div>
+<div class="out" id="dsOut"></div>
+</div></details>
+
+<details><summary><span class="n">12</span><b>Independent t-test</b><span class="d">Do two groups differ on average? (Welch)</span></summary><div class="body">
+<p class="why">Welch's t-test does not assume equal variances, so it is the safer default.</p>
+<div class="row"><div><label>Group 1</label><textarea id="ttA"></textarea></div><div><label>Group 2</label><textarea id="ttB"></textarea></div></div>
+<div class="btns"><button class="b" id="ttGo">Test</button><button class="b g" id="ttEx">Load example</button></div>
+<div class="out" id="ttOut"></div>
+</div></details>
+
+<details><summary><span class="n">13</span><b>Chi-square test of independence</b><span class="d">Are two categories related?</span></summary><div class="body">
+<p class="why">Paste a table of counts. Optional first row and first column can hold labels.</p>
+<textarea id="chText"></textarea>
+<div class="btns"><button class="b" id="chGo">Test</button><button class="b g" id="chEx">Load example</button></div>
+<div class="out" id="chOut"></div>
+</div></details>
+
+<details><summary><span class="n">14</span><b>Correlation</b><span class="d">Pearson and Spearman for two variables</span></summary><div class="body">
+<p class="why">Two columns: X and Y. A header row is fine.</p>
+<textarea id="coText"></textarea>
+<div class="btns"><button class="b" id="coGo">Correlate</button><button class="b g" id="coEx">Load example</button></div>
+<div class="out" id="coOut"></div>
+</div></details>
+
+<details><summary><span class="n">15</span><b>Multiple regression (OLS)</b><span class="d">Coefficients, p-values, R², VIF</span></summary><div class="body">
+<p class="why">First column is the outcome (Y), the rest are predictors. Includes VIF to check multicollinearity (above 5 is a warning, above 10 is a problem).</p>
+<textarea id="rgText" style="min-height:150px"></textarea>
+<div class="btns"><button class="b" id="rgGo">Run regression</button><button class="b g" id="rgEx">Load example</button></div>
+<div class="out" id="rgOut"></div>
+</div></details>
+
+<details><summary><span class="n">16</span><b>One-way ANOVA</b><span class="d">Do three or more groups differ?</span></summary><div class="body">
+<p class="why">One group per line. Optional label before a colon, e.g. <code>Group A: 4, 5, 3</code></p>
+<textarea id="anvText"></textarea>
+<div class="btns"><button class="b" id="anvGo">Run ANOVA</button><button class="b g" id="anvEx">Load example</button></div>
+<div class="out" id="anvOut"></div>
+</div></details>
+
+<details><summary><span class="n">17</span><b>Cronbach's alpha</b><span class="d">Do your scale items hang together?</span></summary><div class="body">
+<p class="why">One row per respondent, one column per item of the same scale. Shows alpha, and alpha if each item were dropped.</p>
+<textarea id="crText" style="min-height:150px"></textarea>
+<div class="btns"><button class="b" id="crGo">Calculate</button><button class="b g" id="crEx">Load example</button></div>
+<div class="out" id="crOut"></div>
+</div></details>
+
+<details><summary><span class="n">18</span><b>Sample size calculator</b><span class="d">How many respondents do you need?</span></summary><div class="body">
+<p class="why">For estimating a proportion (Cochran's formula), with a correction for small populations.</p>
+<div class="row">
+<div><label>Confidence level</label><select id="ssZ"><option value="1.645">90%</option><option value="1.96" selected>95%</option><option value="2.576">99%</option></select></div>
+<div><label>Margin of error (%)</label><input id="ssE" type="number" value="5" min="1" max="20" step="0.5"></div>
+<div><label>Expected proportion (%) — use 50 if unsure</label><input id="ssP" type="number" value="50" min="1" max="99"></div>
+<div><label>Population size (blank = very large)</label><input id="ssN" type="number" min="1"></div>
+<div><label>Expected response rate (%)</label><input id="ssR" type="number" value="100" min="1" max="100"></div>
+</div>
+<div class="btns"><button class="b" id="ssGo">Calculate</button></div>
+<div class="out" id="ssOut"></div>
+</div></details>
+
+<details><summary><span class="n">19</span><b>Likert summary</b><span class="d">Distribution, mean and % agree per item</span></summary><div class="body">
+<p class="why">One row per respondent, one column per item, answers 1 to 5 (1 = strongly disagree). A header row with item names is fine.</p>
+<textarea id="lkText" style="min-height:150px"></textarea>
+<div class="btns"><button class="b" id="lkGo">Summarise</button><button class="b g" id="lkEx">Load example</button></div>
+<div class="out" id="lkOut"></div>
+</div></details>
+
+<details><summary><span class="n">20</span><b>Histogram and normality check</b><span class="d">Shape, skewness, kurtosis, Jarque–Bera</span></summary><div class="body">
+<p class="why">Many tests assume roughly normal data. This shows the shape and a simple normality test.</p>
+<textarea id="hiText"></textarea>
+<div class="btns"><button class="b" id="hiGo">Check</button><button class="b g" id="hiEx">Load example</button></div>
+<div class="out" id="hiOut"></div>
+</div></details>
+
+<details><summary><span class="n">22</span><b>Reverse coding and scale scorer</b><span class="d">Flip negative items, score each scale</span></summary><div class="body">
+<p class="why">Negatively worded items ("The system is deceptive") must be flipped before scoring, or your scale and its alpha will be wrong. Define your scales and get one score per respondent.</p>
+<textarea id="rcText" style="min-height:140px"></textarea>
+<div class="row">
+<div><label>Lowest answer</label><input id="rcMin" type="number" value="1"></div>
+<div><label>Highest answer</label><input id="rcMax" type="number" value="5"></div>
+<div><label>Items to reverse (names or column numbers)</label><input id="rcRev" placeholder="e.g. 3, 6"></div>
+</div>
+<label>Scales, one per line: <code>Name: items</code> (blank = one scale with all items)</label><textarea id="rcScales" style="min-height:60px"></textarea>
+<div class="btns"><button class="b" id="rcGo">Score</button><button class="b g" id="rcEx">Load example</button><button class="b g" id="rcCsv">Download scored CSV</button></div>
+<div class="out" id="rcOut"></div>
+</div></details>
+
+<details><summary><span class="n">23</span><b>Exploratory factor analysis</b><span class="d">Do your items group the way you expected?</span></summary><div class="body">
+<p class="why">One row per respondent, one column per item. Checks if the data suit factor analysis (KMO, Bartlett), then extracts factors (principal components, eigenvalue &gt; 1 or your choice) with varimax rotation. Loadings of .40 or more are highlighted.</p>
+<textarea id="faText" style="min-height:150px"></textarea>
+<div class="row"><div><label>Number of factors (blank = eigenvalue &gt; 1)</label><input id="faK" type="number" min="1" max="10"></div></div>
+<div class="btns"><button class="b" id="faGo">Run EFA</button><button class="b g" id="faEx">Load example</button></div>
+<div class="out" id="faOut"></div>
+</div></details>
+
+<details><summary><span class="n">24</span><b>Mediation and moderation</b><span class="d">Does X work through M? Does W change the effect?</span></summary><div class="body">
+<p class="why"><b>Mediation:</b> columns X, M, Y. Tests the indirect effect a×b with a bootstrap confidence interval (2,000 resamples) and the Sobel test. <b>Moderation:</b> columns X, W, Y. Tests the X×W interaction (mean-centred) and simple slopes.</p>
+<div class="row"><div><label>Analysis</label><select id="mmMode"><option value="med">Mediation (X → M → Y)</option><option value="mod">Moderation (X × W → Y)</option></select></div></div>
+<textarea id="mmText" style="min-height:150px"></textarea>
+<div class="btns"><button class="b" id="mmGo">Run</button><button class="b g" id="mmEx">Load example</button></div>
+<div class="out" id="mmOut"></div>
+</div></details>
+
+<details><summary><span class="n">25</span><b>Logistic regression</b><span class="d">For yes/no outcomes, with odds ratios</span></summary><div class="body">
+<p class="why">First column is the outcome coded 0/1 (e.g. reported the phishing email = 1), the rest are predictors. Odds ratio above 1 means higher odds of a "1".</p>
+<textarea id="lgText" style="min-height:150px"></textarea>
+<div class="btns"><button class="b" id="lgGo">Run</button><button class="b g" id="lgEx">Load example</button></div>
+<div class="out" id="lgOut"></div>
+</div></details>
+
+<details><summary><span class="n">26</span><b>Power and effect size calculator</b><span class="d">How many people to detect the effect you expect?</span></summary><div class="body">
+<p class="why">Planning a study the rigorous way: choose the test, the effect size you expect, and the power you want (.80 is standard). Results are close approximations to G*Power.</p>
+<div class="row">
+<div><label>Test</label><select id="pwT"><option value="t">t-test, two independent groups (d)</option><option value="r">Correlation (r)</option><option value="reg">Multiple regression (f²)</option><option value="anova">One-way ANOVA (f)</option></select></div>
+<div><label>Effect size</label><input id="pwE" type="number" step="0.01" value="0.5"></div>
+<div><label>Predictors / groups (regression, ANOVA)</label><input id="pwK" type="number" value="3" min="1"></div>
+<div><label>Alpha</label><input id="pwA" type="number" step="0.01" value="0.05"></div>
+<div><label>Power</label><input id="pwP" type="number" step="0.05" value="0.8"></div>
+</div>
+<p class="why" id="pwHint" style="margin-top:8px"></p>
+<div class="btns"><button class="b" id="pwGo">Calculate</button></div>
+<div class="out" id="pwOut"></div>
+</div></details>
+</section>
+
+<!-- ================= DESIGN & WRITING ================= -->
+<section id="design" hidden>
+<h2>Research design and writing</h2>
+<p class="sub">From the first question to the final plan: scales, literature, hypotheses, design, systematic reviews, ethics, references and timeline.</p>
+
+<details><summary><span class="n">27</span><b>Survey scale builder</b><span class="d">Established adoption and trust scales, ready to use</span></summary><div class="body">
+<p class="why">Pick published scales, name the system you are studying, and get a ready questionnaire. Reverse-worded items are marked (score them with tool 22). Always check wording against the original paper and cite it.</p>
+<div class="row"><div><label>System or tool being studied</label><input id="sbSys" value="the AI review tool"></div><div><label>Answer scale</label><select id="sbPts"><option value="5">5-point (Strongly disagree … Strongly agree)</option><option value="7">7-point</option></select></div></div>
+<div id="sbList" style="margin-top:10px"></div>
+<div class="btns"><button class="b" id="sbGo">Build questionnaire</button><button class="b g" id="sbCsv">Download CSV</button></div>
+<div class="out" id="sbOut"></div>
+</div></details>
+
+<details><summary><span class="n">28</span><b>Literature matrix</b><span class="d">One row per paper: method, sample, findings, gap</span></summary><div class="body">
+<p class="why">The backbone of every literature review. Saved in this browser only. Fill it as you read; the summary shows which methods dominate, which is often where the gap is.</p>
+<div style="overflow-x:auto"><table class="lit" id="ltTable"></table></div>
+<div class="btns"><button class="b" id="ltAdd">+ Add paper</button><button class="b g" id="ltEx">Load example</button><button class="b g" id="ltCsv">Download CSV</button><button class="b g" id="ltClr">Clear all</button></div>
+<div class="out" id="ltOut"></div>
+</div></details>
+
+<details><summary><span class="n">29</span><b>Research question and hypothesis builder</b><span class="d">Turn a topic into a testable question</span></summary><div class="body">
+<div class="row">
+<div><label>Who (population)</label><input id="rqPop" value="employees in large financial firms"></div>
+<div><label>Cause / independent variable (X)</label><input id="rqX" value="regular security awareness training"></div>
+<div><label>Outcome (Y)</label><input id="rqY" value="phishing reporting"></div>
+<div><label>Expected direction</label><select id="rqDir"><option value="pos">X increases Y</option><option value="neg">X decreases Y</option><option value="any">X is related to Y (no direction)</option></select></div>
+<div><label>Mediator (optional): X works through…</label><input id="rqM" value="trust in the security team"></div>
+<div><label>Moderator (optional): effect depends on…</label><input id="rqW" value="manager support"></div>
+</div>
+<div class="btns"><button class="b" id="rqGo">Build</button></div>
+<div class="out" id="rqOut"></div>
+</div></details>
+
+<details><summary><span class="n">30</span><b>Research design helper</b><span class="d">Survey, case study, interviews or mixed?</span></summary><div class="body">
+<div id="dhQs"></div>
+<div class="btns"><button class="b" id="dhGo">Suggest a design</button></div>
+<div class="out" id="dhOut"></div>
+</div></details>
+
+<details><summary><span class="n">31</span><b>PRISMA 2020 flow diagram</b><span class="d">For systematic literature reviews</span></summary><div class="body">
+<p class="why">Enter your counts; the tool fills in the rest, checks the arithmetic and draws the standard flow diagram (Page et al., 2021).</p>
+<div class="row">
+<div><label>Records from databases</label><input id="prDb" type="number" value="842"></div>
+<div><label>Records from other sources</label><input id="prOt" type="number" value="37"></div>
+<div><label>Duplicates removed</label><input id="prDu" type="number" value="214"></div>
+<div><label>Excluded at title/abstract screening</label><input id="prEx" type="number" value="571"></div>
+<div><label>Reports not retrieved</label><input id="prNr" type="number" value="6"></div>
+</div>
+<label>Full texts excluded, one reason per line: <code>Reason: n</code></label><textarea id="prRs" style="min-height:70px">Not an organisational setting: 21
+No empirical data: 17
+Not about security behaviour: 9</textarea>
+<div class="btns"><button class="b" id="prGo">Draw</button><button class="b g" id="prSvg">Download SVG</button></div>
+<div class="out" id="prOut"></div>
+</div></details>
+
+<details><summary><span class="n">32</span><b>Consent form and information sheet</b><span class="d">GDPR-aware first draft for ethics review</span></summary><div class="body">
+<p class="why">Fills a standard participant information sheet and consent form. Always move the text into your university's official template before submitting to the ethics committee.</p>
+<div class="row">
+<div><label>Project title</label><input id="ciT" value="How employees use AI tools at work"></div>
+<div><label>Researcher</label><input id="ciR" value="[Your name], PhD candidate"></div>
+<div><label>Institution and department</label><input id="ciI" value="[University], [Faculty/Institute]"></div>
+<div><label>Supervisor</label><input id="ciS" value="[Supervisor name]"></div>
+<div><label>Contact email</label><input id="ciE" value="[email]"></div>
+<div><label>Interview length (minutes)</label><input id="ciL" type="number" value="45"></div>
+<div><label>Audio recording?</label><select id="ciA"><option value="y">Yes</option><option value="n">No</option></select></div>
+<div><label>Keep data for (years)</label><input id="ciY" type="number" value="10"></div>
+</div>
+<label>Purpose (one or two plain sentences)</label><textarea id="ciP" style="min-height:60px">This study explores how employees decide when to trust, check or work around AI tools in their daily work.</textarea>
+<div class="btns"><button class="b" id="ciGo">Generate</button><button class="b g" id="ciTxt">Download as text</button></div>
+<div class="out" id="ciOut"></div>
+</div></details>
+
+<details><summary><span class="n">33</span><b>APA 7 reference formatter</b><span class="d">Reference list entry and in-text citation</span></summary><div class="body">
+<div class="row">
+<div><label>Type</label><select id="apT"><option value="j">Journal article</option><option value="b">Book</option><option value="w">Web page / report</option></select></div>
+<div><label>Year</label><input id="apY" value="2021"></div>
+</div>
+<label>Authors, one per line: <code>Last, First Middle</code> (or an organisation name)</label><textarea id="apA" style="min-height:70px">Page, Matthew J.
+McKenzie, Joanne E.
+Bossuyt, Patrick M.</textarea>
+<div class="row">
+<div><label>Title (sentence case)</label><input id="apTi" value="The PRISMA 2020 statement: An updated guideline for reporting systematic reviews"></div>
+<div><label>Journal / publisher / website</label><input id="apS" value="BMJ"></div>
+<div><label>Volume</label><input id="apV" value="372"></div>
+<div><label>Issue</label><input id="apI"></div>
+<div><label>Pages or article number</label><input id="apP" value="n71"></div>
+<div><label>DOI or URL</label><input id="apD" value="10.1136/bmj.n71"></div>
+</div>
+<div class="btns"><button class="b" id="apGo">Format</button></div>
+<div class="out" id="apOut"></div>
+</div></details>
+
+<details><summary><span class="n">34</span><b>PhD timeline planner</b><span class="d">A Gantt chart for a 3, 4 or 5 year PhD</span></summary><div class="body">
+<p class="why">Starts from a typical article-based PhD plan; edit any row. Handy for a research proposal or an interview ("here is how I would plan the four years").</p>
+<div class="row"><div><label>Start month</label><input id="gnS" type="month" value="2027-04"></div><div><label>Length</label><select id="gnY"><option value="3">3 years</option><option value="4" selected>4 years</option><option value="5">5 years</option></select></div></div>
+<div class="btns"><button class="b g" id="gnReset">Load typical plan</button><button class="b g" id="gnAdd">+ Add task</button></div>
+<div style="overflow-x:auto"><table class="lit" id="gnTable"></table></div>
+<div class="btns"><button class="b" id="gnGo">Draw timeline</button><button class="b g" id="gnCsv">Download CSV</button></div>
+<div class="out" id="gnOut"></div>
+</div></details>
+</section>
+</main>
+
+<footer><div class="mw">All example data is synthetic. Statistical results use standard formulas and are meant for learning and quick checks. Built by Jithin J · <a href="index.html">Home</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function f(x,d){ if(x==null||!isFinite(x)) return "—"; return (+x).toFixed(d==null?3:d); }
+function fp(p){ if(p==null||!isFinite(p)) return "—"; return p<0.001?"< .001":p.toFixed(3).replace(/^0/,""); }
+function on(id,fn){ $(id).addEventListener("click",fn); }
+function download(name,text){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500); }
+function csvCell(v){ v=String(v==null?"":v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function toCsv(rows){ return rows.map(function(r){return r.map(csvCell).join(",");}).join("\n"); }
+function nums(t){ return String(t).split(/[\s,;]+/).filter(function(x){return x!=="";}).map(Number).filter(function(x){return isFinite(x);}); }
+function table(t){ // returns {head:[], rows:[[num]]}
+  var lines=String(t).trim().split(/\r?\n/).filter(function(l){return l.trim();});
+  var split=function(l){ return l.split(/\t|;|,/).map(function(c){return c.trim();}); };
+  var rows=lines.map(split), head=null;
+  if(rows.length && rows[0].some(function(c){return c!=="" && !isFinite(+c);})){ head=rows.shift(); }
+  return {head:head, rows:rows.map(function(r){return r.map(Number);}).filter(function(r){return r.every(isFinite);})};
+}
+function verdict(html){ return '<div class="verdict">'+html+'</div>'; }
+
+/* ---------- maths ---------- */
+function gammaln(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  var y=x, t=x+5.5; t-=(x+0.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
+function betacf(a,b,x){ var MAXIT=300,EPS=3e-14,FPMIN=1e-300, qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap; if(Math.abs(d)<FPMIN)d=FPMIN; d=1/d; var h=d;
+  for(var m=1;m<=MAXIT;m++){ var m2=2*m, aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<FPMIN)d=FPMIN; c=1+aa/c; if(Math.abs(c)<FPMIN)c=FPMIN; d=1/d; h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<FPMIN)d=FPMIN; c=1+aa/c; if(Math.abs(c)<FPMIN)c=FPMIN; d=1/d; var del=d*c; h*=del; if(Math.abs(del-1)<EPS)break; } return h; }
+function betai(a,b,x){ if(x<=0)return 0; if(x>=1)return 1; var bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));
+  return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+function pT(t,df){ return betai(df/2,0.5,df/(df+t*t)); }            // two-sided
+function pF(F,d1,d2){ if(!(F>0))return 1; return betai(d2/2,d1/2,d2/(d2+d1*F)); } // upper tail
+function gammp(a,x){ if(x<=0)return 0; var gln=gammaln(a);
+  if(x<a+1){ var ap=a,sum=1/a,del=sum; for(var n=0;n<500;n++){ ap++; del*=x/ap; sum+=del; if(Math.abs(del)<Math.abs(sum)*3e-14)break; } return sum*Math.exp(-x+a*Math.log(x)-gln); }
+  var b=x+1-a,c=1e300,d=1/b,h=d; for(var i=1;i<500;i++){ var an=-i*(i-a); b+=2; d=an*d+b; if(Math.abs(d)<1e-300)d=1e-300; c=b+an/c; if(Math.abs(c)<1e-300)c=1e-300; d=1/d; var dl=d*c; h*=dl; if(Math.abs(dl-1)<3e-14)break; }
+  return 1-Math.exp(-x+a*Math.log(x)-gln)*h; }
+function pChi(x,df){ return 1-gammp(df/2,x/2); }
+function tCrit(df){ var lo=0,hi=50; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pT(m,df)>0.05) lo=m; else hi=m; } return (lo+hi)/2; }
+function mean(a){ return a.reduce(function(s,x){return s+x;},0)/a.length; }
+function vari(a){ var m=mean(a); return a.reduce(function(s,x){return s+(x-m)*(x-m);},0)/(a.length-1); }
+function quant(sorted,q){ var pos=(sorted.length-1)*q, b=Math.floor(pos), r=pos-b; return sorted[b+1]!==undefined? sorted[b]+r*(sorted[b+1]-sorted[b]) : sorted[b]; }
+function moments(a){ var n=a.length,m=mean(a),m2=0,m3=0,m4=0; a.forEach(function(x){var d=x-m; m2+=d*d; m3+=d*d*d; m4+=d*d*d*d;}); m2/=n; m3/=n; m4/=n;
+  return {skew:m3/Math.pow(m2,1.5), kurt:m4/(m2*m2)-3}; }
+function ranks(a){ var idx=a.map(function(v,i){return [v,i];}).sort(function(x,y){return x[0]-y[0];}), r=new Array(a.length);
+  for(var i=0;i<idx.length;){ var j=i; while(j+1<idx.length && idx[j+1][0]===idx[i][0]) j++; var avg=(i+j)/2+1; for(var k=i;k<=j;k++) r[idx[k][1]]=avg; i=j+1; } return r; }
+function pearson(x,y){ var mx=mean(x),my=mean(y),sxy=0,sxx=0,syy=0; for(var i=0;i<x.length;i++){ var a=x[i]-mx,b=y[i]-my; sxy+=a*b; sxx+=a*a; syy+=b*b; } return sxy/Math.sqrt(sxx*syy); }
+function inv(M){ var n=M.length, A=M.map(function(r,i){ return r.concat(M.map(function(_,j){return i===j?1:0;})); });
+  for(var c=0;c<n;c++){ var p=c; for(var r=c+1;r<n;r++) if(Math.abs(A[r][c])>Math.abs(A[p][c])) p=r; if(Math.abs(A[p][c])<1e-12) return null;
+    var tmp=A[c]; A[c]=A[p]; A[p]=tmp; var pv=A[c][c]; for(var k=0;k<2*n;k++) A[c][k]/=pv;
+    for(r=0;r<n;r++) if(r!==c){ var fct=A[r][c]; if(fct) for(k=0;k<2*n;k++) A[r][k]-=fct*A[c][k]; } }
+  return A.map(function(r){return r.slice(n);}); }
+function ols(y,X){ // X without intercept; returns object
+  var n=y.length, k=X[0]?X[0].length:0, D=X.map(function(r){return [1].concat(r);}), p=k+1;
+  var XtX=[],Xty=[]; for(var i=0;i<p;i++){ XtX.push([]); Xty.push(0); for(var j=0;j<p;j++){ var s=0; for(var r=0;r<n;r++) s+=D[r][i]*D[r][j]; XtX[i].push(s);} for(r=0;r<n;r++) Xty[i]+=D[r][i]*y[r]; }
+  var I=inv(XtX); if(!I) return null; var b=I.map(function(row){ return row.reduce(function(s,v,j){return s+v*Xty[j];},0); });
+  var my=mean(y),sse=0,sst=0; for(r=0;r<n;r++){ var yh=D[r].reduce(function(s,v,j){return s+v*b[j];},0); sse+=(y[r]-yh)*(y[r]-yh); sst+=(y[r]-my)*(y[r]-my); }
+  var dfe=n-p, s2=sse/dfe, r2=1-sse/sst; return {cov:I.map(function(r){return r.map(function(v){return v*s2;});}), b:b, se:b.map(function(_,j){return Math.sqrt(I[j][j]*s2);}), dfe:dfe, r2:r2, adj:1-(1-r2)*(n-1)/dfe, F:(r2/k)/((1-r2)/dfe), k:k, n:n}; }
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected",x===t?"true":"false"); });
+  ["qual","quant","design"].forEach(function(id){ $(id).hidden=t.dataset.t!==id; }); }); });
+var hashTab=document.querySelector('[data-t="'+location.hash.slice(1)+'"]'); if(hashTab) hashTab.click();
+
+/* ---------- 01 codebook ---------- */
+var CB_FIELDS=["Code","Definition","Use when","Do not use when","Example quote"];
+function cbRow(v){ v=v||[]; var d=document.createElement("div"); d.className="row"; d.style.marginBottom="8px";
+  CB_FIELDS.forEach(function(fl,i){ var w=document.createElement("div"), inp=document.createElement("input"); inp.placeholder=fl; inp.value=v[i]||""; w.appendChild(inp); d.appendChild(w); });
+  $("cbRows").appendChild(d); }
+function cbData(){ return Array.prototype.map.call($("cbRows").children,function(r){ return Array.prototype.map.call(r.querySelectorAll("input"),function(i){return i.value.trim();}); }).filter(function(r){return r[0];}); }
+cbRow(); cbRow();
+on("cbAdd",function(){cbRow();});
+on("cbEx",function(){ $("cbRows").innerHTML=""; [
+ ["Workarounds","Staff bypass an official control or tool to get work done","Describes skipping, delaying or replacing a required step","General complaints with no bypass","\"We just email the file instead, the portal is too slow.\""],
+ ["Trust in AI output","Confidence or doubt about an AI tool's results","Talks about checking, believing or rejecting AI output","Talk about AI in general, not its outputs","\"I still re-check every case it flags.\""],
+ ["Manager support","Help or pressure from line managers on adopting a practice","Manager named as enabling or blocking","Peer support","\"My manager gave us a week to try it properly.\""]
+].forEach(cbRow); });
+on("cbCsv",function(){ download("codebook.csv",toCsv([CB_FIELDS].concat(cbData()))); });
+on("cbSend",function(){ $("tcCodes").value=cbData().map(function(r){return r[0];}).join("\n"); $("tcCodes").closest("details").open=true; $("tcCodes").scrollIntoView({behavior:"smooth",block:"center"}); });
+
+/* ---------- 02 coder ---------- */
+var segs=[];
+function tcTally(){ var c={}; segs.forEach(function(s){ if(s.code) c[s.code]=(c[s.code]||0)+1; }); var keys=Object.keys(c).sort(function(a,b){return c[b]-c[a];}), max=Math.max.apply(null,keys.map(function(k){return c[k];}).concat([1]));
+  var done=segs.filter(function(s){return s.code;}).length;
+  $("tcTally").innerHTML=segs.length? "<b>"+done+" of "+segs.length+" segments coded</b><table>"+keys.map(function(k){return "<tr><td>"+esc(k)+"</td><td class='num'>"+c[k]+"</td><td style='width:50%'><div class='bar' style='width:"+(c[k]/max*100)+"%'></div></td></tr>";}).join("")+"</table>":""; }
+on("tcGo",function(){ var codes=$("tcCodes").value.split(/\n/).map(function(s){return s.trim();}).filter(Boolean);
+  segs=$("tcText").value.split(/\n\s*\n/).map(function(s){return s.trim();}).filter(Boolean).map(function(t){return {text:t,code:""};});
+  var out=$("tcOut"); out.innerHTML=""; if(!segs.length){ out.textContent="Paste a transcript first."; return; }
+  segs.forEach(function(s,i){ var d=document.createElement("div"); d.className="seg"; var p=document.createElement("div"); p.textContent=(i+1)+". "+s.text;
+    var sel=document.createElement("select"); [""].concat(codes).forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c||"— no code —"; sel.appendChild(o); });
+    sel.addEventListener("change",function(){ s.code=sel.value; tcTally(); }); d.appendChild(p); d.appendChild(sel); out.appendChild(d); });
+  tcTally(); });
+on("tcEx",function(){ $("tcCodes").value="Workarounds\nTrust in AI output\nManager support";
+  $("tcText").value="Interviewer: How do you use the new review tool?\n\nP1: Honestly I still re-check every case it flags. It is usually right, but I need to see why.\n\nP1: When the portal is slow we just email the file to the team lead instead.\n\nP1: My manager gave us a week to try it properly, which helped a lot.\n\nP1: The second week it started catching things I had missed, so I trust it more now."; });
+on("tcCsv",function(){ download("coded_segments.csv",toCsv([["Segment","Text","Code"]].concat(segs.map(function(s,i){return [i+1,s.text,s.code];})))); });
+
+/* ---------- 03 word frequency ---------- */
+var STOP="a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just let me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves also get got really like yeah okay ok um uh dont im its thats ive youre isnt cant wont didnt doesnt one us much many well".split(" ");
+var EX_TEXT="I still re-check every case the tool flags. I trust it more now, but trust took time. At first nobody trusted the output because nobody knew how it decided. My manager explained the rules and that built trust. When the portal is slow we email the file instead, which is a workaround everyone uses. The tool is fast, the portal is slow, and the team trusts people more than systems. Training helped. Seeing the tool catch errors I had missed helped the most.";
+on("wfEx",function(){ $("wfText").value=EX_TEXT; });
+on("wfGo",function(){ var extra=$("wfStop").value.toLowerCase().split(/\s*,\s*/).filter(Boolean), stop={}; STOP.concat(extra).forEach(function(w){stop[w]=1;});
+  var c={}, total=0; ($("wfText").value.toLowerCase().replace(/[’']/g,"").match(/[a-z\u00C0-\u024F]+/g)||[]).forEach(function(w){ if(w.length<2||stop[w]) return; total++; c[w]=(c[w]||0)+1; });
+  var keys=Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b);}).slice(0,+$("wfN").value||25), max=keys.length?c[keys[0]]:1;
+  $("wfOut").innerHTML=keys.length? "<p>"+total+" meaningful words, "+Object.keys(c).length+" unique.</p><table><tr><th>Word</th><th>Count</th><th></th></tr>"+keys.map(function(k){return "<tr><td>"+esc(k)+"</td><td class='num'>"+c[k]+"</td><td style='width:55%'><div class='bar' style='width:"+(c[k]/max*100)+"%'></div></td></tr>";}).join("")+"</table>":"No words found."; });
+
+/* ---------- 04 KWIC ---------- */
+on("kwEx",function(){ $("kwText").value=EX_TEXT; $("kwWord").value="trust"; });
+on("kwGo",function(){ var words=$("kwText").value.split(/\s+/).filter(Boolean), k=$("kwWord").value.trim().toLowerCase(), w=+$("kwWin").value||6, rows=[];
+  if(!k){ $("kwOut").textContent="Enter a keyword."; return; }
+  words.forEach(function(x,i){ if(x.toLowerCase().replace(/^[^a-z0-9]+/,"").indexOf(k)===0) rows.push("<tr><td style='text-align:right;color:var(--muted)'>"+esc(words.slice(Math.max(0,i-w),i).join(" "))+"</td><td class='kw'>"+esc(x)+"</td><td style='color:var(--muted)'>"+esc(words.slice(i+1,i+1+w).join(" "))+"</td></tr>"); });
+  $("kwOut").innerHTML="<p>"+rows.length+" match"+(rows.length===1?"":"es")+".</p>"+(rows.length?"<table>"+rows.join("")+"</table>":""); });
+
+/* ---------- 05 kappa ---------- */
+on("kaEx",function(){ $("kaA").value="Trust\nTrust\nWorkaround\nManager\nTrust\nWorkaround\nManager\nTrust\nWorkaround\nTrust"; $("kaB").value="Trust\nTrust\nWorkaround\nTrust\nTrust\nWorkaround\nManager\nTrust\nManager\nTrust"; });
+on("kaGo",function(){ var A=$("kaA").value.split(/\n/).map(function(s){return s.trim();}).filter(Boolean), B=$("kaB").value.split(/\n/).map(function(s){return s.trim();}).filter(Boolean);
+  if(!A.length||A.length!==B.length){ $("kaOut").innerHTML="<p class='warn'>Both lists need the same number of lines (now "+A.length+" and "+B.length+").</p>"; return; }
+  var n=A.length, cats={}, agree=0, ca={}, cb={}; for(var i=0;i<n;i++){ cats[A[i]]=cats[B[i]]=1; if(A[i]===B[i]) agree++; ca[A[i]]=(ca[A[i]]||0)+1; cb[B[i]]=(cb[B[i]]||0)+1; }
+  var po=agree/n, pe=Object.keys(cats).reduce(function(s,c){return s+((ca[c]||0)/n)*((cb[c]||0)/n);},0), k=pe===1?1:(po-pe)/(1-pe);
+  var label=k<0?"less than chance":k<=0.2?"slight":k<=0.4?"fair":k<=0.6?"moderate":k<=0.8?"substantial":"almost perfect";
+  var cl=Object.keys(cats), m="<table><tr><th>A \\ B</th>"+cl.map(function(c){return "<th>"+esc(c)+"</th>";}).join("")+"</tr>"+cl.map(function(r){ return "<tr><th>"+esc(r)+"</th>"+cl.map(function(c){ var x=0; for(var i=0;i<n;i++) if(A[i]===r&&B[i]===c) x++; return "<td class='num'>"+x+"</td>"; }).join("")+"</tr>"; }).join("")+"</table>";
+  $("kaOut").innerHTML=verdict("κ = <b>"+f(k)+"</b> — "+label+" agreement (Landis &amp; Koch, 1977). Raw agreement "+f(po*100,1)+"%, chance agreement "+f(pe*100,1)+"%.")+"<p>Where the coders differ (rows = coder A):</p>"+m+(k<0.6?"<p class='warn'>Below .60: discuss the disagreements and sharpen the code definitions before coding more.</p>":""); });
+
+/* ---------- 06 Gioia ---------- */
+on("giEx",function(){ $("giText").value="Informal control > Workarounds as coping > \"We email the file when the portal is slow\"\nInformal control > Workarounds as coping > \"Everyone knows the shortcut\"\nInformal control > Peer norms > \"New joiners copy what seniors do\"\nCalibrated trust > Verification habits > \"I re-check every flagged case\"\nCalibrated trust > Verification habits > \"I check a sample on Fridays\"\nCalibrated trust > Trust through evidence > \"It caught errors I missed\"\nCalibrated trust > Trust through evidence > \"Once I saw the rules, I trusted it\""; });
+on("giGo",function(){ var tree={}, order=[]; $("giText").value.split(/\n/).forEach(function(l){ var p=l.split(">").map(function(s){return s.trim();}); if(p.length<3||!p[0]) return;
+    if(!tree[p[0]]){ tree[p[0]]={}; order.push(p[0]); } (tree[p[0]][p[1]]=tree[p[0]][p[1]]||[]).push(p.slice(2).join(" > ")); });
+  if(!order.length){ $("giOut").innerHTML="<p class='warn'>Use lines like: Dimension &gt; Theme &gt; Concept</p>"; return; }
+  var html="<div class='gioia'><h4>1st-order concepts</h4><h4>2nd-order themes</h4><h4>Aggregate dimensions</h4></div>";
+  order.forEach(function(d){ Object.keys(tree[d]).forEach(function(t,ti,arr){ html+="<div class='gioia'><div>"+tree[d][t].map(function(c){return "<div class='gbox'>"+esc(c)+"</div>";}).join("")+"</div><div><div class='gbox' style='border-color:var(--acc)'>"+esc(t)+"</div></div><div>"+(ti===0?"<div class='gbox' style='background:rgba(201,166,107,.12);border-color:var(--acc)'><b>"+esc(d)+"</b></div>":"")+"</div></div>"; }); html+="<hr style='border:0;border-top:1px solid var(--line);margin:8px 0'>"; });
+  $("giOut").innerHTML=html; });
+
+/* ---------- 07 saturation ---------- */
+on("saEx",function(){ $("saText").value="trust, workaround, training, manager\ntrust, speed, workaround\nmanager, peer norms, speed\nverification, trust, errors\nerrors, training\npeer norms, trust\ntrust, workaround\nspeed, manager\ntraining, trust"; });
+on("saGo",function(){ var seen={}, rows=[], lines=$("saText").value.split(/\n/).filter(function(l){return l.trim();}), run=+$("saRun").value||3, streak=0, satAt=null;
+  lines.forEach(function(l,i){ var codes=l.split(/[,;]/).map(function(s){return s.trim().toLowerCase();}).filter(Boolean), nw=codes.filter(function(c,j){ return !seen[c] && codes.indexOf(c)===j; });
+    nw.forEach(function(c){seen[c]=1;}); streak=nw.length?0:streak+1; if(satAt===null && streak>=run) satAt=i+1; rows.push({i:i+1,n:nw.length,cum:Object.keys(seen).length,nw:nw}); });
+  if(!rows.length){ $("saOut").textContent="Add at least one interview."; return; }
+  var W=560,H=170,pad=28,max=Math.max.apply(null,rows.map(function(r){return r.n;}).concat([1])), bw=(W-pad*2)/rows.length;
+  var svg="<svg viewBox='0 0 "+W+" "+H+"' width='100%' style='max-width:"+W+"px' role='img' aria-label='New codes per interview'>"+rows.map(function(r,i){ var h=(H-pad*2)*r.n/max; return "<rect x='"+(pad+i*bw+bw*.15)+"' y='"+(H-pad-h)+"' width='"+(bw*.7)+"' height='"+h+"' fill='#2a78d6' rx='2'><title>Interview "+r.i+": "+r.n+" new</title></rect><text x='"+(pad+i*bw+bw/2)+"' y='"+(H-pad+14)+"' fill='#a8a79f' font-size='10' text-anchor='middle'>"+r.i+"</text>"+(r.n?"<text x='"+(pad+i*bw+bw/2)+"' y='"+(H-pad-h-4)+"' fill='#f4f1ea' font-size='10' text-anchor='middle'>"+r.n+"</text>":""); }).join("")+"<line x1='"+pad+"' x2='"+(W-pad)+"' y1='"+(H-pad)+"' y2='"+(H-pad)+"' stroke='rgba(244,241,234,.25)'/><text x='"+pad+"' y='14' fill='#a8a79f' font-size='11'>New codes per interview</text></svg>";
+  $("saOut").innerHTML=verdict(satAt?"Saturation reached at interview <b>"+satAt+"</b>: "+run+" interviews in a row added no new codes. Total codes: "+rows[rows.length-1].cum+".":"Not saturated yet: the last "+streak+" interview(s) added nothing new; your rule needs "+run+". Total codes so far: "+rows[rows.length-1].cum+".")+svg+"<table><tr><th>Interview</th><th>New codes</th><th>Total so far</th></tr>"+rows.map(function(r){return "<tr><td>"+r.i+"</td><td>"+(r.nw.length?esc(r.nw.join(", ")):"—")+"</td><td class='num'>"+r.cum+"</td></tr>";}).join("")+"</table>"; });
+
+/* ---------- 08 anonymiser ---------- */
+on("anEx",function(){ $("anText").value="Interviewer: Thanks Priya. You mentioned Arjun on your team?\nPriya: Yes, Arjun and I work in the Kochi office. You can reach me at priya.n@example.com or +91 98765 43210.\nPriya: Arjun built the checker; Meera reviews it."; $("anNames").value="Priya, Arjun, Meera, Kochi"; });
+on("anGo",function(){ var t=$("anText").value, key=[], names=$("anNames").value.split(",").map(function(s){return s.trim();}).filter(Boolean).sort(function(a,b){return b.length-a.length;});
+  t=t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,"[EMAIL]").replace(/\+?\d[\d\s().-]{7,}\d/g,"[PHONE]");
+  names.forEach(function(n,i){ var lab="[P"+(i+1)+"]", re=new RegExp("\\b"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi"), hits=(t.match(re)||[]).length; t=t.replace(re,lab); key.push([lab,n,hits]); });
+  $("anOut").innerHTML="<textarea readonly style='min-height:140px'>"+esc(t)+"</textarea><p style='margin-top:8px'>Key (store separately, not with the transcript):</p><table><tr><th>Label</th><th>Original</th><th>Replaced</th></tr>"+key.map(function(k){return "<tr><td>"+k[0]+"</td><td>"+esc(k[1])+"</td><td class='num'>"+k[2]+"</td></tr>";}).join("")+"</table><p class='warn'>Always read the result: indirect identifiers (job titles, unique events) still need a human check.</p>"; });
+
+/* ---------- 09 interview guide ---------- */
+var igText="";
+on("igEx",function(){ $("igText").value="# Opening\nCan you tell me about your role and a typical week?\n# Using the tool\nWalk me through the last time you used the review tool.\n- What did you do with the cases it flagged?\nWhen do you trust its output, and when don't you?\n- Can you give me an example?\n# Workarounds\nAre there times you skip a step or do it differently from the official process?\n- Why do you think that happens?\n# Closing\nIs there anything I should have asked but didn't?"; });
+on("igProbe",function(){ $("igText").value=$("igText").value.replace(/\s*$/,"")+"\n- Can you give me an example?\n- What happened next?\n- How did that make you feel?\n- Why do you think that is?"; });
+on("igGo",function(){ var sec=0,q=0,out="",txt=[]; $("igText").value.split(/\n/).forEach(function(l){ l=l.trim(); if(!l) return;
+    if(l[0]==="#"){ sec++; out+="<h3 style='font-family:var(--serif);font-weight:500;font-size:20px;margin:12px 0 4px'>"+esc(l.slice(1).trim())+"</h3>"; txt.push("",l.slice(1).trim().toUpperCase()); }
+    else if(l[0]==="-"){ out+="<p style='margin-left:28px;color:var(--muted)'>↳ Probe: "+esc(l.slice(1).trim())+"</p>"; txt.push("     Probe: "+l.slice(1).trim()); }
+    else { q++; out+="<p><b>Q"+q+".</b> "+esc(l)+"</p>"; txt.push("Q"+q+". "+l); } });
+  igText=txt.join("\n").trim(); $("igOut").innerHTML=verdict(sec+" sections, "+q+" main questions, about "+(q*4)+" minutes plus 5 for consent and close."+(q>12?" <span class='warn'>Long guide: consider cutting to the questions that answer your research question.</span>":""))+out; });
+on("igTxt",function(){ if(!igText) $("igGo").click(); download("interview_guide.txt",igText); });
+
+/* ---------- 10 memos ---------- */
+var MK="rt-memos-v1";
+function memos(){ try{ return JSON.parse(localStorage.getItem(MK))||[]; }catch(e){ return []; } }
+function saveMemos(m){ try{ localStorage.setItem(MK,JSON.stringify(m)); }catch(e){} }
+function drawMemos(){ var m=memos(); $("meOut").innerHTML=m.length? m.slice().reverse().map(function(x){return "<div class='memo'><small>"+esc(x.d)+(x.t?" · "+esc(x.t):"")+"</small><div style='white-space:pre-wrap'>"+esc(x.x)+"</div></div>";}).join(""):"<p style='color:var(--dim)'>No memos yet.</p>"; }
+on("meAdd",function(){ var x=$("meText").value.trim(); if(!x) return; var m=memos(); m.push({d:new Date().toLocaleString(),t:$("meTag").value.trim(),x:x}); saveMemos(m); $("meText").value=""; drawMemos(); });
+on("meCsv",function(){ download("memos.csv",toCsv([["Date","Tag","Memo"]].concat(memos().map(function(x){return [x.d,x.t,x.x];})))); });
+on("meClr",function(){ if(confirm("Delete all memos saved in this browser?")){ saveMemos([]); drawMemos(); } });
+drawMemos();
+
+/* ---------- 11 descriptives ---------- */
+var EX_SCORES="72 65 80 91 58 77 84 69 73 88 62 79 95 70 66 81 74 59 87 76";
+on("dsEx",function(){ $("dsText").value=EX_SCORES; });
+on("dsGo",function(){ var a=nums($("dsText").value); if(a.length<2){ $("dsOut").textContent="Enter at least two numbers."; return; }
+  var s=a.slice().sort(function(x,y){return x-y;}), m=mean(a), sd=Math.sqrt(vari(a)), se=sd/Math.sqrt(a.length), tc=tCrit(a.length-1), mo=moments(a);
+  var R=[["N",a.length],["Mean",f(m)],["Median",f(quant(s,.5))],["Std. deviation",f(sd)],["Std. error",f(se)],["95% CI of mean",f(m-tc*se)+" to "+f(m+tc*se)],["Minimum",f(s[0])],["Q1 (25%)",f(quant(s,.25))],["Q3 (75%)",f(quant(s,.75))],["Maximum",f(s[s.length-1])],["Skewness",f(mo.skew)],["Excess kurtosis",f(mo.kurt)]];
+  $("dsOut").innerHTML="<table>"+R.map(function(r){return "<tr><th>"+r[0]+"</th><td class='num'>"+r[1]+"</td></tr>";}).join("")+"</table>"; });
+
+/* ---------- 12 t-test ---------- */
+on("ttEx",function(){ $("ttA").value="72 65 80 91 58 77 84 69 73 88"; $("ttB").value="62 59 70 66 61 74 55 68 63 60"; });
+on("ttGo",function(){ var a=nums($("ttA").value), b=nums($("ttB").value); if(a.length<2||b.length<2){ $("ttOut").textContent="Each group needs at least two numbers."; return; }
+  var ma=mean(a),mb=mean(b),va=vari(a),vb=vari(b),se=Math.sqrt(va/a.length+vb/b.length), t=(ma-mb)/se,
+      df=Math.pow(va/a.length+vb/b.length,2)/(Math.pow(va/a.length,2)/(a.length-1)+Math.pow(vb/b.length,2)/(b.length-1)), p=pT(t,df),
+      sp=Math.sqrt(((a.length-1)*va+(b.length-1)*vb)/(a.length+b.length-2)), d=(ma-mb)/sp, tc=tCrit(df);
+  $("ttOut").innerHTML=verdict((p<0.05?"<b>Significant difference</b>":"<b>No significant difference</b>")+" at the 5% level: t("+f(df,1)+") = "+f(t,2)+", p "+(p<0.001?"":"= ")+fp(p)+". Cohen's d = "+f(d,2)+" ("+(Math.abs(d)<0.2?"negligible":Math.abs(d)<0.5?"small":Math.abs(d)<0.8?"medium":"large")+" effect).")+
+   "<table><tr><th></th><th>N</th><th>Mean</th><th>SD</th></tr><tr><td>Group 1</td><td class='num'>"+a.length+"</td><td class='num'>"+f(ma)+"</td><td class='num'>"+f(Math.sqrt(va))+"</td></tr><tr><td>Group 2</td><td class='num'>"+b.length+"</td><td class='num'>"+f(mb)+"</td><td class='num'>"+f(Math.sqrt(vb))+"</td></tr></table><p>Mean difference "+f(ma-mb)+", 95% CI "+f(ma-mb-tc*se)+" to "+f(ma-mb+tc*se)+".</p>"; });
+
+/* ---------- 13 chi-square ---------- */
+on("chEx",function(){ $("chText").value=",Uses AI tool,Does not use\nUnder 30,48,22\n30 to 45,35,30\nOver 45,17,38"; });
+on("chGo",function(){ var lines=$("chText").value.trim().split(/\r?\n/).filter(function(l){return l.trim();}).map(function(l){return l.split(/\t|;|,/).map(function(c){return c.trim();});});
+  if(lines.length && lines[0].some(function(c){return c!==""&&!isFinite(+c);})) lines.shift();
+  var M=lines.map(function(r){ if(r.length && !isFinite(+r[0])) r=r.slice(1); return r.map(Number); }).filter(function(r){return r.length&&r.every(isFinite);});
+  if(M.length<2||M[0].length<2||M.some(function(r){return r.length!==M[0].length;})){ $("chOut").innerHTML="<p class='warn'>Need a table of at least 2×2 counts, same number of columns in each row.</p>"; return; }
+  var R=M.map(function(r){return r.reduce(function(s,x){return s+x;},0);}), C=M[0].map(function(_,j){return M.reduce(function(s,r){return s+r[j];},0);}), N=R.reduce(function(s,x){return s+x;},0), chi=0, low=0, cells=0;
+  M.forEach(function(r,i){ r.forEach(function(o,j){ var e=R[i]*C[j]/N; cells++; if(e<5) low++; chi+=(o-e)*(o-e)/e; }); });
+  var df=(M.length-1)*(M[0].length-1), p=pChi(chi,df), V=Math.sqrt(chi/(N*(Math.min(M.length,M[0].length)-1)));
+  $("chOut").innerHTML=verdict((p<0.05?"<b>The two variables are related</b>":"<b>No significant relationship</b>")+": χ²("+df+", N = "+N+") = "+f(chi,2)+", p "+(p<0.001?"":"= ")+fp(p)+". Cramér's V = "+f(V,2)+".")+(low?"<p class='warn'>"+low+" of "+cells+" cells have an expected count below 5. If that is more than 20% of cells, use Fisher's exact test or merge categories.</p>":""); });
+
+/* ---------- 14 correlation ---------- */
+on("coEx",function(){ $("coText").value="Training hours,Accuracy %\n2,81\n4,84\n1,78\n6,90\n3,83\n8,93\n5,86\n7,89\n2,80\n9,95"; });
+on("coGo",function(){ var T=table($("coText").value); if(T.rows.length<3||T.rows[0].length<2){ $("coOut").textContent="Need at least three rows with two columns."; return; }
+  var x=T.rows.map(function(r){return r[0];}), y=T.rows.map(function(r){return r[1];}), n=x.length, r=pearson(x,y), rs=pearson(ranks(x),ranks(y)),
+      pr=pT(r*Math.sqrt((n-2)/(1-r*r)),n-2), ps=pT(rs*Math.sqrt((n-2)/(1-rs*rs)),n-2), str=function(v){v=Math.abs(v); return v<.1?"negligible":v<.3?"weak":v<.5?"moderate":v<.7?"strong":"very strong";};
+  $("coOut").innerHTML=verdict("Pearson r = <b>"+f(r,3)+"</b> ("+str(r)+", "+(r>=0?"positive":"negative")+"), p "+(pr<0.001?"":"= ")+fp(pr)+"; Spearman ρ = "+f(rs,3)+", p "+(ps<0.001?"":"= ")+fp(ps)+". N = "+n+".")+"<p style='color:var(--muted)'>Correlation is not causation. Use Spearman if the data are ranks, Likert items, or have outliers.</p>"; });
+
+/* ---------- 15 regression ---------- */
+on("rgEx",function(){ var rows=["Remittance,Years abroad,Income,Age,Family size"], seed=7; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  for(var i=0;i<40;i++){ var yrs=1+Math.round(rnd()*11), inc=20+Math.round(rnd()*60), age=22+Math.round(rnd()*13), fam=2+Math.round(rnd()*4);
+    var y=Math.round(5+2.1*yrs+0.25*inc+0.1*age+0.8*fam+(rnd()-.5)*12); rows.push([y,yrs,inc,age,fam].join(",")); } $("rgText").value=rows.join("\n"); });
+on("rgGo",function(){ var T=table($("rgText").value); if(!T.rows.length||T.rows[0].length<2){ $("rgOut").textContent="Need an outcome column and at least one predictor."; return; }
+  var k=T.rows[0].length-1, n=T.rows.length; if(n<=k+1){ $("rgOut").innerHTML="<p class='warn'>Need more rows than predictors + 1.</p>"; return; }
+  var names=T.head||["Y"].concat(T.rows[0].slice(1).map(function(_,j){return "X"+(j+1);})), y=T.rows.map(function(r){return r[0];}), X=T.rows.map(function(r){return r.slice(1);}), m=ols(y,X);
+  if(!m){ $("rgOut").innerHTML="<p class='warn'>The predictors are perfectly collinear (one is a combination of others). Remove one.</p>"; return; }
+  var vif=[]; for(var j=0;j<k;j++){ if(k===1){ vif.push(1); continue; } var yj=X.map(function(r){return r[j];}), Xj=X.map(function(r){return r.filter(function(_,i){return i!==j;});}), mj=ols(yj,Xj); vif.push(mj?1/(1-mj.r2):Infinity); }
+  var pModel=pF(m.F,k,m.dfe);
+  var rows=m.b.map(function(b,j){ var t=b/m.se[j], p=pT(t,m.dfe); return "<tr><td>"+(j===0?"(Intercept)":esc(names[j]||("X"+j)))+"</td><td class='num'>"+f(b)+"</td><td class='num'>"+f(m.se[j])+"</td><td class='num'>"+f(t,2)+"</td><td class='num'"+(p<0.05?" style='color:var(--acc);font-weight:600'":"")+">"+fp(p)+"</td><td class='num'"+(j&&vif[j-1]>5?" style='color:#e0a36b'":"")+">"+(j===0?"":f(vif[j-1],2))+"</td></tr>"; }).join("");
+  $("rgOut").innerHTML=verdict("Outcome: <b>"+esc(names[0])+"</b>. The model "+(pModel<0.05?"is significant":"is not significant")+": F("+k+", "+m.dfe+") = "+f(m.F,2)+", p "+(pModel<0.001?"":"= ")+fp(pModel)+". R² = "+f(m.r2,3)+" (adjusted "+f(m.adj,3)+"), so the predictors explain about "+f(m.r2*100,0)+"% of the variation. N = "+n+".")+
+    "<table><tr><th>Term</th><th>B</th><th>Std. error</th><th>t</th><th>p</th><th>VIF</th></tr>"+rows+"</table><p style='color:var(--muted)'>Highlighted p-values are below .05. Check residuals and assumptions in a full package before reporting.</p>"; });
+
+/* ---------- 16 ANOVA ---------- */
+on("anvEx",function(){ $("anvText").value="Team A: 78, 82, 75, 80, 85, 79\nTeam B: 70, 72, 68, 74, 71, 69\nTeam C: 84, 88, 86, 90, 83, 87"; });
+on("anvGo",function(){ var G=[]; $("anvText").value.split(/\n/).forEach(function(l,i){ if(!l.trim()) return; var lab="Group "+(i+1), body=l, c=l.indexOf(":"); if(c>-1){ lab=l.slice(0,c).trim(); body=l.slice(c+1); } var a=nums(body); if(a.length) G.push({lab:lab,a:a}); });
+  if(G.length<2||G.some(function(g){return g.a.length<2;})){ $("anvOut").textContent="Need at least two groups with two or more numbers each."; return; }
+  var all=[].concat.apply([],G.map(function(g){return g.a;})), gm=mean(all), N=all.length, k=G.length, ssb=0, ssw=0;
+  G.forEach(function(g){ var m=mean(g.a); ssb+=g.a.length*(m-gm)*(m-gm); g.a.forEach(function(x){ ssw+=(x-m)*(x-m); }); g.m=m; g.sd=Math.sqrt(vari(g.a)); });
+  var dfb=k-1, dfw=N-k, F=(ssb/dfb)/(ssw/dfw), p=pF(F,dfb,dfw), eta=ssb/(ssb+ssw);
+  $("anvOut").innerHTML=verdict((p<0.05?"<b>At least one group differs</b>":"<b>No significant difference between groups</b>")+": F("+dfb+", "+dfw+") = "+f(F,2)+", p "+(p<0.001?"":"= ")+fp(p)+". η² = "+f(eta,3)+" ("+(eta<.06?"small":eta<.14?"medium":"large")+" effect).")+
+    "<table><tr><th>Group</th><th>N</th><th>Mean</th><th>SD</th></tr>"+G.map(function(g){return "<tr><td>"+esc(g.lab)+"</td><td class='num'>"+g.a.length+"</td><td class='num'>"+f(g.m)+"</td><td class='num'>"+f(g.sd)+"</td></tr>";}).join("")+"</table>"+(p<0.05?"<p style='color:var(--muted)'>ANOVA says a difference exists, not where. Follow up with post-hoc tests (e.g. Tukey) in SPSS or R.</p>":""); });
+
+/* ---------- 17 Cronbach ---------- */
+var EX_LIKERT=function(){ var rows=["Q1 trust,Q2 rely,Q3 accurate,Q4 confident,Q5 recommend"], seed=11; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  for(var i=0;i<30;i++){ var base=1+rnd()*4, r=[]; for(var j=0;j<5;j++){ var v=Math.round(base+(rnd()-.5)*(j===4?3.5:1.6)); r.push(Math.max(1,Math.min(5,v))); } rows.push(r.join(",")); } return rows.join("\n"); };
+function alpha(rows){ var k=rows[0].length; if(k<2) return NaN; var iv=0; for(var j=0;j<k;j++) iv+=vari(rows.map(function(r){return r[j];})); var tv=vari(rows.map(function(r){return r.reduce(function(s,x){return s+x;},0);})); return k/(k-1)*(1-iv/tv); }
+on("crEx",function(){ $("crText").value=EX_LIKERT(); });
+on("crGo",function(){ var T=table($("crText").value); if(T.rows.length<3||T.rows[0].length<2){ $("crOut").textContent="Need at least three respondents and two items."; return; }
+  var k=T.rows[0].length, a=alpha(T.rows), names=T.head||T.rows[0].map(function(_,j){return "Item "+(j+1);}), lab=a>=.9?"excellent":a>=.8?"good":a>=.7?"acceptable":a>=.6?"questionable":"poor";
+  var rows=names.map(function(nm,j){ var drop=k>2?alpha(T.rows.map(function(r){return r.filter(function(_,i){return i!==j;});})):NaN, tot=T.rows.map(function(r){return r.reduce(function(s,x,i){return i===j?s:s+x;},0);}), itc=pearson(T.rows.map(function(r){return r[j];}),tot);
+    return "<tr><td>"+esc(nm)+"</td><td class='num'>"+f(itc,3)+"</td><td class='num'"+(drop>a+0.01?" style='color:#e0a36b'":"")+">"+f(drop,3)+"</td></tr>"; }).join("");
+  $("crOut").innerHTML=verdict("Cronbach's α = <b>"+f(a,3)+"</b> ("+lab+"), "+k+" items, N = "+T.rows.length+".")+"<table><tr><th>Item</th><th>Corrected item–total r</th><th>α if item deleted</th></tr>"+rows+"</table><p style='color:var(--muted)'>Orange: dropping that item would raise alpha. Item–total r below .30 suggests the item measures something else.</p>"; });
+
+/* ---------- 18 sample size ---------- */
+on("ssGo",function(){ var z=+$("ssZ").value, e=(+$("ssE").value)/100, p=(+$("ssP").value)/100, N=+$("ssN").value, rr=(+$("ssR").value||100)/100;
+  if(!(e>0)||!(p>0&&p<1)){ $("ssOut").textContent="Check the inputs."; return; }
+  var n0=z*z*p*(1-p)/(e*e), n=N>0? n0/(1+(n0-1)/N) : n0, need=Math.ceil(n), invite=Math.ceil(n/rr);
+  $("ssOut").innerHTML=verdict("You need about <b>"+need+"</b> completed responses"+(rr<1?", so invite about <b>"+invite+"</b> people at a "+Math.round(rr*100)+"% response rate":"")+".")+"<p style='color:var(--muted)'>Base sample (infinite population) "+Math.ceil(n0)+(N>0?"; corrected for a population of "+N.toLocaleString():"")+". For regression, a common rule of thumb is N ≥ 50 + 8 × number of predictors (Green, 1991).</p>"; });
+
+/* ---------- 19 Likert ---------- */
+on("lkEx",function(){ $("lkText").value=EX_LIKERT(); });
+on("lkGo",function(){ var T=table($("lkText").value); if(!T.rows.length){ $("lkOut").textContent="Paste responses first."; return; }
+  var k=T.rows[0].length, names=T.head||T.rows[0].map(function(_,j){return "Item "+(j+1);}), cols=["#c45500","#e08a4f","#8d8678","#6aa0e0","#2a78d6"];
+  var html="<table><tr><th>Item</th><th>Distribution (1 → 5)</th><th>Mean</th><th>SD</th><th>% agree (4–5)</th></tr>";
+  for(var j=0;j<k;j++){ var v=T.rows.map(function(r){return r[j];}).filter(function(x){return x>=1&&x<=5;}), c=[0,0,0,0,0]; v.forEach(function(x){ c[Math.round(x)-1]++; });
+    var bar="<div style='display:flex;height:14px;border-radius:3px;overflow:hidden;min-width:180px'>"+c.map(function(x,i){return x?"<div title='"+(i+1)+": "+x+"' style='width:"+(x/v.length*100)+"%;background:"+cols[i]+"'></div>":"";}).join("")+"</div>";
+    html+="<tr><td>"+esc(names[j]||("Item "+(j+1)))+"</td><td>"+bar+"</td><td class='num'>"+f(mean(v),2)+"</td><td class='num'>"+f(Math.sqrt(vari(v)),2)+"</td><td class='num'>"+f((c[3]+c[4])/v.length*100,0)+"%</td></tr>"; }
+  $("lkOut").innerHTML=html+"</table><p style='color:var(--muted)'>Orange = disagree, grey = neutral, blue = agree. N = "+T.rows.length+".</p>"; });
+
+/* ---------- 20 histogram ---------- */
+on("hiEx",function(){ $("hiText").value=EX_SCORES+" 71 68 83 77 64 79 75 72 86 69"; });
+on("hiGo",function(){ var a=nums($("hiText").value); if(a.length<5){ $("hiOut").textContent="Enter at least five numbers."; return; }
+  var n=a.length, mn=Math.min.apply(null,a), mx=Math.max.apply(null,a), bins=Math.max(4,Math.min(20,Math.ceil(Math.log2(n)+1))), w=(mx-mn)/bins||1, c=new Array(bins).fill(0);
+  a.forEach(function(x){ c[Math.min(bins-1,Math.floor((x-mn)/w))]++; });
+  var W=560,H=180,pad=28,top=Math.max.apply(null,c), bw=(W-pad*2)/bins, mo=moments(a), jb=n/6*(mo.skew*mo.skew+mo.kurt*mo.kurt/4), p=Math.exp(-jb/2);
+  var svg="<svg viewBox='0 0 "+W+" "+H+"' width='100%' style='max-width:"+W+"px' role='img' aria-label='Histogram'>"+c.map(function(v,i){ var h=(H-pad*2)*v/top; return "<rect x='"+(pad+i*bw+1)+"' y='"+(H-pad-h)+"' width='"+(bw-2)+"' height='"+h+"' fill='#2a78d6' rx='2'><title>"+f(mn+i*w,1)+" to "+f(mn+(i+1)*w,1)+": "+v+"</title></rect>"; }).join("")+
+    "<line x1='"+pad+"' x2='"+(W-pad)+"' y1='"+(H-pad)+"' y2='"+(H-pad)+"' stroke='rgba(244,241,234,.25)'/><text x='"+pad+"' y='"+(H-8)+"' fill='#a8a79f' font-size='10'>"+f(mn,1)+"</text><text x='"+(W-pad)+"' y='"+(H-8)+"' fill='#a8a79f' font-size='10' text-anchor='end'>"+f(mx,1)+"</text></svg>";
+  $("hiOut").innerHTML=verdict((p<0.05?"<b>Probably not normal</b>":"<b>No evidence against normality</b>")+": Jarque–Bera = "+f(jb,2)+", p "+(p<0.001?"":"= ")+fp(p)+". Skewness "+f(mo.skew,2)+", excess kurtosis "+f(mo.kurt,2)+" (both near 0 for normal data).")+svg+(n<30?"<p style='color:var(--muted)'>With fewer than 30 values this test is weak; Shapiro–Wilk in SPSS or R is better for small samples.</p>":""); });
+
+/* ================= EXTRA TOOLS ================= */
+function seeded(seed){ return function(){ seed=(seed*16807)%2147483647; return seed/2147483647; }; }
+function gauss(rnd){ var u=Math.max(1e-12,rnd()), v=rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function normInv(p){
+  var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+      b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+      c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+      d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00], pl=0.02425, q, r;
+  if(p<pl){ q=Math.sqrt(-2*Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if(p>1-pl){ q=Math.sqrt(-2*Math.log(1-p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  q=p-0.5; r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+function pZ(z){ return pChi(z*z,1); }
+function fCrit(d1,d2,alpha){ var lo=0,hi=1e4; for(var i=0;i<120;i++){ var m=(lo+hi)/2; if(pF(m,d1,d2)>alpha) lo=m; else hi=m; } return (lo+hi)/2; }
+function ncfPower(u,v,lam,alpha){ var fc=fCrit(u,v,alpha), nu=(u+lam)*(u+lam)/(u+2*lam); return pF(fc*u/(u+lam),nu,v); } // Patnaik approximation
+function colOf(T,ref){ var s=String(ref).trim(); if(!s) return -1; if(T.head){ var i=T.head.map(function(h){return h.toLowerCase();}).indexOf(s.toLowerCase()); if(i>-1) return i; } var n=parseInt(s,10); return isFinite(n)&&n>=1&&n<=T.rows[0].length? n-1 : -1; }
+function headOf(T){ return T.head||T.rows[0].map(function(_,j){return "Item "+(j+1);}); }
+function pTxt(p){ return "p "+(p<0.001?"":"= ")+fp(p); }
+
+/* ---------- 21 co-occurrence ---------- */
+on("ccEx",function(){ $("ccText").value="workaround, slow tool\ntrust, verification\nworkaround, slow tool, manager\ntrust, training\nverification, trust, errors caught\nworkaround, peer norms\nmanager, training\ntrust, errors caught\nslow tool, workaround\npeer norms, manager"; });
+on("ccGo",function(){ var segsC=$("ccText").value.split(/\n/).map(function(l){ var a=l.split(/[,;]/).map(function(s){return s.trim().toLowerCase();}).filter(Boolean); return a.filter(function(x,i){return a.indexOf(x)===i;}); }).filter(function(a){return a.length;});
+  if(!segsC.length){ $("ccOut").textContent="Add some coded segments."; return; }
+  var codes=[], freq={}; segsC.forEach(function(s){ s.forEach(function(c){ if(!freq[c]){ freq[c]=0; codes.push(c);} freq[c]++; }); });
+  codes.sort(function(a,b){return freq[b]-freq[a];});
+  var M={}; codes.forEach(function(a){ M[a]={}; codes.forEach(function(b){ M[a][b]=0; }); });
+  segsC.forEach(function(s){ s.forEach(function(a){ s.forEach(function(b){ M[a][b]++; }); }); });
+  var max=1, pairs=[]; codes.forEach(function(a,i){ codes.forEach(function(b,j){ if(i<j && M[a][b]){ max=Math.max(max,M[a][b]); pairs.push([a,b,M[a][b],M[a][b]/(freq[a]+freq[b]-M[a][b])]); } }); });
+  pairs.sort(function(x,y){return y[2]-x[2]||y[3]-x[3];});
+  var html="<table><tr><th></th>"+codes.map(function(c){return "<th style='writing-mode:vertical-rl;transform:rotate(180deg);height:110px'>"+esc(c)+"</th>";}).join("")+"</tr>"+codes.map(function(a){ return "<tr><th>"+esc(a)+"</th>"+codes.map(function(b){ var v=M[a][b], diag=a===b; return "<td class='num' style='"+(diag?"color:var(--muted)":v?"background:rgba(42,120,214,"+(0.15+0.75*v/max)+")":"")+"'>"+(v||"")+"</td>"; }).join("")+"</tr>"; }).join("")+"</table>";
+  $("ccOut").innerHTML=verdict("Strongest pairs: "+(pairs.slice(0,3).map(function(p){return "<b>"+esc(p[0])+" + "+esc(p[1])+"</b> ("+p[2]+"×, Jaccard "+f(p[3],2)+")";}).join("; ")||"none yet")+".")+html+"<p style='color:var(--muted)'>Jaccard = together ÷ either; 1 means the two codes always appear together. Strong pairs are candidate themes worth a memo.</p>"; });
+
+/* ---------- 22 reverse coding ---------- */
+var rcScored=null;
+on("rcEx",function(){ var rnd=seeded(5), rows=["Trust1,Trust2,Trust3 (neg),Use1,Use2,Use3 (neg)"];
+  for(var i=0;i<25;i++){ var t=rnd()*4, u=rnd()*4, r=[]; [t,t,-t,u,u,-u].forEach(function(v){ var base=v<0?5+v:1+v; r.push(Math.max(1,Math.min(5,Math.round(base+(rnd()-.5)*1.4)))); }); rows.push(r.join(",")); }
+  $("rcText").value=rows.join("\n"); $("rcRev").value="3, 6"; $("rcScales").value="Trust: 1, 2, 3\nUse: 4, 5, 6"; });
+on("rcGo",function(){ var T=table($("rcText").value); if(T.rows.length<2){ $("rcOut").textContent="Paste at least two respondents."; return; }
+  var lo=+$("rcMin").value, hi=+$("rcMax").value, H=headOf(T), bad=[], rev=$("rcRev").value.split(",").map(function(s){return s.trim();}).filter(Boolean).map(function(s){ var c=colOf(T,s); if(c<0) bad.push(s); return c; }).filter(function(c){return c>=0;});
+  var R=T.rows.map(function(r){ return r.map(function(v,j){ return rev.indexOf(j)>-1? lo+hi-v : v; }); });
+  var scales=$("rcScales").value.split(/\n/).filter(function(l){return l.trim();}).map(function(l){ var c=l.indexOf(":"), name=c>-1?l.slice(0,c).trim():"Scale", items=(c>-1?l.slice(c+1):l).split(",").map(function(s){ var k=colOf(T,s); if(k<0&&s.trim()) bad.push(s.trim()); return k; }).filter(function(k){return k>=0;}); return {name:name,items:items}; }).filter(function(s){return s.items.length;});
+  if(!scales.length) scales=[{name:"Scale",items:H.map(function(_,j){return j;})}];
+  var scores=R.map(function(r){ return scales.map(function(s){ return mean(s.items.map(function(j){return r[j];})); }); });
+  rcScored={head:H.concat(scales.map(function(s){return s.name+" (mean)";})), rows:R.map(function(r,i){return r.concat(scores[i].map(function(x){return +x.toFixed(3);}));})};
+  $("rcOut").innerHTML=(bad.length?"<p class='warn'>Not found: "+esc(bad.join(", "))+"</p>":"")+verdict("Reversed "+rev.length+" item(s): "+(rev.map(function(j){return esc(H[j]);}).join(", ")||"none")+". New value = "+lo+" + "+hi+" − old value.")+
+   "<table><tr><th>Scale</th><th>Items</th><th>Mean</th><th>SD</th><th>Cronbach's α</th></tr>"+scales.map(function(s,k){ var col=scores.map(function(r){return r[k];}), a=s.items.length>1?alpha(R.map(function(r){return s.items.map(function(j){return r[j];});})):NaN; return "<tr><td>"+esc(s.name)+"</td><td>"+s.items.map(function(j){return esc(H[j]);}).join(", ")+"</td><td class='num'>"+f(mean(col),2)+"</td><td class='num'>"+f(Math.sqrt(vari(col)),2)+"</td><td class='num'>"+f(a,3)+"</td></tr>"; }).join("")+"</table><p style='color:var(--muted)'>Download the scored CSV to get every respondent's reversed answers and scale scores.</p>"; });
+on("rcCsv",function(){ if(!rcScored) $("rcGo").click(); if(rcScored) download("scored_scales.csv",toCsv([rcScored.head].concat(rcScored.rows))); });
+
+/* ---------- 23 EFA ---------- */
+function corrMat(rows){ var p=rows[0].length, cols=[]; for(var j=0;j<p;j++) cols.push(rows.map(function(r){return r[j];})); return cols.map(function(a){ return cols.map(function(b){ return pearson(a,b); }); }); }
+function jacobi(A){ var n=A.length, a=A.map(function(r){return r.slice();}), V=A.map(function(_,i){ return A.map(function(_,j){return i===j?1:0;}); });
+  for(var sweep=0;sweep<100;sweep++){ var off=0; for(var p=0;p<n;p++) for(var q=p+1;q<n;q++) off+=a[p][q]*a[p][q]; if(off<1e-20) break;
+    for(p=0;p<n;p++) for(q=p+1;q<n;q++){ if(Math.abs(a[p][q])<1e-15) continue; var phi=0.5*Math.atan2(2*a[p][q],a[q][q]-a[p][p]), c=Math.cos(phi), s=Math.sin(phi), k, x, y;
+      for(k=0;k<n;k++){ x=a[k][p]; y=a[k][q]; a[k][p]=c*x-s*y; a[k][q]=s*x+c*y; }
+      for(k=0;k<n;k++){ x=a[p][k]; y=a[q][k]; a[p][k]=c*x-s*y; a[q][k]=s*x+c*y; }
+      for(k=0;k<n;k++){ x=V[k][p]; y=V[k][q]; V[k][p]=c*x-s*y; V[k][q]=s*x+c*y; } } }
+  var idx=a.map(function(_,i){return i;}).sort(function(i,j){return a[j][j]-a[i][i];});
+  return {values:idx.map(function(i){return a[i][i];}), vectors:idx.map(function(i){ return V.map(function(r){return r[i];}); })}; }
+function varimax(L){ var p=L.length, m=L[0].length; if(m<2) return L; var h=L.map(function(r){ return Math.sqrt(r.reduce(function(s,x){return s+x*x;},0))||1; }), X=L.map(function(r,i){ return r.map(function(x){return x/h[i];}); });
+  for(var it=0;it<100;it++){ var changed=false; for(var i=0;i<m;i++) for(var j=i+1;j<m;j++){ var A=0,B=0,C=0,D=0;
+      for(var r=0;r<p;r++){ var u=X[r][i]*X[r][i]-X[r][j]*X[r][j], v=2*X[r][i]*X[r][j]; A+=u; B+=v; C+=u*u-v*v; D+=2*u*v; }
+      var phi=Math.atan2(D-2*A*B/p, C-(A*A-B*B)/p)/4; if(Math.abs(phi)>1e-7){ changed=true; var c=Math.cos(phi), s=Math.sin(phi); for(r=0;r<p;r++){ var x=X[r][i], y=X[r][j]; X[r][i]=c*x+s*y; X[r][j]=-s*x+c*y; } } }
+    if(!changed) break; }
+  return X.map(function(r,i){ return r.map(function(x){return x*h[i];}); }); }
+on("faEx",function(){ var rnd=seeded(21), rows=["Trust1,Trust2,Trust3,Ease1,Ease2,Ease3"];
+  for(var i=0;i<150;i++){ var f1=gauss(rnd), f2=gauss(rnd), r=[]; for(var j=0;j<6;j++){ var fac=j<3?f1:f2; r.push(Math.max(1,Math.min(5,Math.round(3+0.9*fac+0.6*gauss(rnd))))); } rows.push(r.join(",")); }
+  $("faText").value=rows.join("\n"); $("faK").value=""; });
+on("faGo",function(){ var T=table($("faText").value); if(T.rows.length<10||T.rows[0].length<3){ $("faOut").textContent="Need at least 10 respondents and 3 items (ideally 100+ respondents)."; return; }
+  var n=T.rows.length, p=T.rows[0].length, H=headOf(T), R=corrMat(T.rows); if(R.some(function(r){return r.some(function(x){return !isFinite(x);});})){ $("faOut").innerHTML="<p class='warn'>An item has no variation (everyone gave the same answer). Remove it.</p>"; return; }
+  var E=jacobi(R), det=E.values.reduce(function(s,x){return s*x;},1), Ri=inv(R), kmoHtml="", kmo=NaN, msa=[];
+  if(Ri && det>1e-12){ var sr=0,sq=0; for(var i=0;i<p;i++){ var ri=0,qi=0; for(var j=0;j<p;j++) if(i!==j){ var q=-Ri[i][j]/Math.sqrt(Ri[i][i]*Ri[j][j]); ri+=R[i][j]*R[i][j]; qi+=q*q; } sr+=ri; sq+=qi; msa.push(ri/(ri+qi)); } kmo=sr/(sr+sq); }
+  var chi=-(n-1-(2*p+5)/6)*Math.log(Math.max(det,1e-300)), bdf=p*(p-1)/2, bp=pChi(chi,bdf);
+  var k=+$("faK").value||E.values.filter(function(v){return v>1;}).length||1; k=Math.min(k,p);
+  var L=H.map(function(_,i){ var r=[]; for(var j=0;j<k;j++) r.push(E.vectors[j][i]*Math.sqrt(Math.max(E.values[j],0))); return r; }), Lr=varimax(L);
+  var ssl=[]; for(var j=0;j<k;j++) ssl.push(Lr.reduce(function(s,r){return s+r[j]*r[j];},0));
+  var kLab=kmo>=.9?"marvellous":kmo>=.8?"meritorious":kmo>=.7?"middling":kmo>=.6?"mediocre":kmo>=.5?"miserable":"unacceptable";
+  var html=verdict("KMO = <b>"+f(kmo,3)+"</b> ("+kLab+"; ≥ .60 is usually needed). Bartlett's test: χ²("+bdf+") = "+f(chi,1)+", "+pTxt(bp)+(bp<0.05?" (correlations are suitable for factor analysis).":" (<span class='warn'>items may be too unrelated</span>).")+" Extracted <b>"+k+"</b> factor(s), explaining "+f(ssl.reduce(function(s,x){return s+x;},0)/p*100,1)+"% of the variance.");
+  html+="<table><tr><th>Item</th>"+ssl.map(function(_,j){return "<th>Factor "+(j+1)+"</th>";}).join("")+"<th>Communality</th><th>MSA</th></tr>"+Lr.map(function(r,i){ return "<tr><td>"+esc(H[i])+"</td>"+r.map(function(x){ return "<td class='num'"+(Math.abs(x)>=.4?" style='color:var(--acc);font-weight:600'":"")+">"+f(x,3)+"</td>"; }).join("")+"<td class='num'>"+f(r.reduce(function(s,x){return s+x*x;},0),3)+"</td><td class='num'>"+f(msa[i],3)+"</td></tr>"; }).join("")+"<tr><th>% variance</th>"+ssl.map(function(x){return "<td class='num'>"+f(x/p*100,1)+"</td>";}).join("")+"<td></td><td></td></tr></table>";
+  html+="<p style='color:var(--muted)'>Eigenvalues: "+E.values.map(function(v){return f(v,2);}).join(", ")+". Extraction: principal components; rotation: varimax with Kaiser normalisation. For a thesis, confirm with principal axis factoring or a CFA in SPSS, R or JASP.</p>";
+  $("faOut").innerHTML=html; });
+
+/* ---------- 24 mediation / moderation ---------- */
+var mmEx={med:function(){ var rnd=seeded(3), rows=["Training hours,Trust in security team,Reporting score"]; for(var i=0;i<120;i++){ var x=Math.round(rnd()*10), m=2+0.35*x+gauss(rnd)*1.1, y=1+0.5*m+0.08*x+gauss(rnd)*1.0; rows.push([x,m.toFixed(2),y.toFixed(2)].join(",")); } return rows.join("\n"); },
+  mod:function(){ var rnd=seeded(9), rows=["Training hours,Manager support,Reporting score"]; for(var i=0;i<120;i++){ var x=Math.round(rnd()*10), w=1+Math.round(rnd()*4), y=2+0.1*x+0.2*w+0.09*x*w+gauss(rnd)*1.2; rows.push([x,w,y.toFixed(2)].join(",")); } return rows.join("\n"); }};
+on("mmEx",function(){ $("mmText").value=mmEx[$("mmMode").value](); });
+$("mmMode").addEventListener("change",function(){ $("mmText").value=""; $("mmOut").innerHTML=""; });
+on("mmGo",function(){ var T=table($("mmText").value), mode=$("mmMode").value; if(T.rows.length<10||T.rows[0].length<3){ $("mmOut").textContent="Need three columns and at least 10 rows."; return; }
+  var H=headOf(T), X=T.rows.map(function(r){return r[0];}), Z=T.rows.map(function(r){return r[1];}), Y=T.rows.map(function(r){return r[2];}), n=X.length;
+  if(mode==="med"){
+    var ma=ols(Z,X.map(function(x){return [x];})), my=ols(Y,X.map(function(x,i){return [x,Z[i]];})), mc=ols(Y,X.map(function(x){return [x];}));
+    if(!ma||!my||!mc){ $("mmOut").innerHTML="<p class='warn'>Could not fit the models (check for constant columns).</p>"; return; }
+    var a=ma.b[1], b=my.b[2], cp=my.b[1], c=mc.b[1], ab=a*b, sab=Math.sqrt(b*b*ma.se[1]*ma.se[1]+a*a*my.se[2]*my.se[2]), zs=ab/sab, rnd=seeded(42), boots=[];
+    for(var k=0;k<2000;k++){ var bx=[],bz=[],by=[]; for(var i=0;i<n;i++){ var j=Math.floor(rnd()*n); bx.push([X[j]]); bz.push(Z[j]); by.push(Y[j]); }
+      var A1=ols(bz,bx), B1=ols(by,bx.map(function(x,i){return [x[0],bz[i]];})); if(A1&&B1) boots.push(A1.b[1]*B1.b[2]); }
+    boots.sort(function(x,y){return x-y;}); var lo=quant(boots,.025), hi=quant(boots,.975), sig=lo>0||hi<0, pcp=pT(cp/my.se[1],my.dfe);
+    var row=function(l,v,se,p){ return "<tr><td>"+l+"</td><td class='num'>"+f(v)+"</td><td class='num'>"+(se==null?"":f(se))+"</td><td class='num'>"+(p==null?"":fp(p))+"</td></tr>"; };
+    $("mmOut").innerHTML=verdict(sig?"<b>Significant indirect effect</b>: "+esc(H[0])+" affects "+esc(H[2])+" through "+esc(H[1])+". Indirect effect a×b = "+f(ab)+", 95% bootstrap CI ["+f(lo)+", "+f(hi)+"]. "+(pcp<0.05?"The direct effect is still significant, so this is <b>partial mediation</b>.":"The direct effect is not significant, so this looks like <b>full mediation</b>."):"<b>No significant indirect effect</b>: the 95% bootstrap CI ["+f(lo)+", "+f(hi)+"] includes zero.")+
+      "<table><tr><th>Path</th><th>B</th><th>SE</th><th>p</th></tr>"+row("a: "+esc(H[0])+" → "+esc(H[1]),a,ma.se[1],pT(a/ma.se[1],ma.dfe))+row("b: "+esc(H[1])+" → "+esc(H[2])+" (controlling X)",b,my.se[2],pT(b/my.se[2],my.dfe))+row("c: total effect",c,mc.se[1],pT(c/mc.se[1],mc.dfe))+row("c′: direct effect",cp,my.se[1],pcp)+row("a×b: indirect effect (Sobel z = "+f(zs,2)+")",ab,sab,pZ(zs))+"</table><p style='color:var(--muted)'>Bootstrap CI is the modern standard (Hayes, PROCESS model 4); Sobel is shown for reference. N = "+n+".</p>";
+  } else {
+    var mx=mean(X), mw=mean(Z), sw=Math.sqrt(vari(Z)), D=X.map(function(x,i){ var xc=x-mx, wc=Z[i]-mw; return [xc,wc,xc*wc]; }), m=ols(Y,D);
+    if(!m){ $("mmOut").innerHTML="<p class='warn'>Could not fit the model.</p>"; return; }
+    var pI=pT(m.b[3]/m.se[3],m.dfe), r2a=ols(Y,D.map(function(r){return [r[0],r[1]];})), dR2=r2a?m.r2-r2a.r2:NaN;
+    var slopes=[-1,0,1].map(function(z){ var w=z*sw, s=m.b[1]+m.b[3]*w, se=Math.sqrt(m.cov[1][1]+w*w*m.cov[3][3]+2*w*m.cov[1][3]); return [z===0?"Mean":(z>0?"+1 SD":"−1 SD"),f(mw+w,2),s,se,pT(s/se,m.dfe)]; });
+    $("mmOut").innerHTML=verdict((pI<0.05?"<b>Significant moderation</b>: the effect of "+esc(H[0])+" on "+esc(H[2])+" depends on "+esc(H[1])+".":"<b>No significant moderation</b>.")+" Interaction B = "+f(m.b[3])+", "+pTxt(pI)+"; it adds ΔR² = "+f(dR2,3)+".")+
+      "<table><tr><th>Term (mean-centred)</th><th>B</th><th>SE</th><th>p</th></tr>"+["(Intercept)",esc(H[0]),esc(H[1]),esc(H[0])+" × "+esc(H[1])].map(function(l,j){ return "<tr><td>"+l+"</td><td class='num'>"+f(m.b[j])+"</td><td class='num'>"+f(m.se[j])+"</td><td class='num'>"+fp(pT(m.b[j]/m.se[j],m.dfe))+"</td></tr>"; }).join("")+"</table>"+
+      "<p>Simple slopes of "+esc(H[0])+" at different levels of "+esc(H[1])+":</p><table><tr><th>Level</th><th>"+esc(H[1])+"</th><th>Slope</th><th>SE</th><th>p</th></tr>"+slopes.map(function(s){return "<tr><td>"+s[0]+"</td><td class='num'>"+s[1]+"</td><td class='num'>"+f(s[2])+"</td><td class='num'>"+f(s[3])+"</td><td class='num'>"+fp(s[4])+"</td></tr>";}).join("")+"</table><p style='color:var(--muted)'>Equivalent to Hayes PROCESS model 1. N = "+n+".</p>";
+  } });
+
+/* ---------- 25 logistic regression ---------- */
+on("lgEx",function(){ var rnd=seeded(17), rows=["Reported phishing,Training hours,Years in job,Past incident"];
+  for(var i=0;i<200;i++){ var t=Math.round(rnd()*10), yrs=Math.round(rnd()*15), inc=rnd()<.3?1:0, z=-2.2+0.32*t+0.04*yrs+1.1*inc, p=1/(1+Math.exp(-z)); rows.push([rnd()<p?1:0,t,yrs,inc].join(",")); }
+  $("lgText").value=rows.join("\n"); });
+on("lgGo",function(){ var T=table($("lgText").value); if(T.rows.length<10||T.rows[0].length<2){ $("lgOut").textContent="Need an outcome column, at least one predictor and 10+ rows."; return; }
+  var H=headOf(T), y=T.rows.map(function(r){return r[0];}); if(y.some(function(v){return v!==0&&v!==1;})){ $("lgOut").innerHTML="<p class='warn'>The first column must contain only 0 and 1.</p>"; return; }
+  var D=T.rows.map(function(r){return [1].concat(r.slice(1));}), n=D.length, p=D[0].length, b=new Array(p).fill(0), I=null, it, LL=0;
+  for(it=0;it<50;it++){ var g=new Array(p).fill(0), Hm=[]; for(var i=0;i<p;i++) Hm.push(new Array(p).fill(0)); LL=0;
+    for(var r=0;r<n;r++){ var z=D[r].reduce(function(s,v,j){return s+v*b[j];},0), pr=1/(1+Math.exp(-z)); pr=Math.min(1-1e-12,Math.max(1e-12,pr)); LL+=y[r]*Math.log(pr)+(1-y[r])*Math.log(1-pr);
+      for(i=0;i<p;i++){ g[i]+=D[r][i]*(y[r]-pr); for(var j=0;j<p;j++) Hm[i][j]+=D[r][i]*D[r][j]*pr*(1-pr); } }
+    I=inv(Hm); if(!I) break; var step=I.map(function(row){ return row.reduce(function(s,v,j){return s+v*g[j];},0); }), mx=0; b=b.map(function(v,j){ mx=Math.max(mx,Math.abs(step[j])); return v+step[j]; }); if(mx<1e-9) break; }
+  if(!I){ $("lgOut").innerHTML="<p class='warn'>The model could not be fitted (perfect collinearity or separation).</p>"; return; }
+  var ybar=mean(y), LL0=n*(ybar*Math.log(ybar)+(1-ybar)*Math.log(1-ybar)), LR=2*(LL-LL0), k=p-1, pLR=pChi(LR,k), correct=0;
+  D.forEach(function(row,r){ var z=row.reduce(function(s,v,j){return s+v*b[j];},0); if((z>=0?1:0)===y[r]) correct++; });
+  var sep=b.some(function(v){return Math.abs(v)>15;});
+  $("lgOut").innerHTML=verdict("Outcome: <b>"+esc(H[0])+"</b> ("+y.filter(function(v){return v;}).length+" of "+n+" = 1). The model "+(pLR<0.05?"is significant":"is not significant")+": χ²("+k+") = "+f(LR,2)+", "+pTxt(pLR)+". McFadden R² = "+f(1-LL/LL0,3)+"; "+f(correct/n*100,1)+"% classified correctly at a 0.5 cut-off.")+(sep?"<p class='warn'>Very large coefficients: a predictor may perfectly separate the outcome. Results are unreliable.</p>":"")+
+    "<table><tr><th>Term</th><th>B</th><th>SE</th><th>Wald z</th><th>p</th><th>Odds ratio</th><th>95% CI for OR</th></tr>"+b.map(function(v,j){ var se=Math.sqrt(I[j][j]), z=v/se, pv=pZ(z); return "<tr><td>"+(j===0?"(Intercept)":esc(H[j]))+"</td><td class='num'>"+f(v)+"</td><td class='num'>"+f(se)+"</td><td class='num'>"+f(z,2)+"</td><td class='num'"+(j&&pv<0.05?" style='color:var(--acc);font-weight:600'":"")+">"+fp(pv)+"</td><td class='num'>"+(j?f(Math.exp(v),3):"")+"</td><td class='num'>"+(j?f(Math.exp(v-1.96*se),3)+" – "+f(Math.exp(v+1.96*se),3):"")+"</td></tr>"; }).join("")+"</table><p style='color:var(--muted)'>Odds ratio 1.30 = each one-unit increase raises the odds of a \"1\" by 30%. Converged in "+(it+1)+" iterations.</p>"; });
+
+/* ---------- 26 power ---------- */
+var PW_HINT={t:"Cohen's d: 0.2 small, 0.5 medium, 0.8 large.",r:"r: 0.1 small, 0.3 medium, 0.5 large.",reg:"f²: 0.02 small, 0.15 medium, 0.35 large. Number of predictors needed.",anova:"f: 0.10 small, 0.25 medium, 0.40 large. Number of groups needed."};
+var PW_DEF={t:0.5,r:0.3,reg:0.15,anova:0.25};
+function pwHint(){ $("pwHint").textContent=PW_HINT[$("pwT").value]; }
+$("pwT").addEventListener("change",function(){ $("pwE").value=PW_DEF[$("pwT").value]; pwHint(); }); pwHint();
+on("pwGo",function(){ var t=$("pwT").value, es=+$("pwE").value, k=Math.max(1,Math.round(+$("pwK").value||1)), al=+$("pwA").value, pw=+$("pwP").value, out="";
+  if(!(es>0)||!(al>0&&al<1)||!(pw>0&&pw<1)){ $("pwOut").textContent="Check the inputs."; return; }
+  if(t==="r"){ var C=0.5*Math.log((1+es)/(1-es)), N=Math.ceil(Math.pow((normInv(1-al/2)+normInv(pw))/C,2)+3); out="You need about <b>"+N+"</b> participants to detect r = "+es+"."; }
+  else { var N2=null, cap=100000;
+    for(var n=(t==="t"?4:k+3); n<=cap; n+=(n<2000?1:10)){ var u,v,lam;
+      if(t==="t"){ u=1; v=n-2; lam=n*es*es/4; } else if(t==="reg"){ u=k; v=n-k-1; lam=es*n; } else { if(k<2){ break; } u=k-1; v=n-k; lam=es*es*n; }
+      if(v>0 && ncfPower(u,v,lam,al)>=pw){ N2=n; break; } }
+    if(t==="anova"&&k<2) out="<span class='warn'>ANOVA needs at least 2 groups.</span>";
+    else if(!N2) out="<span class='warn'>Effect too small to reach that power with under "+cap.toLocaleString()+" participants.</span>";
+    else if(t==="t"){ var per=Math.ceil(N2/2); out="You need about <b>"+per+" per group</b> ("+(per*2)+" in total) to detect d = "+es+"."; }
+    else if(t==="reg") out="You need about <b>"+N2+"</b> participants for a regression with "+k+" predictors to detect f² = "+es+" (overall model test).";
+    else { var pg=Math.ceil(N2/k); out="You need about <b>"+pg+" per group</b> ("+(pg*k)+" in total, "+k+" groups) to detect f = "+es+"."; } }
+  $("pwOut").innerHTML=verdict(out)+"<p style='color:var(--muted)'>Two-sided α = "+al+", power = "+pw+". Plan for drop-outs and incomplete surveys on top of this.</p>"; });
+
+/* ---------- 27 survey scale builder ---------- */
+var SCALES=[
+ {id:"tam_pu",name:"Perceived usefulness (TAM)",cite:"Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. MIS Quarterly, 13(3), 319–340.",items:["Using {S} in my job would enable me to accomplish tasks more quickly.","Using {S} would improve my job performance.","Using {S} in my job would increase my productivity.","Using {S} would enhance my effectiveness on the job.","Using {S} would make it easier to do my job.","I would find {S} useful in my job."]},
+ {id:"tam_eou",name:"Perceived ease of use (TAM)",cite:"Davis (1989), as above.",items:["Learning to operate {S} would be easy for me.","I would find it easy to get {S} to do what I want it to do.","My interaction with {S} would be clear and understandable.","I would find {S} to be flexible to interact with.","It would be easy for me to become skillful at using {S}.","I would find {S} easy to use."]},
+ {id:"ut_pe",name:"Performance expectancy (UTAUT)",cite:"Venkatesh, V., Morris, M. G., Davis, G. B., & Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. MIS Quarterly, 27(3), 425–478.",items:["I would find {S} useful in my job.","Using {S} enables me to accomplish tasks more quickly.","Using {S} increases my productivity.","If I use {S}, I will increase my chances of getting a raise."]},
+ {id:"ut_ee",name:"Effort expectancy (UTAUT)",cite:"Venkatesh et al. (2003), as above.",items:["My interaction with {S} would be clear and understandable.","It would be easy for me to become skillful at using {S}.","I would find {S} easy to use.","Learning to operate {S} is easy for me."]},
+ {id:"ut_si",name:"Social influence (UTAUT)",cite:"Venkatesh et al. (2003), as above.",items:["People who influence my behavior think that I should use {S}.","People who are important to me think that I should use {S}.","The senior management of this business has been helpful in the use of {S}.","In general, the organization has supported the use of {S}."]},
+ {id:"ut_fc",name:"Facilitating conditions (UTAUT)",cite:"Venkatesh et al. (2003), as above.",items:["I have the resources necessary to use {S}.","I have the knowledge necessary to use {S}.","~{S} is not compatible with other systems I use.","A specific person (or group) is available for assistance with difficulties with {S}."]},
+ {id:"ut_bi",name:"Behavioural intention (UTAUT)",cite:"Venkatesh et al. (2003), as above. Replace <n> with a time frame, e.g. 3.",items:["I intend to use {S} in the next <n> months.","I predict I would use {S} in the next <n> months.","I plan to use {S} in the next <n> months."]},
+ {id:"trust",name:"Trust in automated systems",cite:"Jian, J.-Y., Bisantz, A. M., & Drury, C. G. (2000). Foundations for an empirically determined scale of trust in automated systems. International Journal of Cognitive Ergonomics, 4(1), 53–71. Original uses a 7-point scale.",items:["~{S} is deceptive.","~{S} behaves in an underhanded manner.","~I am suspicious of the intent, action, or outputs of {S}.","~I am wary of {S}.","~The actions of {S} will have a harmful or injurious outcome.","I am confident in {S}.","{S} provides security.","{S} has integrity.","{S} is dependable.","{S} is reliable.","I can trust {S}.","I am familiar with {S}."]}
+];
+var sbRows=[];
+$("sbList").innerHTML=SCALES.map(function(s){ return "<label style='display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px'><input type='checkbox' data-sc='"+s.id+"' style='width:auto'"+(s.id==="tam_pu"||s.id==="trust"?" checked":"")+"> "+esc(s.name)+" <span style='color:var(--dim)'>("+s.items.length+" items)</span></label>"; }).join("");
+on("sbGo",function(){ var sys=$("sbSys").value.trim()||"the system", pts=+$("sbPts").value, sel=Array.prototype.filter.call(document.querySelectorAll("[data-sc]"),function(c){return c.checked;}).map(function(c){return c.dataset.sc;});
+  var anchors=pts===5?"1 = Strongly disagree · 2 = Disagree · 3 = Neither agree nor disagree · 4 = Agree · 5 = Strongly agree":"1 = Strongly disagree · 2 = Disagree · 3 = Somewhat disagree · 4 = Neutral · 5 = Somewhat agree · 6 = Agree · 7 = Strongly agree";
+  var q=0, html="", cites=[]; sbRows=[["No","Construct","Item","Reverse-coded"]];
+  SCALES.filter(function(s){return sel.indexOf(s.id)>-1;}).forEach(function(s){ html+="<h3 style='font-family:var(--serif);font-weight:500;font-size:20px;margin:12px 0 4px'>"+esc(s.name)+"</h3>";
+    s.items.forEach(function(it){ q++; var rev=it[0]==="~", t=(rev?it.slice(1):it).replace(/\{S\}/g,sys); t=t.charAt(0).toUpperCase()+t.slice(1); sbRows.push([q,s.name,t,rev?"Yes":""]); html+="<p><b>Q"+q+".</b> "+esc(t)+(rev?" <span class='warn'>(reverse-coded)</span>":"")+"</p>"; });
+    if(cites.indexOf(s.cite)<0) cites.push(s.cite); });
+  $("sbOut").innerHTML=q? verdict(q+" items. Answer scale: "+anchors)+html+"<p style='margin-top:12px;color:var(--muted)'><b>Cite:</b><br>"+cites.map(esc).join("<br>")+"</p><p style='color:var(--muted)'>Wording reproduced from the published scales with the system name substituted; check against the original before use.</p>":"Pick at least one scale."; });
+on("sbCsv",function(){ if(sbRows.length<2) $("sbGo").click(); download("questionnaire.csv",toCsv(sbRows)); });
+
+/* ---------- 28 literature matrix ---------- */
+var LT_COLS=["Authors","Year","Title","Method","Sample / context","Key findings","Gap / relevance to me"], LK="rt-lit-v1";
+function ltLoad(){ try{ return JSON.parse(localStorage.getItem(LK))||[]; }catch(e){ return []; } }
+function ltSave(d){ try{ localStorage.setItem(LK,JSON.stringify(d)); }catch(e){} }
+function ltRead(){ return Array.prototype.map.call($("ltTable").querySelectorAll("tr.r"),function(tr){ return Array.prototype.map.call(tr.querySelectorAll("textarea"),function(t){return t.value;}); }); }
+function ltDraw(d){ var t=$("ltTable"); t.innerHTML="<tr>"+LT_COLS.map(function(c){return "<th>"+c+"</th>";}).join("")+"<th></th></tr>";
+  d.forEach(function(row,i){ var tr=document.createElement("tr"); tr.className="r"; LT_COLS.forEach(function(_,j){ var td=document.createElement("td"), ta=document.createElement("textarea"); ta.value=row[j]||""; ta.style.minHeight=j===1?"38px":"60px"; ta.style.minWidth=j===1?"64px":"150px"; ta.addEventListener("input",ltSum); td.appendChild(ta); tr.appendChild(td); });
+    var td=document.createElement("td"), x=document.createElement("button"); x.className="b g"; x.type="button"; x.textContent="✕"; x.title="Delete this paper"; x.addEventListener("click",function(){ var dd=ltRead(); dd.splice(i,1); ltDraw(dd); }); td.appendChild(x); tr.appendChild(td); t.appendChild(tr); });
+  ltSum(); }
+function ltSum(){ var d=ltRead(); ltSave(d); var m={}, years=d.map(function(r){return parseInt(r[1],10);}).filter(isFinite);
+  d.forEach(function(r){ var k=(r[3]||"").trim().toLowerCase(); if(k) m[k]=(m[k]||0)+1; });
+  $("ltOut").innerHTML=d.length? "<p>"+d.length+" paper(s)"+(years.length?", "+Math.min.apply(null,years)+"–"+Math.max.apply(null,years):"")+". Methods: "+(Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(k){return esc(k)+" ("+m[k]+")";}).join(", ")||"not filled yet")+".</p>":""; }
+on("ltAdd",function(){ var d=ltRead(); d.push([]); ltDraw(d); });
+on("ltEx",function(){ ltDraw([["Davis, F. D.","1989","Perceived usefulness, perceived ease of use, and user acceptance of information technology","Survey + scale development","Two studies of office workers using IT systems","Usefulness predicted use more strongly than ease of use","Classic adoption lens; does not cover trust in AI output"],
+  ["Jian, J.-Y., Bisantz, A. M., & Drury, C. G.","2000","Foundations for an empirically determined scale of trust in automated systems","Survey + scale development","Students rating words related to trust and automation","Trust and distrust form one dimension; 12-item scale","Scale I could adapt for trust in AI review tools"]]); });
+on("ltCsv",function(){ download("literature_matrix.csv",toCsv([LT_COLS].concat(ltRead()))); });
+on("ltClr",function(){ if(confirm("Delete all papers saved in this browser?")) ltDraw([]); });
+ltDraw(ltLoad());
+
+/* ---------- 29 RQ & hypotheses ---------- */
+on("rqGo",function(){ var P=$("rqPop").value.trim(), X=$("rqX").value.trim(), Y=$("rqY").value.trim(), M=$("rqM").value.trim(), W=$("rqW").value.trim(), d=$("rqDir").value;
+  if(!P||!X||!Y){ $("rqOut").textContent="Fill in population, X and Y."; return; }
+  var rel=d==="pos"?"is positively associated with":d==="neg"?"is negatively associated with":"is associated with", h=[], n=0;
+  h.push("<b>H"+(++n)+":</b> "+esc(X)+" "+rel+" "+esc(Y)+" among "+esc(P)+".");
+  if(M) h.push("<b>H"+(++n)+":</b> "+esc(M)+" mediates the relationship between "+esc(X)+" and "+esc(Y)+" (test with tool 24, mediation).");
+  if(W) h.push("<b>H"+(++n)+":</b> "+esc(W)+" moderates the relationship between "+esc(X)+" and "+esc(Y)+", such that the relationship is stronger when "+esc(W)+" is high (tool 24, moderation).");
+  var finer=["<b>Feasible</b>: can you reach enough "+esc(P)+" (see tool 26 for sample size) within the time and budget?","<b>Interesting</b>: would managers or other researchers care about the answer?","<b>Novel</b>: does your literature matrix (tool 28) show this has not been answered for this population or context?","<b>Ethical</b>: can you ask about "+esc(Y)+" without harming or exposing participants?","<b>Relevant</b>: does it matter for theory or practice now?"];
+  $("rqOut").innerHTML=verdict("<b>Quantitative RQ:</b> To what extent does "+esc(X)+" affect "+esc(Y)+" among "+esc(P)+(M?", and what role does "+esc(M)+" play":"")+(W?", and does this depend on "+esc(W)+"":"")+"?")+
+    verdict("<b>Qualitative RQ:</b> How do "+esc(P)+" experience "+esc(X)+", and how and why does it shape "+esc(Y)+"?")+
+    "<p style='margin-top:10px'>Hypotheses (quantitative):</p>"+h.map(function(x){return "<p>"+x+"</p>";}).join("")+"<p><b>H0</b> (null for H1): there is no relationship between "+esc(X)+" and "+esc(Y)+".</p>"+
+    "<p style='margin-top:10px'>Check it against FINER (Hulley et al.):</p>"+finer.map(function(x){return "<p>☐ "+x+"</p>";}).join(""); });
+
+/* ---------- 30 design helper ---------- */
+var DQ=[["aim","What is your main aim?",[["how","Understand how or why something happens"],["test","Test whether X affects Y, or how much"],["both","Both: explore it, then test it"],["review","Summarise what existing studies already found"]]],
+ ["theory","How much theory already exists on your topic?",[["little","Little: it is a new phenomenon"],["some","Some, but not for my setting"],["lots","A lot: established models exist"]]],
+ ["access","What access do you have?",[["deep","Deep access to a few organisations or people"],["wide","Many people I can survey"],["docs","Mainly documents, logs or published papers"]]],
+ ["output","What would a good answer look like?",[["story","A rich explanation or a new framework"],["numbers","Numbers: effect sizes and significance"],["map","A map of the field and its gaps"]]]];
+$("dhQs").innerHTML=DQ.map(function(q){ return "<p style='margin-top:10px'><b>"+q[1]+"</b></p>"+q[2].map(function(o,i){ return "<label style='display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px'><input type='radio' name='dq_"+q[0]+"' value='"+o[0]+"' style='width:auto'"+(i===0?" checked":"")+"> "+o[1]+"</label>"; }).join(""); }).join("");
+on("dhGo",function(){ var a={}; DQ.forEach(function(q){ var c=document.querySelector("input[name='dq_"+q[0]+"']:checked"); a[q[0]]=c?c.value:""; });
+  var s={qual:0,quant:0,mixed:0,review:0}; if(a.aim==="how")s.qual+=3; if(a.aim==="test")s.quant+=3; if(a.aim==="both")s.mixed+=3; if(a.aim==="review")s.review+=4;
+  if(a.theory==="little")s.qual+=2; if(a.theory==="some"){s.mixed+=1;s.qual+=1;} if(a.theory==="lots")s.quant+=2;
+  if(a.access==="deep")s.qual+=2; if(a.access==="wide")s.quant+=2; if(a.access==="docs")s.review+=2;
+  if(a.output==="story")s.qual+=2; if(a.output==="numbers")s.quant+=2; if(a.output==="map")s.review+=2;
+  var best=Object.keys(s).sort(function(x,y){return s[y]-s[x];})[0];
+  var R={qual:["Qualitative: case study or interviews","Suits 'how' and 'why' questions where theory is thin. Use semi-structured interviews (tools 08–09), code them (01–02, 05), build themes with the Gioia method (06) and stop at saturation (07). Classic references: Yin (case study design), Gioia, Corley &amp; Hamilton (2013)."],
+         quant:["Quantitative: survey (or experiment)","Suits testing relationships with established theory. Build a questionnaire from validated scales (27), plan the sample with power analysis (26), check reliability and structure (17, 22, 23), then test hypotheses with regression, mediation/moderation or logistic regression (15, 24, 25)."],
+         mixed:["Mixed methods: exploratory sequential","Interviews first to discover what matters, then a survey to test it at scale. A strong design for a PhD of three papers: paper 1 qualitative, paper 2 scale or survey, paper 3 a test of the model. Reference: Creswell &amp; Plano Clark."],
+         review:["Systematic literature review","Suits mapping a field before choosing a study. Search databases with a protocol, screen with clear criteria, report with PRISMA (31), and extract into a literature matrix (28). Often becomes the first paper of a PhD."]};
+  $("dhOut").innerHTML=verdict("<b>Suggested design: "+R[best][0]+"</b>")+"<p>"+R[best][1]+"</p><p style='color:var(--muted)'>Scores: qualitative "+s.qual+", quantitative "+s.quant+", mixed "+s.mixed+", review "+s.review+". A design is a choice to argue for with your supervisor, not a formula.</p>"; });
+
+/* ---------- 31 PRISMA ---------- */
+var prSvgText="";
+on("prGo",function(){ var g=function(id){return Math.max(0,+$(id).value||0);}, db=g("prDb"), ot=g("prOt"), du=g("prDu"), ex=g("prEx"), nr=g("prNr");
+  var reasons=$("prRs").value.split(/\n/).map(function(l){ var m=l.match(/^(.*?):\s*(\d+)\s*$/); return m?[m[1].trim(),+m[2]]:null; }).filter(Boolean), rsum=reasons.reduce(function(s,r){return s+r[1];},0);
+  var scr=db+ot-du, sought=scr-ex, assessed=sought-nr, incl=assessed-rsum, bad=[scr,sought,assessed,incl].some(function(v){return v<0;});
+  function box(x,y,w,h,lines){ return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='6' fill='#16181d' stroke='#c9a66b' stroke-opacity='.6'/>"+lines.map(function(t,i){ return "<text x='"+(x+10)+"' y='"+(y+20+i*16)+"' fill='#f4f1ea' font-size='12' font-family='Inter,Arial'>"+esc(t)+"</text>"; }).join(""); }
+  function arrow(x1,y1,x2,y2){ return "<line x1='"+x1+"' y1='"+y1+"' x2='"+x2+"' y2='"+y2+"' stroke='#a8a79f' marker-end='url(#ah)'/>"; }
+  var rh=Math.max(60,26+reasons.length*16), W=640, H=470+rh;
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 "+W+" "+H+"' width='100%' style='max-width:"+W+"px;background:#0b0c0e'><defs><marker id='ah' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#a8a79f'/></marker></defs>"+
+   "<text x='10' y='20' fill='#c9a66b' font-size='11' font-family='Inter,Arial'>IDENTIFICATION</text>"+box(10,30,300,56,["Records identified from databases (n = "+db+")","Records from other sources (n = "+ot+")"])+box(350,30,280,56,["Records removed before screening:","Duplicates (n = "+du+")"])+arrow(310,58,348,58)+arrow(160,86,160,128)+
+   "<text x='10' y='122' fill='#c9a66b' font-size='11' font-family='Inter,Arial'>SCREENING</text>"+box(10,130,300,40,["Records screened (n = "+scr+")"])+box(350,130,280,40,["Records excluded (n = "+ex+")"])+arrow(310,150,348,150)+arrow(160,170,160,208)+
+   box(10,210,300,40,["Reports sought for retrieval (n = "+sought+")"])+box(350,210,280,40,["Reports not retrieved (n = "+nr+")"])+arrow(310,230,348,230)+arrow(160,250,160,288)+
+   box(10,290,300,40,["Reports assessed for eligibility (n = "+assessed+")"])+box(350,290,280,rh,["Reports excluded (n = "+rsum+"):"].concat(reasons.map(function(r){return "• "+r[0]+" (n = "+r[1]+")";})))+arrow(310,310,348,310)+arrow(160,330,160,368+rh-60)+
+   "<text x='10' y='"+(362+rh-60)+"' fill='#c9a66b' font-size='11' font-family='Inter,Arial'>INCLUDED</text>"+box(10,370+rh-60,300,40,["Studies included in review (n = "+incl+")"])+"</svg>";
+  prSvgText=svg; $("prOut").innerHTML=(bad?"<p class='warn'>The numbers do not add up: a step would be negative. Check your counts.</p>":verdict("<b>"+incl+"</b> studies included from "+(db+ot)+" records. Every step adds up."))+svg; });
+on("prSvg",function(){ if(!prSvgText) $("prGo").click(); download("prisma_flow.svg",prSvgText); });
+
+/* ---------- 32 consent ---------- */
+var ciTextOut="";
+on("ciGo",function(){ var v=function(id){return $(id).value.trim();}, rec=$("ciA").value==="y", L=v("ciL")||"45", Y=v("ciY")||"10";
+  var t=["PARTICIPANT INFORMATION SHEET","",v("ciT"),"Researcher: "+v("ciR")+", "+v("ciI"),"Supervisor: "+v("ciS"),"Contact: "+v("ciE"),"",
+   "1. What is this study about?",v("ciP"),"",
+   "2. Why have I been invited?","You have been invited because your work experience is relevant to this study. Taking part is entirely voluntary.","",
+   "3. What will I be asked to do?","You will take part in one interview of about "+L+" minutes, online or in person, at a time that suits you."+(rec?" With your permission the interview will be audio recorded and transcribed.":" The interview will not be recorded; the researcher will take written notes."),"",
+   "4. Do I have to take part?","No. You can decline, skip any question, or stop at any time without giving a reason and without any consequences, including for your job. You can withdraw your data until it has been anonymised and analysed.","",
+   "5. What are the risks and benefits?","There are no expected risks beyond those of everyday work conversations. You will not be asked to share confidential company information. There is no direct benefit, but your input will help improve understanding of this topic.","",
+   "6. How will my data be used and protected?","Your personal data is processed under the EU General Data Protection Regulation (GDPR). Transcripts will be anonymised: names, employers and other identifying details will be removed or replaced. "+(rec?"Audio recordings will be deleted after transcription. ":"")+"Data will be stored on secure university systems, accessible only to the research team, and anonymised data kept for "+Y+" years in line with research integrity rules. Quotes used in publications will not identify you.","",
+   "7. Your rights","You have the right to access, correct or request deletion of your personal data, and to lodge a complaint with the data protection authority. Contact the researcher or the university's data protection officer.","",
+   "8. Ethics approval","This study has been reviewed by [name of ethics committee], reference [number].","","",
+   "CONSENT FORM","",v("ciT"),"Please initial each box.","",
+   "[ ] I have read and understood the information sheet and had the chance to ask questions.",
+   "[ ] I understand that taking part is voluntary and that I can withdraw at any time without giving a reason.",
+   rec?"[ ] I agree to the interview being audio recorded.":null,
+   "[ ] I understand how my data will be anonymised, stored and used, as described above.",
+   "[ ] I agree that anonymised quotes from my interview may be used in publications.",
+   "[ ] I agree to take part in this study.","",
+   "Participant name: ____________________  Signature: ____________________  Date: __________",
+   "Researcher name: ____________________  Signature: ____________________  Date: __________"].filter(function(x){return x!==null;});
+  ciTextOut=t.join("\n"); $("ciOut").innerHTML="<textarea readonly style='min-height:320px;font-family:var(--sans)'>"+esc(ciTextOut)+"</textarea><p class='warn'>A first draft only. Your university's ethics committee template and data protection officer have the final say.</p>"; });
+on("ciTxt",function(){ if(!ciTextOut) $("ciGo").click(); download("information_sheet_and_consent.txt",ciTextOut); });
+
+/* ---------- 33 APA 7 ---------- */
+function apaName(s){ s=s.trim(); var c=s.indexOf(","); if(c<0) return {ref:s, last:s};
+  var last=s.slice(0,c).trim(), first=s.slice(c+1).trim(), ini=first.split(/\s+/).filter(Boolean).map(function(w){ return w.split("-").map(function(p){ return p.replace(/\./g,"").charAt(0).toUpperCase()+"."; }).join("-"); }).join(" ");
+  return {ref:last+(ini?", "+ini:""), last:last}; }
+function apaAuthors(A){ var r=A.map(function(a){return a.ref;}); if(r.length===1) return r[0]; if(r.length===2) return r[0]+", &amp; "+r[1];
+  if(r.length<=20) return r.slice(0,-1).join(", ")+", &amp; "+r[r.length-1]; return r.slice(0,19).join(", ")+", . . . "+r[r.length-1]; }
+on("apGo",function(){ var A=$("apA").value.split(/\n/).filter(function(l){return l.trim();}).map(apaName), t=$("apT").value, Y=esc($("apY").value.trim()||"n.d."), Ti=esc($("apTi").value.trim().replace(/\.$/,"")), S=esc($("apS").value.trim()), V=esc($("apV").value.trim()), I=esc($("apI").value.trim()), P=esc($("apP").value.trim()), D=$("apD").value.trim();
+  if(!A.length){ $("apOut").textContent="Add at least one author."; return; }
+  var link=D? (/^https?:/i.test(D)?D:"https://doi.org/"+D.replace(/^doi:\s*/i,"")) : "", au=A.map(function(a){return {ref:esc(a.ref),last:esc(a.last)};}), ref;
+  var auth=apaAuthors(au); auth=/\.$/.test(auth)?auth:auth+".";
+  if(t==="j") ref=auth+" ("+Y+"). "+Ti+". <i>"+S+(V?", "+V:"")+"</i>"+(I?"("+I+")":"")+(P?", "+P:"")+"."+(link?" "+esc(link):"");
+  else if(t==="b") ref=auth+" ("+Y+"). <i>"+Ti+"</i>. "+S+"."+(link?" "+esc(link):"");
+  else ref=auth+" ("+Y+"). <i>"+Ti+"</i>. "+S+"."+(link?" "+esc(link):"");
+  var it=au.length===1?au[0].last:au.length===2?au[0].last+" &amp; "+au[1].last:au[0].last+" et al.";
+  var narr=au.length===2?au[0].last+" and "+au[1].last:it;
+  $("apOut").innerHTML=verdict("<b>Reference list:</b><br><span style='padding-left:2em;text-indent:-2em;display:block'>"+ref+"</span>")+"<p><b>In-text:</b> ("+it+", "+Y+") · narrative: "+narr+" ("+Y+")</p><p style='color:var(--muted)'>APA 7 uses sentence case for article and book titles: capitalise only the first word, the first word after a colon, and proper nouns.</p>"; });
+
+/* ---------- 34 Gantt ---------- */
+var GN_BASE=[["Literature review and research proposal",1,9],["First-year review (go/no-go in the Netherlands)",11,12],["Ethics approval and data access",7,10],["Study 1: interviews (data collection)",10,16],["Paper 1: analysis and writing",14,22],["Study 2: survey (data collection)",20,27],["Paper 2: analysis and writing",25,33],["Study 3 and paper 3",31,40],["Conferences, courses and teaching",6,44],["Thesis writing (introduction, synthesis)",38,46],["Submission and defence",46,48]];
+function gnRead(){ return Array.prototype.map.call($("gnTable").querySelectorAll("tr.r"),function(tr){ var i=tr.querySelectorAll("input"); return [i[0].value,+i[1].value,+i[2].value]; }); }
+function gnDraw(d){ var t=$("gnTable"); t.innerHTML="<tr><th>Task</th><th>Start month</th><th>End month</th><th></th></tr>";
+  d.forEach(function(r,i){ var tr=document.createElement("tr"); tr.className="r"; [r[0],r[1],r[2]].forEach(function(v,j){ var td=document.createElement("td"), inp=document.createElement("input"); inp.value=v; if(j){ inp.type="number"; inp.min=1; inp.style.width="80px"; } else inp.style.minWidth="260px"; td.appendChild(inp); tr.appendChild(td); });
+    var td=document.createElement("td"), x=document.createElement("button"); x.className="b g"; x.type="button"; x.textContent="✕"; x.addEventListener("click",function(){ var dd=gnRead(); dd.splice(i,1); gnDraw(dd); }); td.appendChild(x); tr.appendChild(td); t.appendChild(tr); }); }
+function gnTypical(){ var sc=(+$("gnY").value)/4; gnDraw(GN_BASE.map(function(r){ return [r[0],Math.max(1,Math.round((r[1]-1)*sc)+1),Math.max(1,Math.round(r[2]*sc))]; })); }
+on("gnReset",gnTypical); $("gnY").addEventListener("change",gnTypical);
+on("gnAdd",function(){ var d=gnRead(); d.push(["New task",1,3]); gnDraw(d); });
+on("gnGo",function(){ var d=gnRead().filter(function(r){return r[0]&&r[2]>=r[1]&&r[1]>=1;}), months=(+$("gnY").value)*12; d.forEach(function(r){ months=Math.max(months,r[2]); });
+  if(!d.length){ $("gnOut").textContent="Add at least one task with end ≥ start."; return; }
+  var sm=($("gnS").value||"2027-01").split("-"), y0=+sm[0], m0=+sm[1]-1, W=760, lab=250, rowH=24, H=40+d.length*rowH, cw=(W-lab-10)/months;
+  var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], svg="<svg viewBox='0 0 "+W+" "+H+"' width='100%' style='max-width:"+W+"px' role='img' aria-label='PhD timeline'>";
+  for(var m=0;m<months;m+=12){ var x=lab+m*cw, mm=(m0+m)%12, yy=y0+Math.floor((m0+m)/12); svg+="<line x1='"+x+"' x2='"+x+"' y1='22' y2='"+H+"' stroke='rgba(244,241,234,.12)'/><text x='"+(x+3)+"' y='16' fill='#a8a79f' font-size='11'>Year "+(m/12+1)+" · "+mn[mm]+" "+yy+"</text>"; }
+  d.forEach(function(r,i){ var y=30+i*rowH, x=lab+(r[1]-1)*cw, w=(r[2]-r[1]+1)*cw; svg+="<text x='0' y='"+(y+14)+"' fill='#f4f1ea' font-size='11.5'>"+esc(r[0].length>40?r[0].slice(0,39)+"…":r[0])+"</text><rect x='"+x+"' y='"+(y+3)+"' width='"+Math.max(2,w)+"' height='"+(rowH-9)+"' rx='3' fill='"+(/defence|go\/no-go|review \(/i.test(r[0])?"#c45500":"#2a78d6")+"'><title>"+esc(r[0])+": month "+r[1]+"–"+r[2]+"</title></rect>"; });
+  $("gnOut").innerHTML=svg+"</svg><p style='color:var(--muted)'>Blue = work packages, orange = milestones. Months counted from the start date.</p>"; });
+on("gnCsv",function(){ download("phd_timeline.csv",toCsv([["Task","Start month","End month"]].concat(gnRead()))); });
+gnTypical();
+})();
+</script>
+</body>
+</html>
