@@ -560,6 +560,7 @@
     {h:"Dashboards",sub:"Operations at a glance",t:[["Ops KPI & SLA","SLA, handling time, automation coverage","ops-kpi-dashboard"],["Inventory","Reorder, slow-moving and expiry views","pharma-inventory-dashboard"]]},
     {h:"Finance",sub:"Markets · tax · loans",t:[["Options Toolkit","Payoffs and Black-Scholes Greeks","options-toolkit"],["Trade Calculator","Position sizing and Indian charges","stock-trade-calculator"],["GST & Income Tax","GST 2.0 and the new tax regime","india-tax-calculator"],["EU VAT","27 EU countries and the UK","vat-calculator"],["Loan & EMI","EMI and a full amortisation schedule","loan-calculator"]]},
     {h:"SQL Lab",sub:"Learn by doing",t:[["SQL Quest","10 auto-checked challenges","sql-quest"],["SQL Analytics Project","17 graded analyst queries (code)","sql-analytics-project",true]]},
+    {h:"Research",sub:"Toolkit for researchers",t:[["Paper Decoder","Summary, references and variable model from any paper","toolkit.html#paper"],["Qualitative","Coding, kappa, Gioia, saturation (11 tools)","toolkit.html#qual"],["Quantitative","Regression, factor analysis, mediation, power (15)","toolkit.html#quant"],["Design & Writing","Scales, PRISMA, consent forms, APA, timeline (8)","toolkit.html#design"],["PhD Starter Kit","Tools matched to any PhD in 8 questions","toolkit.html#kit"],["Software Directory","73 research and cybersecurity tools","toolkit.html#dir"]]},
     {h:"Utilities",sub:"Small, sharp tools",t:[["Regex Tester","Live matches and capture groups","regex-tester"],["README Builder","Form-driven README with preview","readme-builder"]]}
   ];
   function pad(n){return (n<10?"0":"")+n;}
@@ -663,10 +664,10 @@
   /* ---------- the deck: live window ---------- */
   var win=$("win"), wf=$("wf"), scrim=$("scrim"), lastFocus=null;
   function openDemo(s,n,k,code){
-    var url=code?repo+s:base+s+"/";
+    var page=/\.html/.test(s), url=code?repo+s:(page?base+s:base+s+"/");
     if(code){ window.open(url,"_blank","noopener"); return; }
     lastFocus=document.activeElement;
-    $("wttl").innerHTML=n+'<small>'+k+'</small>'; $("wnew").href=url; $("wsrc").href=repo+s;
+    $("wttl").innerHTML=n+'<small>'+k+'</small>'; $("wnew").href=url; $("wsrc").href=page?repo+"jithinjolly2000-maker.github.io/blob/main/"+s.split("#")[0]:repo+s;
     win.classList.remove("ready"); wf.src=url; wf.onload=function(){win.classList.add("ready");};
     closeCmd(); scrim.classList.add("on"); win.classList.add("on"); document.body.style.overflow="hidden";
     setTimeout(function(){$("wx").focus();},50);
@@ -725,7 +726,7 @@
     $("greet").textContent=g; })();
 
   /* ---------- numbers: count-up stats ---------- */
-  var stats=[[featured.length+colls.reduce(function(a,c){return a+c.t.length;},0),"","working tools, free to open"],[0,"","backend servers. Everything runs in your browser"],[0,"","logins, sign-ups or cookie walls"],[0," bytes","of your data uploaded, ever"],[100,"%","synthetic demo data"],[27,"","EU countries (plus the UK) in the VAT tool"],[50,"+","rule codes in the logic explorer"],[17,"","graded SQL queries to learn from"]];
+  var stats=[[featured.length+colls.reduce(function(a,c){return c.h==="Research"?a:a+c.t.length;},0),"","working tools, free to open"],[35,"","research tools in the toolkit"],[0,"","backend servers. Everything runs in your browser"],[0,"","logins, sign-ups or cookie walls"],[0," bytes","of your data uploaded, ever"],[100,"%","synthetic demo data"],[27,"","EU countries (plus the UK) in the VAT tool"],[50,"+","rule codes in the logic explorer"]];
   $("stats").innerHTML=stats.map(function(x){return '<div class="stat"><div class="v" data-to="'+x[0]+'" data-suf="'+x[1]+'">0'+x[1]+'</div><div class="l">'+x[2]+'</div></div>';}).join("");
   var counted=false;
   new IntersectionObserver(function(es,ob){ es.forEach(function(e){ if(!e.isIntersecting||counted)return; counted=true; ob.disconnect();
